@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>鼠宝宝互动分享版</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#fff3df; --surface:#ffffff; --text:#4a2c1a; --dim:#a07a5f; --border:#f3ddc4; --accent:#ff7d9c;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#2b2135;--surface:#423457;--text:#fdf1e3;--dim:#c9aecd;--border:#55436e;--accent:#ff8fab}
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:2rem}
+.app{display:flex;flex-direction:column;min-height:100dvh;max-width:28rem;margin:0 auto;width:100%}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.75rem 1rem 0}
+.meter{border-radius:1rem;background:var(--surface);padding:.5rem .625rem;box-shadow:0 3px 0 var(--border)}
+.meter-top{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700}
+.meter-top .val{color:var(--dim)}
+.meter-bar{margin-top:.375rem;height:.625rem;overflow:hidden;border-radius:999px;background:var(--border)}
+.meter-fill{height:100%;border-radius:999px;transition:width .7s ease-out}
+.bubble-wrap{display:flex;height:4rem;align-items:flex-end;justify-content:center;padding:0 1rem}
+.bubble{position:relative;border-radius:1.5rem;background:var(--surface);padding:.625rem 1.25rem;font-size:1.125rem;font-weight:700;box-shadow:0 4px 0 var(--border);text-align:center}
+.bubble::after{content:"";position:absolute;bottom:-.375rem;left:50%;width:1rem;height:1rem;transform:translateX(-50%) rotate(45deg);background:var(--surface)}
+.room-wrap{display:flex;flex:1;min-height:0;padding:0 .75rem}
+.room{position:relative;flex:1;width:100%;min-height:26rem;overflow:hidden;border-radius:1.8rem;box-shadow:inset 0 0 0 3px rgba(122,72,40,.14);touch-action:none;
+  background:radial-gradient(circle,rgba(240,180,140,.35) 2.2px,transparent 2.6px) 0 0/34px 34px,
+  repeating-linear-gradient(90deg,rgba(160,106,60,.16) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#fff3e0 0 63%,#f6d7a8 63% 64.5%,#f0c891 64.5% 100%)}
+@media (prefers-color-scheme:dark){
+  .room{background:radial-gradient(circle,rgba(255,220,180,.14) 2.2px,transparent 2.6px) 0 0/34px 34px,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#42335c 0 63%,#332747 63% 64.5%,#2c2138 64.5% 100%)}
+}
+.window-deco{position:absolute;left:29%;top:3%;width:36%}
+.picture-deco{position:absolute;left:3%;top:5%;width:21%;transform:rotate(-3deg)}
+.rug{position:absolute;left:17%;bottom:1%;width:62%;height:13%;border-radius:50%;background:radial-gradient(ellipse at center,#fff0f4 0 42%,#ffd9e4 43% 68%,#ffb9cd 69% 100%);opacity:.9}
+.bed{position:absolute;bottom:2.5%;left:70.5%;z-index:10;width:27%}
+.bed svg{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(90,50,20,.18))}
+.table{position:absolute;bottom:11%;left:1.5%;z-index:20;width:19%}
+.table .food-btn{position:relative;z-index:10;display:block;margin:0 auto;width:92%}
+.table .table-svg{margin-top:-.5rem;width:100%;display:block}
+.shelf{position:absolute;right:2%;top:3%;z-index:10;width:28%;background:linear-gradient(to bottom,#f6dec0,#eecfa5);border:4px solid #c98d5a;border-radius:16px;padding:4px 5px 2px;box-shadow:0 6px 10px rgba(90,50,20,.18)}
+.shelf-row{display:flex;justify-content:center;align-items:flex-end;gap:4px;border-bottom:6px solid #c98d5a;border-radius:3px;padding:3px 2px 5px}
+.shelf-row:last-child{border-bottom:none}
+.shelf-row.diapers{flex-wrap:wrap;align-content:flex-end;column-gap:2px;row-gap:2px;padding:3px 2px 4px}
+.shelf-item{touch-action:none;cursor:grab;transition:transform .15s ease;display:flex;align-items:flex-end;min-height:36px}
+.shelf-item:active{transform:scale(1.1) rotate(-3deg);cursor:grabbing}
+.shelf-item svg{width:100%;display:block}
+.deco-bottle{width:34%;opacity:.9}
+.deco-bottle svg{width:100%;display:block}
+.hamster{position:absolute;cursor:grab;width:min(40vw,170px)}
+.hamster:active{cursor:grabbing}
+.hamster-inner{position:relative;aspect-ratio:767/1200;width:100%;user-select:none;-webkit-user-select:none}
+.hamster-body{position:absolute;inset:0}
+.hamster-body>img{height:100%;width:100%;object-fit:contain;display:block;pointer-events:none}
+.face-svg{pointer-events:none;position:absolute;inset:0;height:100%;width:100%}
+.pacifier-wrap{position:absolute;left:50%;top:45%;width:36%}
+.pacifier-wrap svg{width:100%;display:block}
+.spoon-wrap{pointer-events:none;position:absolute;left:38%;top:40%;width:62%}
+.spoon-wrap svg{width:100%;display:block}
+.overlay{pointer-events:none;position:absolute;inset:0}
+.pat-rings{pointer-events:none;position:absolute;left:0;right:0;top:-2%;display:flex;justify-content:center}
+.smell{font-size:1.125rem;font-weight:900;color:#9dbe8c}
+.zzz{font-weight:900;color:#8d7fc4}
+.bed-blanket{position:absolute;left:71.2%;bottom:6%;width:25.6%;height:13%;transition:height .5s ease;z-index:20;pointer-events:none;border-radius:18px 18px 10px 10px;
+  background:radial-gradient(circle,rgba(255,255,255,.75) 4px,transparent 5px) 0 0/42px 30px,linear-gradient(to bottom,#ffc9da,#ffabc4);
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.55),0 4px 8px rgba(90,50,20,.15);opacity:.96}
+.bed-blanket.tucked{height:19%}
+.sleep-dim{pointer-events:none;position:absolute;inset:0;z-index:35;background:rgba(43,33,53,.2)}
+.particles{pointer-events:none;position:absolute;inset:0;z-index:36;overflow:hidden}
+.particle{position:absolute}
+.hint{padding:.5rem 1rem .25rem;text-align:center;font-size:.875rem;color:var(--dim);margin:0}
+.hint .counts{display:block;margin-top:.125rem;font-size:.75rem}
+.care-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:.625rem;padding:.25rem 1rem 1rem}
+.care-btn{position:relative;display:flex;min-height:4rem;flex-direction:column;align-items:center;justify-content:center;gap:.125rem;border-radius:1.5rem;padding:.5rem 0;font-size:15px;font-weight:700;color:#4a2c1a;box-shadow:0 4px 0 rgba(74,44,26,.18);transition:transform .1s}
+.care-btn:active{transform:translateY(4px);box-shadow:none}
+.care-btn .emoji{font-size:1.5rem;line-height:1}
+.care-btn.active{box-shadow:0 0 0 3px #ff7d9c,0 4px 0 rgba(74,44,26,.18)}
+.ghost{pointer-events:none;position:fixed;z-index:50;transform:translate(-50%,-50%);filter:drop-shadow(0 10px 10px rgba(90,50,20,.35));width:4rem}
+.ghost.food{width:7rem}
+.ghost svg,.fly svg{width:100%;display:block}
+.fly{pointer-events:none;position:fixed;left:0;top:0;z-index:50;width:3.5rem}
+.fly.food{width:6rem}
+
+/* hamster animations — her picture is untouched, these only move it and the props */
+.body-idle,.body-pat,.body-pinch,.body-sad,.body-chew,.body-drink,.body-lean,.body-happy,.body-diaper,.body-sleep{transform-origin:50% 96%;will-change:transform}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,.994)}}
+.body-idle{animation:breathe 2.6s ease-in-out infinite}
+@keyframes body-pat{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-2.6deg) translateY(4px) scale(1.01,.985)}55%{transform:rotate(2.4deg) translateY(5px) scale(1.01,.985)}80%{transform:rotate(-1.2deg) translateY(2px)}}
+.body-pat{animation:body-pat .9s ease-in-out infinite}
+@keyframes body-pinch{0%{transform:scale(1,1)}16%{transform:scale(.962,1.02)}34%{transform:scale(.974,1.012) rotate(-.5deg)}54%{transform:scale(.958,1.024) rotate(.5deg)}74%{transform:scale(.972,1.014) rotate(-.4deg)}100%{transform:scale(.965,1.018)}}
+.body-pinch{transform-origin:50% 40%;animation:body-pinch 1.55s ease-in-out forwards}
+.cheek-puff{transform-box:fill-box;transform-origin:50% 88%;animation:cheek-puff 1.55s ease-in-out forwards}
+@keyframes cheek-puff{0%{transform:scale(.62,.5) translateY(16px)}18%{transform:scale(1.08,1.12) translateY(-4px)}32%{transform:scale(1,1) translateY(0)}50%{transform:scale(1.045,1.06) translateY(-2px)}68%{transform:scale(1.005,1.01)}86%{transform:scale(1.04,1.05) translateY(-2px)}100%{transform:scale(1.02,1.03) translateY(-1px)}}
+@keyframes body-sad{0%,100%{transform:translateY(0) rotate(0) scale(1,1)}18%{transform:translateY(3px) rotate(-.7deg) scale(1.006,.992)}38%{transform:translateY(0) rotate(.5deg)}58%{transform:translateY(4px) rotate(.7deg) scale(1.006,.99)}78%{transform:translateY(1px) rotate(-.4deg)}}
+.body-sad{animation:body-sad .85s ease-in-out infinite}
+@keyframes body-chew{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(4px) scale(1.012,.988)}}
+.body-chew{animation:body-chew .34s ease-in-out infinite}
+@keyframes body-drink{0%,100%{transform:rotate(-.7deg) translateY(0)}50%{transform:rotate(.7deg) translateY(3px)}}
+.body-drink{animation:body-drink .95s ease-in-out infinite}
+@keyframes body-lean{0%{transform:scale(1) translateY(0)}100%{transform:scale(1.035) translateY(4px)}}
+.body-lean{animation:body-lean .45s ease-out forwards}
+@keyframes body-happy{0%,100%{transform:translateY(0) scale(1,1)}32%{transform:translateY(-16px) scale(.99,1.02)}55%{transform:translateY(0) scale(1.02,.97)}78%{transform:translateY(-8px) scale(1,1.01)}}
+.body-happy{animation:body-happy .8s ease-in-out}
+@keyframes body-diaper{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-14px) rotate(-2.4deg)}48%{transform:translateY(0) rotate(2.2deg) scale(1.02,.97)}72%{transform:translateY(-9px) rotate(-1.4deg)}}
+.body-diaper{animation:body-diaper .62s ease-in-out infinite}
+@keyframes body-sleep{0%,100%{transform:rotate(-1.1deg) scale(1,1)}50%{transform:rotate(-1.1deg) scale(1.01,.99)}}
+.body-sleep{animation:body-sleep 3.4s ease-in-out infinite}
+@keyframes body-drag{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+.body-drag{transform-origin:50% 8%;animation:body-drag .55s ease-in-out infinite}
+@keyframes pacifier-pop{0%{transform:translate(-50%,-160%) scale(.6) rotate(-14deg);opacity:0}60%{transform:translate(-50%,-50%) scale(1.12) rotate(3deg);opacity:1}100%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}}
+.pacifier-pop{animation:pacifier-pop .5s ease-out forwards}
+@keyframes pacifier-suck{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.pacifier-suck{animation:pacifier-suck .9s ease-in-out .5s infinite}
+@keyframes spoon-in{0%{transform:translateX(52%) rotate(3deg);opacity:0}18%{opacity:1}62%,100%{transform:translateX(0) rotate(0);opacity:1}}
+.spoon-in{animation:spoon-in .8s ease-out forwards}
+@keyframes spoon-out{0%,22%{transform:translateX(0) rotate(0);opacity:1}78%{transform:translateX(46%) rotate(3deg);opacity:1}100%{transform:translateX(58%) rotate(4deg);opacity:0}}
+.spoon-out{animation:spoon-out 1.05s ease-in forwards}
+.tear-drop{position:absolute;width:13px;height:19px;background:#7fd4f2;border-radius:50% 50% 60% 60%/68% 68% 42% 42%;clip-path:polygon(50% 0,100% 62%,82% 100%,18% 100%,0 62%);animation:tear-fall .75s ease-in infinite}
+@keyframes tear-fall{0%{transform:translateY(0) scale(.55);opacity:0}18%{opacity:1}100%{transform:translateY(64px) scale(1.05);opacity:0}}
+.pat-ring-div{position:absolute;width:42%;height:26px;border:4px solid #ff9eb5;border-radius:50%;animation:pat-ring .85s ease-out infinite}
+@keyframes pat-ring{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.45);opacity:0}}
+@keyframes heart-float{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--drift,0px),-120px) scale(1.1) rotate(var(--tilt,10deg));opacity:0}}
+.heart-particle{animation:heart-float 1.7s ease-out forwards}
+@keyframes sparkle-pop{0%{transform:scale(0) rotate(0);opacity:0}35%{opacity:1}100%{transform:scale(1.25) rotate(50deg) translateY(-16px);opacity:0}}
+.sparkle-particle{animation:sparkle-pop 1.1s ease-out forwards}
+@keyframes bubble-pop{0%{transform:scale(.7) translateY(6px);opacity:0}60%{transform:scale(1.06) translateY(0);opacity:1}100%{transform:scale(1);opacity:1}}
+.bubble-pop{animation:bubble-pop .35s ease-out}
+@keyframes zzz-float{0%{transform:translate(0,0) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(26px,-70px) scale(1.3);opacity:0}}
+.zzz-span{position:absolute;animation:zzz-float 2.6s ease-out infinite}
+@keyframes smell-wave{0%,100%{transform:translateY(0) rotate(90deg);opacity:.3}50%{transform:translateY(-6px) rotate(90deg);opacity:.9}}
+.smell-wave{position:absolute;display:inline-block;animation:smell-wave 1.4s ease-in-out infinite}
+@keyframes fly-item{0%{transform:translate(var(--fx),var(--fy)) translate(-50%,-50%) scale(.9) rotate(-6deg);opacity:1}55%{transform:translate(calc((var(--fx) + var(--tx))/2),calc((var(--fy) + var(--ty))/2 - 72px)) translate(-50%,-50%) scale(1.12) rotate(5deg);opacity:1}100%{transform:translate(var(--tx),var(--ty)) translate(-50%,-50%) scale(.75);opacity:.9}}
+.fly-item{animation:fly-item .55s ease-in-out forwards}
+@keyframes diaper-wiggle{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+.diaper-wiggle{animation:diaper-wiggle .8s ease-in-out infinite}
+.face-in{transform-box:fill-box;transform-origin:50% 55%;animation:face-in .3s ease-out}
+@keyframes face-in{0%{transform:scale(.93,.9) translateY(7px)}60%{transform:scale(1.015,1.02) translateY(-2px)}100%{transform:scale(1,1) translateY(0)}}
+@media (prefers-reduced-motion:reduce){
+  .body-idle,.body-pat,.body-pinch,.body-sad,.body-chew,.body-drink,.body-sleep,.pacifier-suck,.spoon-in,.spoon-out,.face-in,.cheek-puff{animation:none}
+  .pacifier-pop{animation:none;transform:translate(-50%,-50%)}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="meters">
+    <div class="meter"><div class="meter-top"><span>🍚 饱饱</span><span class="val" id="m-full-val">…</span></div><div class="meter-bar"><div class="meter-fill" id="m-full" style="width:0;background:#f5a13d"></div></div></div>
+    <div class="meter"><div class="meter-top"><span>🧷 干爽</span><span class="val" id="m-clean-val">…</span></div><div class="meter-bar"><div class="meter-fill" id="m-clean" style="width:0;background:#57b8d4"></div></div></div>
+    <div class="meter"><div class="meter-top"><span>💗 开心</span><span class="val" id="m-happy-val">…</span></div><div class="meter-bar"><div class="meter-fill" id="m-happy" style="width:0;background:#ff7d9c"></div></div></div>
+  </div>
+
+  <div class="bubble-wrap"><div class="bubble bubble-pop" id="bubble" role="status">你来啦！</div></div>
+
+  <div class="room-wrap">
+    <div class="room" id="room">
+      <svg aria-hidden viewBox="0 0 200 170" class="window-deco">
+        <rect x="18" y="10" width="164" height="140" rx="14" fill="#bfe6f7" stroke="#c98d5a" stroke-width="9"/>
+        <circle cx="62" cy="52" r="19" fill="#ffd94d"/>
+        <ellipse cx="128" cy="58" rx="30" ry="14" fill="#ffffff" opacity="0.95"/>
+        <ellipse cx="86" cy="104" rx="36" ry="15" fill="#ffffff" opacity="0.85"/>
+        <path d="M100 12 V148 M20 80 H180" stroke="#c98d5a" stroke-width="7"/>
+        <path d="M6 4 Q34 60 14 150 L40 150 Q34 70 44 4 Z" fill="#ffb9cd"/>
+        <path d="M194 4 Q166 60 186 150 L160 150 Q166 70 156 4 Z" fill="#ffb9cd"/>
+        <rect x="0" y="0" width="200" height="12" rx="6" fill="#a06a3c"/>
+      </svg>
+      <svg aria-hidden viewBox="0 0 110 92" class="picture-deco">
+        <rect x="4" y="4" width="102" height="84" rx="10" fill="#fff8ec" stroke="#c98d5a" stroke-width="7"/>
+        <path d="M55 72 C30 52 26 36 38 27 C47 20 55 27 55 34 C55 27 63 20 72 27 C84 36 80 52 55 72 Z" fill="#ff8fab"/>
+        <circle cx="44" cy="40" r="4" fill="#ffd9e4"/>
+      </svg>
+      <div aria-hidden class="rug"></div>
+
+      <div class="bed" id="bed" aria-hidden="true">
+        <svg viewBox="0 0 200 460">
+          <rect x="10" y="24" width="180" height="88" rx="30" fill="#c98d5a"/>
+          <rect x="28" y="42" width="144" height="54" rx="22" fill="#e0aa72"/>
+          <circle cx="22" cy="20" r="12" fill="#a06a3c"/><circle cx="178" cy="20" r="12" fill="#a06a3c"/>
+          <rect x="16" y="98" width="168" height="322" rx="26" fill="#ffffff" stroke="#ecd9c4" stroke-width="4"/>
+          <rect x="40" y="108" width="120" height="60" rx="24" fill="#ffeef4" stroke="#f3c6d4" stroke-width="4"/>
+          <path d="M62 138 q12 -9 24 0 q12 9 24 0 q8 -6 16 -2" fill="none" stroke="#f3c6d4" stroke-width="4" stroke-linecap="round"/>
+          <rect x="16" y="292" width="168" height="128" rx="24" fill="#ffc2d4"/>
+          <circle cx="56" cy="330" r="7" fill="#fff0f4"/><circle cx="104" cy="356" r="6" fill="#fff0f4"/>
+          <circle cx="148" cy="326" r="7" fill="#fff0f4"/><circle cx="76" cy="388" r="6" fill="#fff0f4"/>
+          <circle cx="138" cy="392" r="6" fill="#fff0f4"/>
+          <rect x="10" y="400" width="180" height="42" rx="20" fill="#c98d5a"/>
+          <rect x="28" y="412" width="144" height="18" rx="9" fill="#e0aa72"/>
+          <rect x="28" y="440" width="14" height="18" rx="6" fill="#a06a3c"/>
+          <rect x="158" y="440" width="14" height="18" rx="6" fill="#a06a3c"/>
+        </svg>
+      </div>
+
+      <div class="table">
+        <button type="button" class="shelf-item food-btn" id="food-btn" aria-label="桌上的饭饭，把勺子拖到鼠宝宝嘴边喂她，点一下也可以"></button>
+        <svg aria-hidden viewBox="0 0 120 92" class="table-svg">
+          <ellipse cx="60" cy="14" rx="58" ry="13" fill="#c98d5a"/>
+          <ellipse cx="60" cy="10" rx="58" ry="13" fill="#e0aa72"/>
+          <rect x="54" y="20" width="12" height="52" rx="5" fill="#b57a48"/>
+          <ellipse cx="60" cy="80" rx="34" ry="8" fill="#a06a3c"/>
+        </svg>
+      </div>
+
+      <div class="shelf">
+        <div class="shelf-row">
+          <button type="button" class="shelf-item" id="pacifier-btn" style="width:54%" aria-label="货架上的奶嘴，拖给鼠宝宝"></button>
+        </div>
+        <div class="shelf-row">
+          <button type="button" class="shelf-item" id="bottle-btn" style="width:42%" aria-label="货架上的奶瓶，拖给鼠宝宝喝奶"></button>
+          <div aria-hidden class="deco-bottle" id="deco-bottle"></div>
+        </div>
+        <div class="shelf-row diapers" id="diaper-row"></div>
+      </div>
+
+      <div class="hamster" id="hamster" role="img" aria-label="鼠宝宝，可以拖动她，把她拖到床上睡觉">
+        <div class="hamster-inner"><div class="hamster-body body-idle" id="hamster-body"></div></div>
+      </div>
+
+      <div aria-hidden class="bed-blanket" id="blanket"></div>
+      <div aria-hidden class="sleep-dim" id="sleep-dim" style="display:none"></div>
+      <div aria-hidden class="particles" id="particles"></div>
+    </div>
+  </div>
+
+  <p class="hint">把勺子拖到她嘴边喂她（点饭碗也行）· 货架上的东西拖给她 · 把她拖到床上睡觉
+    <span class="counts" id="counts"></span>
+  </p>
+
+  <div class="care-btns">
+    <button type="button" class="care-btn" id="btn-pat" style="background:#ffe0e9" aria-label="摸摸头"><span class="emoji">🤲</span>摸摸头</button>
+    <button type="button" class="care-btn" id="btn-pinch" style="background:#ffe3c2" aria-label="捏捏脸"><span class="emoji">🤏</span>捏捏脸</button>
+    <button type="button" class="care-btn" id="btn-bed" style="background:#e6def7" aria-label="抱到床上"><span class="emoji" id="btn-bed-emoji">🛏️</span><span id="btn-bed-label">抱到床上</span></button>
+  </div>
+</div>
+<div id="ghost-layer"></div>
+<script>
+"use strict";
+/* Share version: same room and play as the original 鼠宝宝互动.
+   Each visitor's care state lives in their own browser, so everyone
+   who opens the link raises their own 鼠宝宝. */
+var DIAPERS=[
+  {id:"pink",label:"粉色",fill:"#ffc2d4",stroke:"#e87d9d"},
+  {id:"yellow",label:"黄色",fill:"#ffe29a",stroke:"#e0aa3e"},
+  {id:"mint",label:"薄荷绿",fill:"#b5e8cd",stroke:"#5cb98c"},
+  {id:"purple",label:"紫色",fill:"#dec6f5",stroke:"#a87fd4"},
+  {id:"blue",label:"蓝色",fill:"#b3e2f5",stroke:"#5fa8c4"}
+];
+function poseSet(base){var s={original:"assets/"+base+".webp",blue:"assets/"+base+".webp"};
+  ["pink","yellow","mint","purple"].forEach(function(c){s[c]="assets/"+base+"-"+c+".webp";});return s;}
+var DRINK_OPEN=poseSet("hamster-drink-open"),DRINK=poseSet("hamster-drink"),LAUGH=poseSet("hamster-laugh"),
+    CRY=poseSet("hamster-cry"),EAT_WAIT=poseSet("hamster-eat-wait"),EAT_CHEW=poseSet("hamster-eat-chew"),
+    EAT_SMILE=poseSet("hamster-eat-smile");
+var POSE_SETS=[DRINK_OPEN,DRINK,LAUGH,CRY,EAT_WAIT,EAT_CHEW,EAT_SMILE];
+var IDLE_LINES=["陪我玩嘛～","鼠宝宝今天也可爱吗？","摸摸我的头嘛…","肚肚圆圆的，嘿嘿","货架上有好吃的哦","想去床上打个滚～"];
+var PAT_LINES=["嘿嘿，好舒服～","再摸摸，再摸摸！","最喜欢你了♡","眯眯眼，幸福～"];
+var PINCH_LINES=["呜呜…脸脸痛痛","呜…好委屈","眼泪掉下来了呜"];
+var HOME={x:45.5,y:99},BED_POS={x:84,y:95};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]||a[0]||"";};
+var diaperOf=function(id){return DIAPERS.filter(function(d){return d.id===id;})[0];};
+var clamp=function(n){return Math.max(0,Math.min(100,Math.round(n)));};
+
+/* ---------- per-visitor state ---------- */
+var STORE_KEY="shu-bao-bao-share-v1";
+var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",
+  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,updatedAt:Date.now()};
+try{
+  var saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
+  if(saved&&typeof saved==="object"){
+    ["fullness","cleanliness","happiness","feedCount","diaperCount","patCount","pinchCount"].forEach(function(k){
+      if(typeof saved[k]==="number")state[k]=saved[k];});
+    state.pacifier=!!saved.pacifier;
+    if(["original","pink","yellow","mint","purple","blue"].indexOf(saved.diaperColor)>=0)state.diaperColor=saved.diaperColor;
+    /* needs drift down gently with real time away, floored so she
+       never comes back miserable */
+    var hoursAway=(Date.now()-(saved.updatedAt||Date.now()))/3600000;
+    if(hoursAway>=0.05){
+      state.fullness=Math.max(15,clamp(state.fullness-hoursAway*6));
+      state.cleanliness=Math.max(20,clamp(state.cleanliness-hoursAway*4));
+      state.happiness=Math.max(30,clamp(state.happiness-hoursAway*3));
+    }
+  }
+}catch(e){}
+function save(){state.updatedAt=Date.now();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function care(action,color){
+  if(action==="feed"){state.fullness=clamp(state.fullness+28);state.happiness=clamp(state.happiness+8);
+    state.cleanliness=clamp(state.cleanliness-6);state.feedCount++;state.pacifier=false;}
+  else if(action==="diaper"){state.cleanliness=100;if(color)state.diaperColor=color;
+    state.happiness=clamp(state.happiness+7);state.diaperCount++;}
+  else if(action==="pacifier_on"){state.pacifier=true;state.happiness=clamp(state.happiness+6);}
+  else if(action==="pacifier_off"){state.pacifier=false;}
+  else if(action==="pat"){state.happiness=clamp(state.happiness+10);state.patCount++;}
+  else if(action==="pinch"){state.happiness=clamp(state.happiness-3);state.pinchCount++;}
+  else if(action==="sleep"){state.happiness=clamp(state.happiness+5);state.fullness=clamp(state.fullness-4);}
+  save();renderMeters();
+}
+
+/* ---------- item drawings ---------- */
+function pacifierSvg(){return '<svg viewBox="0 0 120 104" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.25))">'
++'<path d="M14 34 Q14 8 44 10 Q60 20 76 10 Q106 8 106 34 Q106 58 76 58 L44 58 Q14 58 14 34 Z" fill="#f7e3a1" stroke="#d9a94a" stroke-width="4" stroke-linejoin="round"/>'
++'<circle cx="34" cy="34" r="6" fill="#f2c96b"/><circle cx="86" cy="34" r="6" fill="#f2c96b"/>'
++'<circle cx="60" cy="36" r="17" fill="#fbeec0" stroke="#d9a94a" stroke-width="4"/>'
++'<path d="M38 48 A24 24 0 1 0 82 48" fill="none" stroke="#e8823c" stroke-width="10" stroke-linecap="round"/></svg>';}
+function bottleSvg(small){return '<svg viewBox="0 0 80 140" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.22))">'
++'<path d="M32 34 Q32 8 40 6 Q48 8 48 34 Z" fill="#f6c177" stroke="#d99a4e" stroke-width="3"/>'
++'<rect x="24" y="32" width="32" height="14" rx="6" fill="#ff9eb5" stroke="#e87d9d" stroke-width="3"/>'
++'<path d="M26 46 L54 46 Q66 58 66 76 L66 118 Q66 134 50 134 L30 134 Q14 134 14 118 L14 76 Q14 58 26 46 Z" fill="#eaf7fc" stroke="#9fc9d8" stroke-width="4"/>'
++'<path d="M18 '+(small?92:74)+' L62 '+(small?92:74)+' L62 118 Q62 130 50 130 L30 130 Q18 130 18 118 Z" fill="#fff3d6"/>'
++'<path d="M24 84 h10 M24 98 h10 M24 112 h10" stroke="#c9a86a" stroke-width="3" stroke-linecap="round"/>'
++'<circle cx="48" cy="102" r="4" fill="#ffffff" opacity="0.8"/><circle cx="40" cy="116" r="3" fill="#ffffff" opacity="0.8"/></svg>';}
+function diaperSvg(fill,stroke){return '<svg viewBox="0 0 120 84" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.22))">'
++'<path d="M8 14 Q60 30 112 14 L106 48 Q84 76 60 76 Q36 76 14 48 Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="5" stroke-linejoin="round"/>'
++'<path d="M8 28 Q60 44 112 28" fill="none" stroke="'+stroke+'" stroke-width="3.5" opacity="0.65"/>'
++'<rect x="13" y="15" width="18" height="12" rx="4" fill="#ffffff" stroke="'+stroke+'" stroke-width="3"/>'
++'<rect x="89" y="15" width="18" height="12" rx="4" fill="#ffffff" stroke="'+stroke+'" stroke-width="3"/>'
++'<circle cx="46" cy="52" r="4.5" fill="#ffffff" opacity="0.75"/><circle cx="68" cy="60" r="3.5" fill="#ffffff" opacity="0.75"/>'
++'<circle cx="76" cy="44" r="3" fill="#ffffff" opacity="0.75"/></svg>';}
+function foodBowlSvg(scoopsLeft){
+  var sink=(3-Math.max(0,Math.min(3,scoopsLeft)))*10;
+  return '<svg viewBox="0 0 130 92" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.25))">'
+  +(scoopsLeft>0?'<path d="M44 26 q-6 -10 0 -18 M66 28 q-6 -10 0 -18 M88 26 q-6 -10 0 -18" fill="none" stroke="#cbb59b" stroke-width="4" stroke-linecap="round" opacity="0.8"/>':'')
+  +'<g transform="translate(0 '+sink+')">'
+  +'<path d="M22 52 Q26 28 52 30 Q60 20 72 28 Q102 26 108 52 Z" fill="#ffffff" stroke="#e8dcc8" stroke-width="3"/>'
+  +'<circle cx="48" cy="40" r="5" fill="#f58a3c"/><circle cx="70" cy="34" r="4.5" fill="#9dbe8c"/>'
+  +'<circle cx="86" cy="44" r="5" fill="#f28ca0"/><circle cx="60" cy="46" r="4" fill="#f5c13d"/></g>'
+  +'<path d="M10 52 A55 36 0 0 0 120 52 Z" fill="#f6a8b8" stroke="#d98a9b" stroke-width="4"/>'
+  +'<ellipse cx="65" cy="52" rx="55" ry="9" fill="#fbd9e2" stroke="#d98a9b" stroke-width="3"/>'
+  +'<path d="M34 74 q8 7 16 0 q8 7 16 0 q8 7 16 0" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity="0.85"/></svg>';}
+function spoonSvg(withFood){return '<svg aria-hidden="true" viewBox="0 0 220 76" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.25))">'
++'<path d="M78 34 Q150 26 208 22 Q218 22 218 30 Q218 38 208 39 Q150 44 80 46 Z" fill="#e3b3a2" stroke="#b97a63" stroke-width="4" stroke-linejoin="round"/>'
++'<ellipse cx="46" cy="40" rx="42" ry="25" fill="#eec0b0" stroke="#b97a63" stroke-width="4"/>'
++'<ellipse cx="46" cy="39" rx="31" ry="16" fill="#e2ab98"/>'
++(withFood?'<path d="M20 36 Q24 16 44 17 Q52 8 62 16 Q76 20 73 36 Q46 44 20 36 Z" fill="#ffffff" stroke="#e8dcc8" stroke-width="3"/>'
++'<circle cx="38" cy="26" r="4" fill="#f58a3c"/><circle cx="56" cy="30" r="3.5" fill="#9dbe8c"/>':'')+'</svg>';}
+function itemSvg(item){
+  if(item.type==="diaper"){var d=diaperOf(item.color);return diaperSvg(d?d.fill:"#ffb9cd",d?d.stroke:"#e87d9d");}
+  if(item.type==="pacifier")return pacifierSvg();
+  if(item.type==="bottle")return bottleSvg(false);
+  return spoonSvg(true);
+}
+
+/* ---------- face overlay (pinch / sleep / blink on her usual picture) ---------- */
+function faceSvg(expression,showPacifier,blink){
+  var ink="#2a1a14",browInk="#b07a63";
+  if(expression==="normal"&&!blink)return "";
+  var coverEyes='<ellipse cx="237" cy="402" rx="78" ry="68" fill="#ffffff"/><ellipse cx="526" cy="402" rx="78" ry="68" fill="#ffffff"/>';
+  var coverBrows='<ellipse cx="250" cy="296" rx="56" ry="26" fill="#ffffff"/><ellipse cx="514" cy="296" rx="56" ry="26" fill="#ffffff"/>';
+  var coverMouth='<rect x="292" y="498" width="183" height="72" rx="36" fill="#ffffff"/>';
+  var blinkArcs='<path d="M200 398 Q237 424 274 398" fill="none" stroke="'+ink+'" stroke-width="12" stroke-linecap="round"/>'
+    +'<path d="M489 398 Q526 424 563 398" fill="none" stroke="'+ink+'" stroke-width="12" stroke-linecap="round"/>';
+  if(expression==="normal")
+    return '<svg aria-hidden="true" viewBox="0 0 767 1200" class="face-svg">'+coverEyes+blinkArcs+'</svg>';
+  var inner="";
+  if(expression==="sleep"){
+    inner='<path d="M208 302 L284 290" fill="none" stroke="'+browInk+'" stroke-width="16" stroke-linecap="round"/>'
+      +'<path d="M555 302 L479 290" fill="none" stroke="'+browInk+'" stroke-width="16" stroke-linecap="round"/>'+blinkArcs;
+  }else if(expression==="pinch"){
+    inner='<defs><radialGradient id="cheek-puff-grad" cx="50%" cy="32%" r="75%">'
+      +'<stop offset="0%" stop-color="#fad3d8"/><stop offset="62%" stop-color="#f6bcc4"/><stop offset="100%" stop-color="#f0a7b3"/>'
+      +'</radialGradient></defs>'
+      +'<g class="cheek-puff"><ellipse cx="162" cy="478" rx="94" ry="74" fill="url(#cheek-puff-grad)"/>'
+      +'<ellipse cx="134" cy="446" rx="42" ry="24" fill="#ffffff" opacity="0.4"/>'
+      +'<path d="M78 486 Q160 388 262 492" fill="none" stroke="#c98a7a" stroke-width="7" stroke-linecap="round" opacity="0.85"/></g>'
+      +'<g class="cheek-puff"><ellipse cx="605" cy="478" rx="94" ry="74" fill="url(#cheek-puff-grad)"/>'
+      +'<ellipse cx="577" cy="446" rx="42" ry="24" fill="#ffffff" opacity="0.4"/>'
+      +'<path d="M689 486 Q607 388 505 492" fill="none" stroke="#c98a7a" stroke-width="7" stroke-linecap="round" opacity="0.85"/></g>'
+      +'<path d="M204 308 Q244 278 290 294" fill="none" stroke="'+browInk+'" stroke-width="16" stroke-linecap="round"/>'
+      +'<path d="M563 308 Q523 278 477 294" fill="none" stroke="'+browInk+'" stroke-width="16" stroke-linecap="round"/>'
+      +'<ellipse cx="237" cy="406" rx="40" ry="50" fill="'+ink+'"/><ellipse cx="526" cy="406" rx="40" ry="50" fill="'+ink+'"/>'
+      +'<circle cx="251" cy="390" r="11" fill="#ffffff"/><circle cx="540" cy="390" r="11" fill="#ffffff"/>'
+      +'<circle cx="226" cy="422" r="5" fill="#ffffff"/><circle cx="515" cy="422" r="5" fill="#ffffff"/>'
+      +(!showPacifier?coverMouth
+        +'<ellipse cx="383" cy="548" rx="26" ry="40" fill="#b96a5b" stroke="#a86a58" stroke-width="5"/>'
+        +'<ellipse cx="383" cy="568" rx="14" ry="10" fill="#f6c1ab"/>':'');
+  }
+  return '<svg aria-hidden="true" viewBox="0 0 767 1200" class="face-svg">'+coverEyes
+    +((expression==="sleep"||expression==="pinch")?coverBrows:'')
+    +'<g class="face-in">'+inner+'</g></svg>';
+}
+
+/* ---------- play state ---------- */
+var phase="idle",busy=false,pos={x:HOME.x,y:HOME.y},inBed=false,draggingHer=false;
+var blink=false,drinkStage=0,bowlLeft=3,foodNear=false,ghostItem=null,flyItem=null;
+var timers=[],audioCtx=null,particleSeq=0;
+var $=function(id){return document.getElementById(id);};
+var roomEl=$("room"),hamsterEl=$("hamster"),bodyEl=$("hamster-body"),bedEl=$("bed"),bubbleEl=$("bubble");
+
+function isSleeping(){return phase==="sleep";}
+function isWet(){return state.cleanliness<45;}
+function say(line){
+  bubbleEl.textContent=line;
+  bubbleEl.classList.remove("bubble-pop");void bubbleEl.offsetWidth;bubbleEl.classList.add("bubble-pop");
+}
+function later(fn,ms){timers.push(setTimeout(fn,ms));}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function squeak(from,to,dur){
+  dur=dur||0.16;
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),t=audioCtx.currentTime;
+    osc.type="sine";osc.frequency.setValueAtTime(from,t);
+    osc.frequency.exponentialRampToValueAtTime(Math.max(60,to),t+dur);
+    gain.gain.setValueAtTime(0.0001,t);
+    gain.gain.exponentialRampToValueAtTime(0.12,t+0.03);
+    gain.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();osc.stop(t+dur+0.02);
+  }catch(e){}
+}
+function spawn(kind,count){
+  var colors=kind==="heart"?["#ff7d9c","#ff9eb5","#f45d84","#ffb3c6"]:["#ffc94d","#7fd4e8","#ff9eb5"];
+  var layer=$("particles");
+  for(var i=0;i<count;i++){
+    var s=document.createElement("span");
+    s.className="particle "+(kind==="heart"?"heart-particle":"sparkle-particle");
+    s.textContent=kind==="heart"?"♥":"✦";
+    s.style.left=(24+Math.random()*50)+"%";
+    s.style.top=(kind==="heart"?18+Math.random()*30:34+Math.random()*42)+"%";
+    s.style.fontSize=(15+Math.random()*17)+"px";
+    s.style.color=colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDelay=(Math.random()*0.45)+"s";
+    s.style.setProperty("--drift",(-42+Math.random()*84)+"px");
+    s.style.setProperty("--tilt",(-24+Math.random()*48)+"deg");
+    layer.appendChild(s);
+    (function(el){setTimeout(function(){el.remove();},2600);})(s);
+  }
+  while(layer.children.length>44)layer.firstChild.remove();
+}
+
+/* ---------- rendering ---------- */
+function renderMeters(){
+  $("m-full").style.width=state.fullness+"%";$("m-full-val").textContent=state.fullness;
+  $("m-clean").style.width=state.cleanliness+"%";$("m-clean-val").textContent=state.cleanliness;
+  $("m-happy").style.width=state.happiness+"%";$("m-happy-val").textContent=state.happiness;
+  $("counts").textContent="喂饭 ×"+state.feedCount+" · 换尿布 ×"+state.diaperCount
+    +" · 摸头 ×"+state.patCount+" · 捏脸 ×"+state.pinchCount;
+  var wiggle=isWet()&&!isSleeping();
+  document.querySelectorAll(".diaper-btn").forEach(function(b){b.classList.toggle("diaper-wiggle",wiggle);});
+  $("pacifier-btn").setAttribute("aria-label",state.pacifier?"货架上的奶嘴，点一下拿掉她嘴里的":"货架上的奶嘴，拖给鼠宝宝");
+}
+function renderBowl(){
+  var scoops=Math.max(0,bowlLeft-((ghostItem&&ghostItem.type==="food")||(flyItem&&flyItem.type==="food")?1:0));
+  $("food-btn").innerHTML=foodBowlSvg(scoops);
+}
+function hamsterSrc(){
+  if(state.diaperColor==="original")return "assets/hamster.png";
+  return "assets/hamster-diaper-"+state.diaperColor+".png";
+}
+function renderHamster(){
+  var anticipate=foodNear&&phase==="idle"&&!state.pacifier;
+  var inVideoPose=phase==="drink"||phase==="pat"||phase==="happy"||phase==="diaper"||phase==="pinchSad"
+    ||phase==="openMouth"||phase==="chewing"||phase==="eatSmile"||anticipate;
+  var showPacifier=state.pacifier&&!inVideoPose;
+  var bodyClass=draggingHer?"body-drag":phase==="pat"?"body-pat":phase==="pinch"?"body-pinch"
+    :phase==="pinchSad"?"body-sad":phase==="drink"?"body-drink":phase==="chewing"?"body-chew"
+    :phase==="eatSmile"?"body-idle":(phase==="openMouth"||anticipate)?"body-lean"
+    :phase==="happy"?"body-happy":phase==="diaper"?"body-diaper":phase==="sleep"?"body-sleep":"body-idle";
+  var videoSrc=phase==="drink"?(drinkStage===0?DRINK_OPEN:DRINK)[state.diaperColor]
+    :phase==="pinchSad"?CRY[state.diaperColor]
+    :(phase==="openMouth"||anticipate)?EAT_WAIT[state.diaperColor]
+    :phase==="chewing"?EAT_CHEW[state.diaperColor]
+    :phase==="eatSmile"?EAT_SMILE[state.diaperColor]
+    :LAUGH[state.diaperColor];
+  var expression=phase==="pinch"?"pinch":phase==="sleep"?"sleep":"normal";
+  var html='<img src="'+(inVideoPose?videoSrc:hamsterSrc())+'" alt="鼠宝宝" draggable="false">';
+  html+=faceSvg(expression,showPacifier,blink&&phase==="idle"&&!draggingHer&&!foodNear);
+  if(showPacifier)html+='<div aria-hidden="true" class="pacifier-wrap pacifier-pop"><div class="pacifier-suck">'+pacifierSvg()+'</div></div>';
+  if(phase==="openMouth")html+='<div aria-hidden="true" class="spoon-wrap spoon-in">'+spoonSvg(true)+'</div>';
+  if(phase==="chewing")html+='<div aria-hidden="true" class="spoon-wrap spoon-out">'+spoonSvg(false)+'</div>';
+  if(phase==="pinchSad"){
+    html+='<div aria-hidden="true" class="overlay">';
+    for(var i=0;i<3;i++)html+='<span class="tear-drop" style="left:22%;top:41%;animation-delay:'+(0.25+i*0.55)+'s"></span>';
+    for(var j=0;j<2;j++)html+='<span class="tear-drop" style="left:72%;top:41%;animation-delay:'+(0.6+j*0.7)+'s"></span>';
+    html+='</div>';
+  }
+  if(phase==="pat")html+='<div aria-hidden="true" class="pat-rings"><span class="pat-ring-div"></span>'
+    +'<span class="pat-ring-div" style="animation-delay:0.42s"></span></div>';
+  if(isWet()&&phase!=="diaper"&&phase!=="sleep")
+    html+='<div aria-hidden="true" class="overlay smell">'
+      +'<span class="smell-wave" style="left:4%;top:78%">〰</span>'
+      +'<span class="smell-wave" style="right:4%;top:78%;animation-delay:0.45s">〰</span></div>';
+  if(phase==="sleep")
+    html+='<div aria-hidden="true" class="overlay zzz">'
+      +'<span class="zzz-span" style="left:80%;top:12%;font-size:1.875rem">Z</span>'
+      +'<span class="zzz-span" style="left:85%;top:8%;font-size:1.5rem;animation-delay:0.85s">Z</span>'
+      +'<span class="zzz-span" style="left:89%;top:4%;font-size:1.125rem;animation-delay:1.7s">Z</span></div>';
+  bodyEl.className="hamster-body "+bodyClass;
+  bodyEl.innerHTML=html;
+  hamsterEl.style.left=pos.x+"%";hamsterEl.style.top=pos.y+"%";
+  hamsterEl.style.transform="translate(-50%,-100%) scale("+(draggingHer?1.04:inBed?0.74:1)+")";
+  hamsterEl.style.zIndex=draggingHer?40:inBed?15:30;
+  hamsterEl.style.transition=draggingHer?"none"
+    :"left 0.55s cubic-bezier(.34,1.4,.64,1), top 0.55s cubic-bezier(.34,1.4,.64,1), transform 0.4s ease";
+  hamsterEl.style.filter=draggingHer?"drop-shadow(0 18px 14px rgba(90,50,20,0.35))":"";
+  $("blanket").classList.toggle("tucked",inBed);
+  $("sleep-dim").style.display=isSleeping()?"block":"none";
+  $("btn-bed-emoji").textContent=isSleeping()?"☀️":"🛏️";
+  $("btn-bed-label").textContent=isSleeping()?"叫醒她":"抱到床上";
+  $("btn-bed").setAttribute("aria-label",isSleeping()?"叫醒她":"抱到床上");
+  $("btn-bed").classList.toggle("active",isSleeping());
+  renderMeters();renderBowl();
+}
+function preloadPoses(){POSE_SETS.forEach(function(set){var img=new Image();img.src=set[state.diaperColor];});}
+
+/* ---------- care flows ---------- */
+function finishHappy(line,ms){
+  phase="happy";say(line);spawn("heart",7);squeak(660,990,0.22);renderHamster();
+  later(function(){phase="idle";busy=false;renderHamster();},ms||950);
+}
+function doFood(){
+  clearTimers();busy=true;foodNear=false;care("feed");
+  var leftAfter=bowlLeft-1;bowlLeft=leftAfter;
+  var start=function(){
+    phase="openMouth";
+    say(leftAfter===2?"啊——":leftAfter===1?"啊——还要还要！":"最后一口啦，啊——");
+    squeak(700,1150,0.18);renderHamster();
+    later(function(){
+      phase="chewing";say("嚼嚼嚼…");squeak(420,300,0.12);renderHamster();
+      later(function(){squeak(420,300,0.12);},380);
+      later(function(){squeak(420,300,0.12);},760);
+      later(function(){
+        if(leftAfter<=0){finishHappy("吃饱饱啦，谢谢你♡",1300);
+          later(function(){bowlLeft=3;renderBowl();},1400);}
+        else{phase="eatSmile";say("嗯～好好吃！再来一勺嘛");spawn("heart",5);squeak(660,990,0.2);renderHamster();
+          later(function(){phase="idle";busy=false;renderHamster();},950);}
+      },1250);
+    },800);
+  };
+  if(state.pacifier){state.pacifier=false;save();say("先把奶嘴拿下来哦～");renderHamster();later(start,650);}
+  else start();
+}
+function doBottle(){
+  clearTimers();busy=true;care("feed");
+  var start=function(){
+    drinkStage=0;phase="drink";say("咕咚咕咚…奶奶好甜");squeak(520,760,0.2);renderHamster();
+    later(function(){squeak(520,760,0.2);},600);
+    later(function(){drinkStage=1;renderHamster();},950);
+    later(function(){squeak(520,760,0.2);},1400);
+    later(function(){squeak(520,760,0.2);},2000);
+    later(function(){finishHappy("喝饱啦，肚肚圆圆♡");},2650);
+  };
+  if(state.pacifier){state.pacifier=false;save();say("先把奶嘴拿下来哦～");renderHamster();later(start,650);}
+  else start();
+}
+function doDiaper(color){
+  clearTimers();busy=true;var wasWet=isWet();
+  state.diaperColor=color;care("diaper",color);preloadPoses();
+  phase="diaper";
+  var label=(diaperOf(color)||{}).label||"";
+  say(wasWet?"哇，换上"+label+"的新尿不湿啦！":"换一条"+label+"的，好看吗？");
+  squeak(560,840,0.18);renderHamster();
+  later(function(){spawn("sparkle",10);},650);
+  later(function(){finishHappy("干干爽爽，屁屁舒服啦！");},1650);
+}
+function doPacifier(){
+  clearTimers();
+  if(state.pacifier){
+    state.pacifier=false;care("pacifier_off");phase="pinchSad";say("呜…我的奶嘴…");
+    squeak(880,440,0.25);renderHamster();
+    later(function(){phase="idle";say("好吧，嘴巴自由啦");renderHamster();},1400);
+  }else{
+    state.pacifier=true;care("pacifier_on");phase="happy";say("啾啾啾…好安心♡");
+    squeak(980,700,0.14);spawn("heart",6);renderHamster();
+    later(function(){phase="idle";renderHamster();},1100);
+  }
+}
+function doPat(){
+  if(busy||isSleeping())return;
+  clearTimers();care("pat");phase="pat";say(pick(PAT_LINES));
+  squeak(760,1080,0.18);spawn("heart",8);renderHamster();
+  later(function(){spawn("heart",6);},650);
+  later(function(){phase="idle";renderHamster();},1900);
+}
+function doPinch(){
+  if(busy||isSleeping())return;
+  clearTimers();busy=true;care("pinch");phase="pinch";say("唔！脸脸被捏住啦…");
+  squeak(1150,1500,0.16);
+  try{if(navigator.vibrate)navigator.vibrate([35,55,35]);}catch(e){}
+  renderHamster();
+  later(function(){squeak(1250,1550,0.14);},520);
+  later(function(){phase="pinchSad";say(pick(PINCH_LINES));squeak(880,460,0.4);renderHamster();},1550);
+  later(function(){squeak(760,520,0.3);},2450);
+  later(function(){phase="idle";busy=false;say("哼…好啦，原谅你了");renderHamster();},3950);
+}
+function doBelly(){
+  if(busy||isSleeping())return;
+  clearTimers();care("pat");phase="happy";say("咯咯咯，好痒呀！");
+  squeak(900,1300,0.2);spawn("heart",6);renderHamster();
+  later(function(){phase="idle";renderHamster();},1150);
+}
+function goToBed(){
+  clearTimers();busy=false;inBed=true;pos={x:BED_POS.x,y:BED_POS.y};
+  care("sleep");phase="sleep";say("呼…呼…床好软，晚安哦");squeak(620,380,0.35);renderHamster();
+}
+function wakeUp(){
+  clearTimers();inBed=false;pos={x:HOME.x,y:HOME.y};phase="happy";
+  say("唔…睡醒啦！精神满满！");squeak(520,880,0.2);spawn("sparkle",6);renderHamster();
+  later(function(){phase="idle";renderHamster();},1000);
+}
+function applyItem(item){
+  if(isSleeping()){say("呼呼…她睡着啦，先点点她叫醒吧");return;}
+  if(busy)return;
+  if(item.type==="diaper")doDiaper(item.color);
+  else if(item.type==="pacifier")doPacifier();
+  else if(item.type==="bottle")doBottle();
+  else doFood();
+}
+
+/* ---------- dragging items from shelf / table ---------- */
+function hamsterRect(){return hamsterEl.getBoundingClientRect();}
+function flyToHer(item,fromX,fromY){
+  var r=hamsterRect();
+  var target=item.type==="diaper"?{x:r.left+r.width/2,y:r.top+r.height*0.8}
+    :item.type==="food"?{x:r.left+r.width*0.62,y:r.top+r.height*0.47}
+    :{x:r.left+r.width/2,y:r.top+r.height*0.42};
+  flyItem=item;renderBowl();
+  var el=document.createElement("div");
+  el.className="fly fly-item"+(item.type==="food"?" food":"");
+  el.setAttribute("aria-hidden","true");
+  el.style.setProperty("--fx",fromX+"px");el.style.setProperty("--fy",fromY+"px");
+  el.style.setProperty("--tx",target.x+"px");el.style.setProperty("--ty",target.y+"px");
+  el.innerHTML=itemSvg(item);
+  $("ghost-layer").appendChild(el);
+  el.addEventListener("animationend",function(){el.remove();flyItem=null;applyItem(item);});
+}
+var itemDrag=null;
+function bindItem(el,item){
+  el.addEventListener("pointerdown",function(e){
+    itemDrag={item:item,startX:e.clientX,startY:e.clientY,moved:false};
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  el.addEventListener("pointermove",function(e){
+    var d=itemDrag;if(!d)return;
+    if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>9)d.moved=true;
+    if(d.moved){
+      ghostItem=d.item;
+      var layer=$("ghost-layer"),g=layer.querySelector(".ghost");
+      if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");layer.appendChild(g);}
+      g.className="ghost"+(d.item.type==="food"?" food":"");
+      g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";
+      if(g.dataset.kind!==d.item.type+(d.item.color||"")){g.innerHTML=itemSvg(d.item);g.dataset.kind=d.item.type+(d.item.color||"");}
+      renderBowl();
+    }
+    if(d.item.type==="food"&&d.moved&&phase==="idle"&&!isSleeping()){
+      var r=hamsterRect();
+      var near=Math.hypot(e.clientX-(r.left+r.width*0.5),e.clientY-(r.top+r.height*0.47))<r.width*0.62;
+      if(near&&!foodNear)say("啊——");
+      if(near!==foodNear){foodNear=near;renderHamster();}
+    }
+  });
+  function end(e,cancelled){
+    var d=itemDrag;itemDrag=null;ghostItem=null;
+    var g=$("ghost-layer").querySelector(".ghost");if(g)g.remove();
+    if(foodNear){foodNear=false;}
+    renderBowl();
+    if(!d||cancelled){renderHamster();return;}
+    if(!d.moved){
+      var r=el.getBoundingClientRect();
+      flyToHer(d.item,r.left+r.width/2,r.top+r.height/2);
+      return;
+    }
+    var hr=hamsterRect(),pad=36;
+    if(d.item.type==="food"&&Math.hypot(e.clientX-(hr.left+hr.width*0.5),e.clientY-(hr.top+hr.height*0.47))<hr.width*0.72){
+      renderHamster();applyItem(d.item);
+    }else if(d.item.type!=="food"&&e.clientX>hr.left-pad&&e.clientX<hr.right+pad
+      &&e.clientY>hr.top-pad&&e.clientY<hr.bottom+pad){
+      applyItem(d.item);
+    }else{
+      renderHamster();
+      say(d.item.type==="food"?"把勺子送到她嘴边嘛～":"拖到鼠宝宝身上给我嘛～");
+    }
+  }
+  el.addEventListener("pointerup",function(e){end(e,false);});
+  el.addEventListener("pointercancel",function(e){end(e,true);});
+  el.addEventListener("click",function(e){if(e.detail===0)applyItem(item);});
+}
+
+/* ---------- dragging the hamster herself ---------- */
+var herDrag=null;
+hamsterEl.addEventListener("pointerdown",function(e){
+  herDrag={startX:e.clientX,startY:e.clientY,moved:false};
+  try{hamsterEl.setPointerCapture(e.pointerId);}catch(err){}
+});
+hamsterEl.addEventListener("pointermove",function(e){
+  var d=herDrag;if(!d)return;
+  var room=roomEl.getBoundingClientRect();
+  if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)>10&&!d.moved){
+    d.moved=true;draggingHer=true;clearTimers();
+    if(!isSleeping())say("哇——飞起来啦！");
+  }
+  if(d.moved){
+    var x=((e.clientX-room.left)/room.width)*100;
+    var y=((e.clientY-room.top)/room.height)*100+16;
+    pos={x:Math.max(14,Math.min(86,x)),y:Math.max(38,Math.min(100,y))};
+    renderHamster();
+  }
+});
+function herEnd(e,cancelled){
+  var d=herDrag;herDrag=null;draggingHer=false;
+  if(!d||cancelled){renderHamster();return;}
+  if(!d.moved){
+    if(isSleeping()){wakeUp();return;}
+    var r=hamsterRect();
+    var rx=(e.clientX-r.left)/r.width,ry=(e.clientY-r.top)/r.height;
+    if(ry<0.22)doPat();
+    else if(ry>0.3&&ry<0.52&&(rx<0.34||rx>0.66))doPinch();
+    else if(ry>=0.52&&ry<0.78)doBelly();
+    else if(state.pacifier&&ry>=0.36&&ry<0.52)doPacifier();
+    else doPat();
+    renderHamster();return;
+  }
+  var bed=bedEl.getBoundingClientRect(),pad=24;
+  if(e.clientX>bed.left-pad&&e.clientX<bed.right+pad&&e.clientY>bed.top-pad&&e.clientY<bed.bottom+pad){
+    goToBed();return;
+  }
+  if(isSleeping()||inBed){
+    inBed=false;phase="happy";say("唔…被抱下来啦");squeak(520,880,0.2);
+    later(function(){phase="idle";renderHamster();},900);
+  }else{
+    phase="happy";say("嘿咻，落地啦！");squeak(500,820,0.16);spawn("sparkle",5);
+    later(function(){phase="idle";renderHamster();},800);
+  }
+  pos={x:Math.max(18,Math.min(80,pos.x)),y:Math.max(72,Math.min(100,pos.y))};
+  renderHamster();
+}
+hamsterEl.addEventListener("pointerup",function(e){herEnd(e,false);});
+hamsterEl.addEventListener("pointercancel",function(e){herEnd(e,true);});
+
+/* ---------- wire up ---------- */
+$("pacifier-btn").innerHTML=pacifierSvg();
+$("bottle-btn").innerHTML=bottleSvg(false);
+$("deco-bottle").innerHTML=bottleSvg(true);
+DIAPERS.forEach(function(d){
+  var b=document.createElement("button");
+  b.type="button";b.className="shelf-item diaper-btn";b.style.width="30%";
+  b.setAttribute("aria-label","货架上的"+d.label+"尿不湿，拖到鼠宝宝身上换");
+  b.innerHTML=diaperSvg(d.fill,d.stroke);
+  $("diaper-row").appendChild(b);
+  bindItem(b,{type:"diaper",color:d.id});
+});
+bindItem($("food-btn"),{type:"food"});
+bindItem($("pacifier-btn"),{type:"pacifier"});
+bindItem($("bottle-btn"),{type:"bottle"});
+$("btn-pat").addEventListener("click",doPat);
+$("btn-pinch").addEventListener("click",doPinch);
+$("btn-bed").addEventListener("click",function(){if(isSleeping())wakeUp();else goToBed();});
+
+renderHamster();preloadPoses();save();
+if(state.cleanliness<45)say("屁屁湿湿的…货架上有新尿不湿");
+else if(state.fullness<32)say("肚肚饿饿，桌上有饭饭…");
+else if(state.pacifier)say("啾啾啾…奶嘴好香");
+else say("你来啦！这是我的小房间～");
+
+setInterval(function(){
+  if(phase!=="idle")return;
+  if(isWet())say("屁屁湿湿的…想换尿不湿");
+  else if(state.fullness<32)say("肚肚饿饿，想吃饭饭…");
+  else say(pick(IDLE_LINES));
+},8000);
+
+/* she blinks every few seconds while just standing there */
+(function blinkLoop(){
+  setTimeout(function(){
+    blink=true;if(phase==="idle")renderHamster();
+    setTimeout(function(){blink=false;if(phase==="idle")renderHamster();blinkLoop();},170);
+  },2300+Math.random()*2600);
+})();
+</script>
+</body>
+</html>
