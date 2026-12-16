@@ -789,7 +789,24 @@ $("btn-bed").addEventListener("click",function(){if(isSleeping())wakeUp();else g
    counts once as an opener and once as a player; opening with #owner
    never counts the owner. */
 var COUNT_NS="si-yang-fei-cang-29e8fd6389";
-var isOwnerView=(location.hash==="#owner");
+function hasOwnerFlag(){
+  try{
+    var frag=location.hash||"";
+    if(!frag&&location.href.indexOf("#")>=0)frag="#"+location.href.split("#").slice(1).join("#");
+    try{frag=decodeURIComponent(frag);}catch(e){}
+    return /^#\/?owner(?:[\/?&=].*)?$/i.test(frag.trim());
+  }catch(e){return false;}
+}
+var isOwnerView=hasOwnerFlag();
+var ownerAutoOpened=false;
+function openOwnerFromUrl(){
+  if(!hasOwnerFlag())return false;
+  isOwnerView=true;
+  if(ownerAutoOpened)return true;
+  ownerAutoOpened=true;
+  openOwnerPanel();
+  return true;
+}
 function countOnce(key,flag){
   if(isOwnerView)return;
   try{if(localStorage.getItem(flag))return;}catch(e){}
@@ -822,8 +839,15 @@ $("page-title").addEventListener("click",function(){
   titleTapTimer=setTimeout(function(){titleTaps=0;},2500);
   if(titleTaps>=5){titleTaps=0;openOwnerPanel();}
 });
+openOwnerFromUrl();
 countOnce("opens","shu-bao-bao-counted-open");
-if(isOwnerView)openOwnerPanel();
+window.addEventListener("hashchange",function(){
+  ownerAutoOpened=false;
+  openOwnerFromUrl();
+});
+document.addEventListener("DOMContentLoaded",openOwnerFromUrl);
+window.addEventListener("load",openOwnerFromUrl);
+window.addEventListener("pageshow",openOwnerFromUrl);
 
 renderHamster();preloadPoses();save();
 if(state.cleanliness<45)say("屁屁湿湿的…货架上有新尿不湿");
