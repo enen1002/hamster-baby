@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>鼠宝宝互动分享版</title>
+<title>饲养肥仓</title>
 <style>
 :root{
   color-scheme:light dark;
@@ -20,6 +20,20 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--text);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;min-height:2rem}
 .app{display:flex;flex-direction:column;min-height:100dvh;max-width:28rem;margin:0 auto;width:100%}
+.page-title{margin:0;padding:.7rem 1rem 0;text-align:center;font-size:1.0625rem;font-weight:800;letter-spacing:.08em;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.owner-overlay{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(74,44,26,.45);padding:1.25rem}
+.owner-overlay.open{display:flex}
+.owner-card{width:100%;max-width:19rem;border-radius:1.5rem;background:var(--surface);color:var(--text);padding:1.25rem 1.25rem 1rem;box-shadow:0 12px 32px rgba(74,44,26,.3);text-align:center}
+.owner-card h2{margin:0 0 .25rem;font-size:1rem}
+.owner-note{margin:0 0 .75rem;font-size:.75rem;color:var(--dim)}
+.owner-rows{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-bottom:.875rem}
+.owner-stat{border-radius:1rem;background:var(--bg);padding:.75rem .5rem}
+.owner-stat .num{display:block;font-size:1.625rem;font-weight:800;line-height:1.15}
+.owner-stat .lbl{font-size:.75rem;color:var(--dim)}
+.owner-btns{display:flex;gap:.625rem}
+.owner-btns button{flex:1;border-radius:999px;padding:.55rem 0;font-weight:700;background:#ffe0e9;color:#4a2c1a;box-shadow:0 3px 0 rgba(74,44,26,.18)}
+.owner-btns button:active{transform:translateY(3px);box-shadow:none}
+.owner-btns .owner-close{background:var(--border)}
 .meters{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;padding:.75rem 1rem 0}
 .meter{border-radius:1rem;background:var(--surface);padding:.5rem .625rem;box-shadow:0 3px 0 var(--border)}
 .meter-top{display:flex;justify-content:space-between;font-size:.75rem;font-weight:700}
@@ -152,6 +166,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </head>
 <body>
 <div class="app">
+  <h1 class="page-title" id="page-title">饲养肥仓</h1>
   <div class="meters">
     <div class="meter"><div class="meter-top"><span>🍚 饱饱</span><span class="val" id="m-full-val">…</span></div><div class="meter-bar"><div class="meter-fill" id="m-full" style="width:0;background:#f5a13d"></div></div></div>
     <div class="meter"><div class="meter-top"><span>🧷 干爽</span><span class="val" id="m-clean-val">…</span></div><div class="meter-bar"><div class="meter-fill" id="m-clean" style="width:0;background:#57b8d4"></div></div></div>
@@ -199,7 +214,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
       </div>
 
       <div class="table">
-        <button type="button" class="shelf-item food-btn" id="food-btn" aria-label="桌上的饭饭，把勺子拖到鼠宝宝嘴边喂她，点一下也可以"></button>
+        <button type="button" class="shelf-item food-btn" id="food-btn" aria-label="桌上的饭饭，把勺子拖到鼠宝宝嘴边喂它，点一下也可以"></button>
         <svg aria-hidden viewBox="0 0 120 92" class="table-svg">
           <ellipse cx="60" cy="14" rx="58" ry="13" fill="#c98d5a"/>
           <ellipse cx="60" cy="10" rx="58" ry="13" fill="#e0aa72"/>
@@ -219,7 +234,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="shelf-row diapers" id="diaper-row"></div>
       </div>
 
-      <div class="hamster" id="hamster" role="img" aria-label="鼠宝宝，可以拖动她，把她拖到床上睡觉">
+      <div class="hamster" id="hamster" role="img" aria-label="鼠宝宝，可以拖动它，把它拖到床上睡觉">
         <div class="hamster-inner"><div class="hamster-body body-idle" id="hamster-body"></div></div>
       </div>
 
@@ -229,7 +244,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </div>
 
-  <p class="hint">把勺子拖到她嘴边喂她（点饭碗也行）· 货架上的东西拖给她 · 把她拖到床上睡觉
+  <p class="hint">把勺子拖到它嘴边喂它（点饭碗也行）· 货架上的东西拖给它 · 把它拖到床上睡觉
     <span class="counts" id="counts"></span>
   </p>
 
@@ -240,6 +255,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </div>
 <div id="ghost-layer"></div>
+<div class="owner-overlay" id="owner-overlay" role="dialog" aria-modal="true" aria-label="饲养肥仓统计">
+  <div class="owner-card">
+    <h2>饲养肥仓 · 统计</h2>
+    <p class="owner-note">从这次上线开始算</p>
+    <div class="owner-rows">
+      <div class="owner-stat"><span class="num" id="owner-opens">…</span><span class="lbl">总共打开过（人）</span></div>
+      <div class="owner-stat"><span class="num" id="owner-plays">…</span><span class="lbl">真正玩过（人）</span></div>
+    </div>
+    <div class="owner-btns">
+      <button type="button" id="owner-refresh">刷新</button>
+      <button type="button" class="owner-close" id="owner-close">关闭</button>
+    </div>
+  </div>
+</div>
 <script>
 "use strict";
 /* Share version: same room and play as the original 鼠宝宝互动.
@@ -289,6 +318,7 @@ try{
 }catch(e){}
 function save(){state.updatedAt=Date.now();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
 function care(action,color){
+  countPlayOnce();
   if(action==="feed"){state.fullness=clamp(state.fullness+28);state.happiness=clamp(state.happiness+8);
     state.cleanliness=clamp(state.cleanliness-6);state.feedCount++;state.pacifier=false;}
   else if(action==="diaper"){state.cleanliness=100;if(color)state.diaperColor=color;
@@ -443,7 +473,7 @@ function renderMeters(){
     +" · 摸头 ×"+state.patCount+" · 捏脸 ×"+state.pinchCount;
   var wiggle=isWet()&&!isSleeping();
   document.querySelectorAll(".diaper-btn").forEach(function(b){b.classList.toggle("diaper-wiggle",wiggle);});
-  $("pacifier-btn").setAttribute("aria-label",state.pacifier?"货架上的奶嘴，点一下拿掉她嘴里的":"货架上的奶嘴，拖给鼠宝宝");
+  $("pacifier-btn").setAttribute("aria-label",state.pacifier?"货架上的奶嘴，点一下拿掉它嘴里的":"货架上的奶嘴，拖给鼠宝宝");
 }
 function renderBowl(){
   var scoops=Math.max(0,bowlLeft-((ghostItem&&ghostItem.type==="food")||(flyItem&&flyItem.type==="food")?1:0));
@@ -502,8 +532,8 @@ function renderHamster(){
   $("blanket").classList.toggle("tucked",inBed);
   $("sleep-dim").style.display=isSleeping()?"block":"none";
   $("btn-bed-emoji").textContent=isSleeping()?"☀️":"🛏️";
-  $("btn-bed-label").textContent=isSleeping()?"叫醒她":"抱到床上";
-  $("btn-bed").setAttribute("aria-label",isSleeping()?"叫醒她":"抱到床上");
+  $("btn-bed-label").textContent=isSleeping()?"叫醒它":"抱到床上";
+  $("btn-bed").setAttribute("aria-label",isSleeping()?"叫醒它":"抱到床上");
   $("btn-bed").classList.toggle("active",isSleeping());
   renderMeters();renderBowl();
 }
@@ -605,7 +635,7 @@ function wakeUp(){
   later(function(){phase="idle";renderHamster();},1000);
 }
 function applyItem(item){
-  if(isSleeping()){say("呼呼…她睡着啦，先点点她叫醒吧");return;}
+  if(isSleeping()){say("呼呼…它睡着啦，先点点它叫醒吧");return;}
   if(busy)return;
   if(item.type==="diaper")doDiaper(item.color);
   else if(item.type==="pacifier")doPacifier();
@@ -674,7 +704,7 @@ function bindItem(el,item){
       applyItem(d.item);
     }else{
       renderHamster();
-      say(d.item.type==="food"?"把勺子送到她嘴边嘛～":"拖到鼠宝宝身上给我嘛～");
+      say(d.item.type==="food"?"把勺子送到它嘴边嘛～":"拖到鼠宝宝身上给我嘛～");
     }
   }
   el.addEventListener("pointerup",function(e){end(e,false);});
@@ -751,6 +781,49 @@ bindItem($("bottle-btn"),{type:"bottle"});
 $("btn-pat").addEventListener("click",doPat);
 $("btn-pinch").addEventListener("click",doPinch);
 $("btn-bed").addEventListener("click",function(){if(isSleeping())wakeUp();else goToBed();});
+
+/* ---------- owner-only visitor counts ----------
+   Nothing is shown on the public page. The owner opens the panel with
+   #owner in the link or by tapping the title 5 times. Totals live in an
+   online counter, so the same numbers show on any phone. Each browser
+   counts once as an opener and once as a player; opening with #owner
+   never counts the owner. */
+var COUNT_NS="si-yang-fei-cang-29e8fd6389";
+var isOwnerView=(location.hash==="#owner");
+function countOnce(key,flag){
+  if(isOwnerView)return;
+  try{if(localStorage.getItem(flag))return;}catch(e){}
+  fetch("https://abacus.jasoncameron.dev/hit/"+COUNT_NS+"/"+key)
+    .then(function(r){if(r.ok){try{localStorage.setItem(flag,"1");}catch(e){}}})
+    .catch(function(){});
+}
+function countPlayOnce(){countOnce("plays","shu-bao-bao-counted-play");}
+function fetchCount(key){
+  return fetch("https://abacus.jasoncameron.dev/get/"+COUNT_NS+"/"+key)
+    .then(function(r){if(r.status===404)return 0;if(!r.ok)throw new Error("bad");return r.json();})
+    .then(function(j){return typeof j==="number"?j:j.value;});
+}
+function refreshOwnerCounts(){
+  $("owner-opens").textContent="…";$("owner-plays").textContent="…";
+  fetchCount("opens").then(function(v){$("owner-opens").textContent=v;})
+    .catch(function(){$("owner-opens").textContent="读取失败";});
+  fetchCount("plays").then(function(v){$("owner-plays").textContent=v;})
+    .catch(function(){$("owner-plays").textContent="读取失败";});
+}
+function openOwnerPanel(){$("owner-overlay").classList.add("open");refreshOwnerCounts();}
+$("owner-close").addEventListener("click",function(){$("owner-overlay").classList.remove("open");});
+$("owner-refresh").addEventListener("click",refreshOwnerCounts);
+$("owner-overlay").addEventListener("click",function(e){
+  if(e.target===$("owner-overlay"))$("owner-overlay").classList.remove("open");});
+var titleTaps=0,titleTapTimer=null;
+$("page-title").addEventListener("click",function(){
+  titleTaps++;
+  clearTimeout(titleTapTimer);
+  titleTapTimer=setTimeout(function(){titleTaps=0;},2500);
+  if(titleTaps>=5){titleTaps=0;openOwnerPanel();}
+});
+countOnce("opens","shu-bao-bao-counted-open");
+if(isOwnerView)openOwnerPanel();
 
 renderHamster();preloadPoses();save();
 if(state.cleanliness<45)say("屁屁湿湿的…货架上有新尿不湿");
