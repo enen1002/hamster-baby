@@ -53,6 +53,237 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
   linear-gradient(to bottom,#42335c 0 63%,#332747 63% 64.5%,#2c2138 64.5% 100%)}
 }
+/* swipeable scenes: playground | bedroom | kitchen | bathroom */
+.scene-track{position:absolute;inset:0;display:flex;width:400%;transition:transform .55s cubic-bezier(.34,1.25,.64,1);will-change:transform}
+.scene-track.no-anim{transition:none}
+.scene{position:relative;width:25%;height:100%;flex:none;overflow:hidden}
+.scene-bedroom{background:radial-gradient(circle,rgba(240,180,140,.35) 2.2px,transparent 2.6px) 0 0/34px 34px,
+  repeating-linear-gradient(90deg,rgba(160,106,60,.16) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#fff3e0 0 63%,#f6d7a8 63% 64.5%,#f0c891 64.5% 100%)}
+.scene-playground{background:
+  radial-gradient(circle,rgba(255,255,255,.55) 3px,transparent 4px) 0 0/46px 46px,
+  linear-gradient(to bottom,#cdeffd 0 62%,#b5e8cd 62% 63.5%,#93d8ab 63.5% 100%)}
+.scene-bathroom{background:
+  repeating-linear-gradient(0deg,rgba(127,184,212,.22) 0 2px,transparent 2px 36px) top/100% 68% no-repeat,
+  repeating-linear-gradient(90deg,rgba(127,184,212,.22) 0 2px,transparent 2px 36px) top/100% 68% no-repeat,
+  repeating-conic-gradient(#fdeef3 0% 25%,#fbd9e4 0% 50%) bottom/56px 56px repeat-x,
+  linear-gradient(to bottom,#e8f6fc 0 68%,#fbd9e4 68% 69.5%,#fdeef3 69.5% 100%)}
+.scene-kitchen{background:
+  repeating-linear-gradient(0deg,rgba(122,168,150,.20) 0 2px,transparent 2px 34px) top/100% 63% no-repeat,
+  repeating-linear-gradient(90deg,rgba(122,168,150,.20) 0 2px,transparent 2px 34px) top/100% 63% no-repeat,
+  repeating-linear-gradient(90deg,rgba(160,106,60,.16) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#e9f6ee 0 63%,#cfe6d8 63% 64.5%,#f0c891 64.5% 100%)}
+@media (prefers-color-scheme:dark){
+  .scene-bedroom{background:radial-gradient(circle,rgba(255,220,180,.14) 2.2px,transparent 2.6px) 0 0/34px 34px,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#42335c 0 63%,#332747 63% 64.5%,#2c2138 64.5% 100%)}
+  .scene-playground{background:
+  radial-gradient(circle,rgba(255,255,255,.12) 3px,transparent 4px) 0 0/46px 46px,
+  linear-gradient(to bottom,#33415e 0 62%,#2a4a3a 62% 63.5%,#24402f 63.5% 100%)}
+  .scene-bathroom{background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 36px) top/100% 68% no-repeat,
+  repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 36px) top/100% 68% no-repeat,
+  repeating-conic-gradient(#3d3350 0% 25%,#463a5c 0% 50%) bottom/56px 56px repeat-x,
+  linear-gradient(to bottom,#2e3d55 0 68%,#463a5c 68% 69.5%,#3d3350 69.5% 100%)}
+  .scene-kitchen{background:
+  repeating-linear-gradient(0deg,rgba(255,255,255,.08) 0 2px,transparent 2px 34px) top/100% 63% no-repeat,
+  repeating-linear-gradient(90deg,rgba(255,255,255,.08) 0 2px,transparent 2px 34px) top/100% 63% no-repeat,
+  repeating-linear-gradient(90deg,rgba(0,0,0,.25) 0 2px,transparent 2px 58px) bottom/100% 37% no-repeat,
+  linear-gradient(to bottom,#33473f 0 63%,#2a3a34 63% 64.5%,#2c2138 64.5% 100%)}
+}
+.scene-nav{position:absolute;top:46%;z-index:45;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0}
+.scene-nav .arrow{display:flex;align-items:center;justify-content:center;width:2.1rem;height:2.1rem;border-radius:50%;background:rgba(255,255,255,.88);color:#a05a2c;font-size:1.25rem;font-weight:900;box-shadow:0 3px 8px rgba(90,50,20,.25);animation:nav-nudge 1.6s ease-in-out infinite}
+.scene-nav .nav-label{font-size:.6875rem;font-weight:800;color:#a05a2c;background:rgba(255,255,255,.82);border-radius:999px;padding:.1rem .45rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
+.scene-nav.to-right{right:.45rem}
+.scene-nav.to-left{left:.45rem}
+.scene-nav.to-left .arrow{animation-name:nav-nudge-l}
+@keyframes nav-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes nav-nudge-l{0%,100%{transform:translateX(0)}50%{transform:translateX(-4px)}}
+.scene-dots{position:absolute;left:50%;bottom:.55rem;transform:translateX(-50%);z-index:45;display:flex;align-items:center;gap:.32rem;white-space:nowrap;background:rgba(255,255,255,.78);border-radius:999px;padding:.28rem .7rem;box-shadow:0 2px 6px rgba(90,50,20,.18);font-size:.6875rem;font-weight:800;color:#a07a5f;pointer-events:none}
+.scene-dots .dot{width:.5rem;height:.5rem;border-radius:50%;background:#e8cdb2}
+.scene-dots .dot.on{background:#ff7d9c}
+.scene-dots .dot-label.on{color:#c2506e}
+/* playground: slide, swing, wheel */
+.bunting{position:absolute;left:0;top:0;width:100%}
+.play-sun{position:absolute;right:4%;top:3%;width:17%}
+.play-cloud{position:absolute;width:26%}
+.grass-flowers{position:absolute;left:0;right:0;bottom:0;height:16%;pointer-events:none}
+.play-item{position:absolute;z-index:12;min-height:0;-webkit-tap-highlight-color:transparent}
+.play-item svg{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(90,50,20,.18))}
+.play-item:active{transform:scale(.97)}
+.play-label{position:absolute;left:50%;bottom:-.4rem;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;font-weight:800;color:#7a4a2a;background:rgba(255,255,255,.88);border-radius:999px;padding:.12rem .55rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
+.slide-btn{left:4%;top:15%;width:42%;aspect-ratio:180/320}
+.swing-btn{left:48%;top:5%;width:42%;aspect-ratio:170/360}
+.swing-arm{position:absolute;inset:0;transform-origin:50% 8.3%;will-change:transform}
+.wheel-btn{left:56%;bottom:3.5%;width:42%;aspect-ratio:200/220}
+/* front lips drawn over her while she plays, so she sits in the seat,
+   slides inside the chute and runs inside the wheel instead of on top */
+.play-front{position:absolute;z-index:32;pointer-events:none;opacity:0;transition:opacity .3s}
+.play-front svg{width:100%;display:block}
+.slide-front{left:4%;top:15%;width:42%;aspect-ratio:180/320}
+.swing-seat-front{left:48%;top:5%;width:42%;aspect-ratio:170/360;transform-origin:50% 8.3%;will-change:transform}
+.wheel-front{left:56%;bottom:3.5%;width:42%;aspect-ratio:200/220}
+/* 3D wheel: back ring, side band, her cut-out running self, inner
+   wall and front ring sit on separate depth layers, so the ring has
+   real thickness and she runs inside it, not on a flat sticker */
+.wheel-btn{perspective:720px}
+.wheel-shadow{position:absolute;left:6%;right:6%;bottom:.4%;height:7.5%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,50,20,.36),rgba(90,50,20,0) 68%);pointer-events:none}
+.wheel3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform;pointer-events:none}
+.wheel-layer{position:absolute;inset:0;pointer-events:none}
+.wheel-layer svg{width:100%;height:100%;display:block;filter:none}
+.wheel-back{transform:translate3d(-4.5%,-3.2%,-38px) scale(.965)}
+.wheel-side{transform:translate3d(-2.2%,-1.6%,-19px) scale(.985)}
+/* she herself, cut out of her running video with the background
+   removed, runs inside the ring: no video box, no sticker, just her
+   whole body — face, belly, diaper and both alternating legs — sized
+   to fit the ring's inner opening so the front ring never covers her */
+.wheel-run-wrap{position:absolute;left:50%;bottom:10.5%;width:57%;aspect-ratio:276/416;transform:translate(-50%,0) translateZ(8px);opacity:0;transition:opacity .3s ease;pointer-events:none}
+.wheel-run-wrap img{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 5px rgba(90,50,20,.28))}
+.wheel-inner-wall{position:absolute;inset:8.5% 9.5%;border-radius:50%;transform:translateZ(16px);pointer-events:none;box-shadow:inset 22px 0 26px -12px rgba(70,58,58,.55),inset -18px 0 24px -12px rgba(70,58,58,.45),inset 0 -24px 26px -14px rgba(70,58,58,.55),inset 0 16px 20px -12px rgba(255,255,255,.65)}
+.wheel-front-ring{transform:translateZ(30px)}
+.wheel-btn.running .wheel-run-wrap{opacity:1}
+/* while she runs the front ring stays in front of her, tread turning,
+   so she is visibly inside the wheel; only the inner-wall shading
+   fades so it does not darken her */
+.wheel-btn.running .wheel-inner-wall{opacity:0}
+.wheel-inner-wall{transition:opacity .3s ease}
+.wheel-btn.running .wheel3d{animation:wheel3d-sway 1.7s ease-in-out infinite}
+@keyframes wheel3d-sway{0%,100%{transform:rotateY(-9deg) rotateX(2.5deg) translateY(0)}50%{transform:rotateY(7deg) rotateX(-1.5deg) translateY(-2px)}}
+.wheel-btn.running .wheel-tread{animation:wheel-tread-move .34s linear infinite}
+.wheel-btn.running .wheel-tread2{animation:wheel-tread-move2 .34s linear infinite}
+.wheel-btn.running .wheel-shadow{animation:wheel-shadow-pulse .42s ease-in-out infinite}
+@keyframes wheel-shadow-pulse{0%,100%{transform:scaleX(1);opacity:.9}50%{transform:scaleX(.88);opacity:.65}}
+@keyframes wheel-tread-move{from{stroke-dashoffset:0}to{stroke-dashoffset:-8.4}}
+@keyframes wheel-tread-move2{from{stroke-dashoffset:4.2}to{stroke-dashoffset:-4.2}}
+.wheel-front-shell{position:absolute;inset:0;will-change:transform}
+.wheel-front-shell svg{width:100%;height:100%;display:block}
+.wheel-btn .play-label{left:auto;right:-.2rem;transform:none;bottom:.2rem;z-index:5}
+.swing-btn .play-label{left:-.3rem;transform:none;bottom:52%}
+.slide-btn .play-label{left:.2rem;transform:none}
+/* bathroom: tub, shower, wardrobe */
+.bath-mirror{position:absolute;left:6%;top:4%;width:30%}
+.bath-shelf{position:absolute;left:40%;top:6%;width:24%}
+.shower-head{position:absolute;left:20%;top:15%;width:30%;z-index:11}
+.tub-btn{position:absolute;left:3%;bottom:7%;width:64%;aspect-ratio:320/200;z-index:12;min-height:0}
+.tub-btn svg{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(90,50,20,.18))}
+.tub-btn:active{transform:scale(.98)}
+.tub-label{position:absolute;left:50%;bottom:-1.7rem;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;font-weight:800;color:#4a6b7a;background:rgba(255,255,255,.88);border-radius:999px;padding:.12rem .55rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
+.tub-front{position:absolute;left:3%;bottom:7%;width:64%;aspect-ratio:320/200;z-index:32;pointer-events:none;opacity:0}
+.tub-front svg{width:100%;display:block}
+#tub-foam{opacity:0;transition:opacity .5s}
+#tub-foam.on{opacity:1}
+.shower-water{position:absolute;left:13%;top:30%;width:44%;height:40%;z-index:33;pointer-events:none;opacity:0;transition:opacity .3s}
+.shower-water.on{opacity:1}
+.shower-water svg{width:100%;height:100%}
+.water-line{stroke:#7fd4f2;stroke-width:5;stroke-linecap:round;stroke-dasharray:2 14;animation:water-fall .45s linear infinite}
+@keyframes water-fall{to{stroke-dashoffset:-16}}
+.wardrobe-btn{position:absolute;right:3%;top:13%;width:29%;aspect-ratio:120/210;z-index:12;min-height:0}
+.wardrobe-btn svg{width:100%;display:block;filter:drop-shadow(0 6px 6px rgba(90,50,20,.18))}
+.wardrobe-btn:active{transform:scale(.97)}
+.bath-mat{position:absolute;right:6%;bottom:2%;width:42%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,#e8f6fc 0 45%,#bfe6f7 46% 72%,#8fcbe8 73% 100%);opacity:.9}
+.wardrobe-panel{position:absolute;left:4%;right:4%;top:3%;z-index:46;border-radius:1.4rem;background:linear-gradient(to bottom,#fff8fb,#ffeef4);border:4px solid #f0b8cc;box-shadow:0 12px 26px rgba(90,50,20,.28);padding:.7rem .8rem .8rem;display:none}
+.wardrobe-panel.open{display:block;animation:plate-in .35s ease-out}
+.wardrobe-panel h3{margin:0 0 .15rem;font-size:.9375rem;color:#a04a68;text-align:center}
+.wardrobe-panel .panel-note{margin:0 0 .55rem;font-size:.75rem;color:#b98a9a;text-align:center}
+.outfit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.outfit-btn{position:relative;border-radius:1rem;background:#ffffff;border:3px solid #f3dbe4;padding:.3rem .2rem .35rem;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0;box-shadow:0 3px 0 #f3dbe4}
+.outfit-btn svg{width:100%;max-width:5.2rem;display:block}
+.outfit-btn .outfit-name{font-size:.75rem;font-weight:800;color:#5a4632;line-height:1.25}
+.outfit-btn.selected{border-color:#ff7d9c;background:#fff0f4;box-shadow:0 3px 0 #ffb9cd}
+.outfit-btn.selected::after{content:"穿着呢";position:absolute;top:-.5rem;right:-.3rem;border-radius:999px;background:#ff7d9c;color:#fff;font-size:.6875rem;font-weight:900;padding:.12rem .45rem;box-shadow:0 2px 4px rgba(90,50,20,.25)}
+.outfit-btn:active{transform:scale(.96)}
+.outfit-wrap{pointer-events:none;position:absolute;inset:0}
+.outfit-wrap svg{width:100%;height:100%;display:block}
+.foam-cap{pointer-events:none;position:absolute;inset:0}
+.foam-cap svg{width:100%;height:100%;display:block}
+.dryer-wrap{pointer-events:none;position:absolute;left:60%;top:1%;width:54%}
+.dryer-wrap svg{width:100%;display:block}
+.wind-line{animation:wind-puff .5s ease-in-out infinite alternate}
+@keyframes wind-puff{from{opacity:.25;transform:translateX(4px)}to{opacity:.95;transform:translateX(-4px)}}
+@keyframes bubble-rise{0%{transform:translate(0,0) scale(.5);opacity:0}20%{opacity:.95}100%{transform:translate(var(--drift,0px),-110px) scale(1.15);opacity:0}}
+.bubble-particle{animation:bubble-rise 1.9s ease-out forwards;font-weight:900}
+/* playground motion moves her whole, uncut picture as one piece.
+   No sliced arms or legs: her arms stay exactly as drawn, attached
+   to her shoulders, through climb, top, slide, swing and wheel. */
+.body-play{transform-origin:50% 92%;will-change:transform}
+.play-enter,.play-ready{animation:play-hop .55s ease-in-out infinite}
+@keyframes play-hop{0%,100%{transform:translateY(2px) scale(1.02,.97)}45%{transform:translateY(-9px) rotate(-2deg) scale(.99,1.02)}}
+.play-climb{animation:play-climb .86s ease-in-out infinite}
+@keyframes play-climb{0%,100%{transform:translate(-3px,2px) rotate(-2.6deg) scale(1.01,.99)}25%{transform:translate(0,-5px) scale(.995,1.01)}50%{transform:translate(3px,2px) rotate(2.6deg) scale(1.01,.99)}75%{transform:translate(0,-5px) scale(.995,1.01)}}
+.play-slide{animation:play-slide .34s ease-in-out infinite}
+@keyframes play-slide{0%,100%{transform:translateY(1px) rotate(-1.4deg)}50%{transform:translateY(-4px) rotate(1.4deg) scale(.995,1.01)}}
+.play-swing{animation:play-swing 1.4s ease-in-out infinite}
+@keyframes play-swing{0%,50%,100%{transform:translateY(2px) scale(1.01,.99)}25%,75%{transform:translateY(-4px) rotate(-1.2deg) scale(.996,1.01)}}
+.play-wheel{animation:play-run .42s ease-in-out infinite}
+@keyframes play-run{0%,100%{transform:translateY(2px) rotate(-1.7deg) scale(1.012,.988)}50%{transform:translateY(-6px) rotate(1.7deg) scale(.994,1.012)}}
+@keyframes body-dry{0%,100%{transform:rotate(-2.4deg) translateY(0)}50%{transform:rotate(2.4deg) translateY(3px) scale(1.015,.99)}}
+.body-dry{animation:body-dry .28s ease-in-out infinite}
+/* kitchen: fridge, counter, stove, pot */
+.kitchen-window{position:absolute;left:34%;top:3%;width:30%}
+.kitchen-shelf{position:absolute;right:3%;top:5%;width:34%}
+.fridge{position:absolute;left:3%;top:15%;width:26%;aspect-ratio:1/1.92;z-index:12;perspective:520px;min-height:0}
+.fridge-inner{position:absolute;inset:0;border-radius:16px;background:linear-gradient(to bottom,#fdfdf4,#eef6e9);border:4px solid #9fc9ae;overflow:hidden}
+.fridge-inner .shelf-line{position:absolute;left:6%;right:6%;height:5px;border-radius:3px;background:#cfe3d4}
+.fridge-inner .tiny{position:absolute;width:26%}
+.fridge-inner .tiny svg{width:100%;display:block}
+.fridge-door{position:absolute;inset:0;border-radius:16px;background:linear-gradient(135deg,#ffd9e4,#ffb9cd);border:4px solid #e87d9d;transform-origin:left center;transition:transform .55s ease;box-shadow:0 8px 14px rgba(90,50,20,.20)}
+.fridge.open .fridge-door{transform:rotateY(-74deg)}
+.fridge-door::before{content:"";position:absolute;left:0;right:0;top:31%;height:4px;background:rgba(232,125,157,.55)}
+.fridge-door .handle{position:absolute;right:9%;width:7px;border-radius:4px;background:#c2506e}
+.fridge-door .magnet{position:absolute;font-size:.8rem;line-height:1}
+.fridge-label{position:absolute;left:50%;top:-1.55rem;transform:translateX(-50%);white-space:nowrap;font-size:.75rem;font-weight:800;color:#7a4a2a;background:rgba(255,255,255,.85);border-radius:999px;padding:.12rem .55rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
+.counter-wrap{position:absolute;right:2%;bottom:6.5%;width:55%;z-index:11}
+.pot-wrap{position:relative;width:62%;margin:0 auto;z-index:3}
+.pot-wrap>svg{width:100%;display:block;filter:drop-shadow(0 5px 6px rgba(90,50,20,.22))}
+.pot-contents{position:absolute;left:17%;right:17%;top:6%;height:30%;display:flex;align-items:center;justify-content:center;gap:2px}
+.pot-contents .in-pot{width:31%;animation:pot-bob .7s ease-in-out infinite}
+.pot-contents .in-pot svg{width:100%;display:block}
+.pot-contents.cooked .in-pot{filter:saturate(1.35) brightness(1.05)}
+@keyframes pot-bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+.pot-steam{position:absolute;left:0;right:0;top:-34%;height:36%;opacity:0;transition:opacity .4s;pointer-events:none}
+.pot-steam.on{opacity:1}
+.pot-steam span{position:absolute;bottom:0;font-size:1.3rem;font-weight:900;color:#b9c9c2;animation:steam-rise 1.5s ease-out infinite}
+@keyframes steam-rise{0%{transform:translateY(6px) scale(.7);opacity:0}35%{opacity:.95}100%{transform:translateY(-30px) scale(1.15);opacity:0}}
+.stove-top{position:relative;height:1.15rem;margin-top:-.35rem;border-radius:10px;background:#5b4a42;box-shadow:inset 0 3px 0 rgba(255,255,255,.18)}
+.stove-top .burner{position:absolute;top:50%;width:34%;height:.55rem;transform:translate(-50%,-50%);border-radius:50%;background:#33291f}
+.flame{position:absolute;left:50%;top:-1.35rem;width:58%;transform:translateX(-50%);opacity:0;transition:opacity .3s;pointer-events:none}
+.flame.on{opacity:1;animation:flame-flicker .32s ease-in-out infinite alternate}
+.flame svg{width:100%;display:block}
+@keyframes flame-flicker{from{transform:translateX(-50%) scale(1,.88)}to{transform:translateX(-50%) scale(1.06,1.12)}}
+.cabinet{height:5.6rem;border-radius:0 0 16px 16px;background:linear-gradient(to bottom,#f6dec0,#eecfa5);border:4px solid #c98d5a;border-top:none;display:flex;gap:6px;padding:8px}
+.cabinet .door{flex:1;border-radius:10px;border:3px solid #d9a86a;background:rgba(255,255,255,.35);position:relative}
+.cabinet .door::after{content:"";position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#a06a3c}
+.cook-actions{position:absolute;right:3%;top:16%;z-index:16;display:none;flex-direction:column;gap:.45rem;align-items:flex-end}
+.cook-actions.show{display:flex}
+.cook-btn{border-radius:999px;padding:.55rem 1rem;font-weight:800;font-size:.9375rem;color:#fff;background:#ff7d5c;box-shadow:0 4px 0 #d95d3e;min-height:0}
+.cook-btn:active{transform:translateY(3px);box-shadow:none}
+.clear-btn{border-radius:999px;padding:.35rem .8rem;font-weight:700;font-size:.8125rem;color:#7a4a2a;background:rgba(255,255,255,.9);box-shadow:0 3px 0 rgba(122,72,40,.25);min-height:0}
+.plate-btn{position:absolute;left:3%;bottom:4.5%;width:33%;z-index:14;touch-action:none;cursor:grab;min-height:0;display:none}
+.plate-btn.show{display:block;animation:plate-in .5s cubic-bezier(.34,1.5,.64,1)}
+.plate-btn svg{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(90,50,20,.25))}
+.plate-name{display:block;margin-top:-.2rem;text-align:center;font-size:.8125rem;font-weight:800;color:#7a4a2a;background:rgba(255,255,255,.88);border-radius:999px;padding:.15rem .5rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
+@keyframes plate-in{0%{transform:translateY(18px) scale(.8);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+/* fridge ingredient panel */
+.fridge-panel{position:absolute;left:4%;right:4%;top:3%;z-index:46;border-radius:1.4rem;background:linear-gradient(to bottom,#fdfdf4,#eef6e9);border:4px solid #9fc9ae;box-shadow:0 12px 26px rgba(90,50,20,.28);padding:.7rem .8rem .8rem;display:none}
+.fridge-panel.open{display:block;animation:plate-in .35s ease-out}
+.fridge-panel h3{margin:0 0 .15rem;font-size:.9375rem;color:#4a6b57;text-align:center}
+.fridge-panel .panel-note{margin:0 0 .55rem;font-size:.75rem;color:#7d9a89;text-align:center}
+.ingredient-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}
+.ingredient-btn{position:relative;border-radius:1rem;background:#ffffff;border:3px solid #dceadf;padding:.4rem .2rem .3rem;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:0;box-shadow:0 3px 0 #dceadf}
+.ingredient-btn svg{width:2.6rem;height:2.6rem;display:block}
+.ingredient-btn .ing-name{font-size:.8125rem;font-weight:800;color:#5a4632}
+.ingredient-btn.selected{border-color:#ff7d9c;background:#fff0f4;box-shadow:0 3px 0 #ffb9cd}
+.ingredient-btn.selected::after{content:"✓";position:absolute;top:-.45rem;right:-.35rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#ff7d9c;color:#fff;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(90,50,20,.25)}
+.ingredient-btn:active{transform:scale(.96)}
+.panel-btns{display:flex;gap:.55rem;margin-top:.65rem}
+.panel-btns .cook-btn{flex:1.4}
+.panel-btns .clear-btn{flex:1;padding:.55rem .8rem;font-size:.875rem}
+.panel-btns .cook-btn:disabled{background:#e8cdb2;box-shadow:0 4px 0 #d9b891;color:#a07a5f}
+.spatula-wrap{pointer-events:none;position:absolute;left:52%;top:34%;width:52%;transform-origin:8% 88%}
+.spatula-wrap svg{width:100%;display:block}
+.dish-wrap{pointer-events:none;position:absolute;left:24%;top:36%;width:58%}
+.dish-wrap svg{width:100%;display:block}
+
 .window-deco{position:absolute;left:29%;top:3%;width:36%}
 .picture-deco{position:absolute;left:3%;top:5%;width:21%;transform:rotate(-3deg)}
 .rug{position:absolute;left:17%;bottom:1%;width:62%;height:13%;border-radius:50%;background:radial-gradient(ellipse at center,#fff0f4 0 42%,#ffd9e4 43% 68%,#ffb9cd 69% 100%);opacity:.9}
@@ -108,6 +339,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .body-idle,.body-pat,.body-pinch,.body-sad,.body-chew,.body-drink,.body-lean,.body-happy,.body-diaper,.body-sleep{transform-origin:50% 96%;will-change:transform}
 @keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.008,.994)}}
 .body-idle{animation:breathe 2.6s ease-in-out infinite}
+/* touching her plays her video exactly as filmed: no CSS sway, squash
+   or shrink on top, so she stays her usual size and brightness,
+   whole body from ears to feet */
+.body-touch{animation:none}
+/* her laughing video is wider-armed than her standing picture, so the
+   pat clip is framed a touch smaller to keep both arms whole, then
+   shown at her usual size with the arms clear of the box edges */
+.hamster-body>img.touch-clip{transform:scale(1.035);transform-origin:50% 100%}
 @keyframes body-pat{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-2.6deg) translateY(4px) scale(1.01,.985)}55%{transform:rotate(2.4deg) translateY(5px) scale(1.01,.985)}80%{transform:rotate(-1.2deg) translateY(2px)}}
 .body-pat{animation:body-pat .9s ease-in-out infinite}
 @keyframes body-pinch{0%{transform:scale(1,1)}16%{transform:scale(.962,1.02)}34%{transform:scale(.974,1.012) rotate(-.5deg)}54%{transform:scale(.958,1.024) rotate(.5deg)}74%{transform:scale(.972,1.014) rotate(-.4deg)}100%{transform:scale(.965,1.018)}}
@@ -158,8 +397,93 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .diaper-wiggle{animation:diaper-wiggle .8s ease-in-out infinite}
 .face-in{transform-box:fill-box;transform-origin:50% 55%;animation:face-in .3s ease-out}
 @keyframes face-in{0%{transform:scale(.93,.9) translateY(7px)}60%{transform:scale(1.015,1.02) translateY(-2px)}100%{transform:scale(1,1) translateY(0)}}
+@keyframes body-cook{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2.2deg) translateY(4px) scale(1.01,.99)}}
+.body-cook{animation:body-cook .62s ease-in-out infinite}
+@keyframes spatula-stir{0%,100%{transform:rotate(-7deg) translate(0,0)}50%{transform:rotate(9deg) translate(7%,5%)}}
+.spatula-stir{animation:spatula-stir .62s ease-in-out infinite}
+/* ---------- 3D depth for the whole game ----------
+   every room gets side walls, a ceiling shade and a floor plane that
+   narrows toward the back wall; furniture and play equipment are
+   turned a few degrees in perspective, given side/top faces where
+   they are boxy, extruded drop-shadows and floor contact shadows,
+   and she herself stands on a soft ground shadow with a slight turn,
+   so nothing reads as a flat sticker */
+.room{perspective:900px;box-shadow:inset 0 0 0 3px rgba(122,72,40,.14),inset 0 -30px 44px rgba(90,50,20,.16),inset 0 18px 30px rgba(255,255,255,.25),0 16px 30px rgba(90,50,20,.20)}
+.room::after{content:"";position:absolute;inset:0;z-index:44;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(90,50,20,.15) 100%),linear-gradient(to bottom,rgba(255,255,255,.14),transparent 22%)}
+.scene{perspective:850px}
+.scene-depth{position:absolute;inset:0;z-index:1;pointer-events:none}
+.depth-ceiling{position:absolute;left:0;right:0;top:0;height:7.5%;clip-path:polygon(0 0,100% 0,92.5% 100%,7.5% 100%);background:linear-gradient(to bottom,rgba(90,50,20,.20),rgba(90,50,20,0))}
+.depth-left{position:absolute;left:0;top:0;width:7.5%;height:63%;clip-path:polygon(0 0,100% 11%,100% 100%,0 100%);background:linear-gradient(90deg,rgba(90,50,20,.24),rgba(90,50,20,0))}
+.depth-right{position:absolute;right:0;top:0;width:7.5%;height:63%;clip-path:polygon(100% 0,0 11%,0 100%,100% 100%);background:linear-gradient(-90deg,rgba(90,50,20,.24),rgba(90,50,20,0))}
+.depth-floor{position:absolute;left:0;right:0;bottom:0;height:37%;clip-path:polygon(7.5% 0,92.5% 0,100% 100%,0 100%);background:linear-gradient(to bottom,rgba(90,50,20,.26),rgba(90,50,20,0) 30%),repeating-linear-gradient(90deg,rgba(122,72,40,.20) 0 2px,transparent 2px 54px),linear-gradient(to bottom,rgba(255,255,255,.08),rgba(122,72,40,.16))}
+.scene-playground .depth-ceiling,.scene-playground .depth-left,.scene-playground .depth-right{opacity:.35}
+.scene-playground .depth-floor{height:37.5%;background:linear-gradient(to bottom,rgba(46,94,52,.28),rgba(46,94,52,0) 32%),radial-gradient(ellipse at 50% 0,rgba(255,255,255,.28),transparent 62%),linear-gradient(to bottom,rgba(255,255,255,.06),rgba(46,94,52,.18))}
+.scene-bathroom .depth-floor{height:31.5%;background:linear-gradient(to bottom,rgba(90,60,80,.24),rgba(90,60,80,0) 32%),linear-gradient(to bottom,rgba(255,255,255,.10),rgba(160,90,120,.14))}
+.scene-bathroom .depth-left,.scene-bathroom .depth-right{height:69.5%}
+/* she stands in the room, not on it */
+.hamster::after{content:"";position:absolute;left:15%;right:15%;bottom:-2.5%;height:5.5%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(90,50,20,.36),rgba(90,50,20,0) 68%);z-index:-1;pointer-events:none}
+.hamster-inner{transform:rotateY(-5deg);filter:drop-shadow(5px 7px 6px rgba(90,50,20,.26))}
+/* playground equipment */
+.play-item{transform-style:preserve-3d}
+.play-item svg{filter:drop-shadow(3px 3px 0 rgba(90,50,20,.13)) drop-shadow(7px 12px 9px rgba(90,50,20,.22))}
+.slide-btn{transform:rotateY(6deg);transform-origin:50% 100%}
+.swing-btn{transform:rotateY(-5deg);transform-origin:50% 100%}
+.wheel-btn{transform:rotateY(-4deg);transform-origin:50% 100%}
+.slide-front{transform:rotateY(6deg);transform-origin:50% 100%}
+.swing-seat-front{transform:rotateY(-5deg);transform-origin:50% 100%}
+/* the old front lip over the wheel is gone for good: nothing may
+   cover her lower body while she runs */
+.wheel-front{display:none!important}
+.bunting{filter:drop-shadow(0 5px 4px rgba(90,50,20,.20));transform-origin:50% 0;animation:bunting-sway 5.5s ease-in-out infinite alternate}
+@keyframes bunting-sway{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.play-sun{filter:drop-shadow(4px 6px 7px rgba(210,150,40,.35));animation:sun-pulse 4.5s ease-in-out infinite alternate}
+@keyframes sun-pulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.play-cloud{filter:drop-shadow(4px 7px 7px rgba(90,120,160,.28));animation:cloud-drift 7s ease-in-out infinite alternate}
+@keyframes cloud-drift{from{transform:translateX(-5px)}to{transform:translateX(7px)}}
+.grass-flowers{transform:scale(1.04);transform-origin:50% 100%;filter:drop-shadow(0 -3px 4px rgba(46,94,52,.28))}
+/* bedroom furniture */
+.bed{transform:rotateY(-7deg);transform-origin:50% 100%}
+.bed svg,.table .table-svg{filter:drop-shadow(3px 3px 0 rgba(90,50,20,.13)) drop-shadow(7px 12px 9px rgba(90,50,20,.22))}
+.bed-blanket{transform:rotateY(-7deg);transform-origin:50% 100%;box-shadow:inset 0 6px 0 rgba(255,255,255,.55),inset -10px 0 16px rgba(190,90,120,.28),0 6px 10px rgba(90,50,20,.20)}
+.table{transform:rotateY(7deg);transform-origin:50% 100%}
+.shelf{transform:rotateY(-6deg);transform-origin:50% 100%;box-shadow:inset 0 3px 0 rgba(255,255,255,.5),inset -8px 0 14px rgba(160,106,60,.22),7px 12px 16px rgba(90,50,20,.24)}
+.shelf::before{content:"";position:absolute;left:-10px;top:6px;width:10px;height:calc(100% - 12px);background:linear-gradient(to right,#b57a48,#d9a86a);transform:skewY(36deg);transform-origin:right center;border-radius:3px;pointer-events:none}
+.window-deco{transform:rotateY(-4deg);filter:drop-shadow(4px 6px 7px rgba(90,50,20,.20))}
+.picture-deco{transform:rotate(-3deg) rotateY(9deg);filter:drop-shadow(4px 6px 7px rgba(90,50,20,.22))}
+.rug{box-shadow:inset 0 10px 18px rgba(190,90,120,.22),0 8px 14px rgba(90,50,20,.16)}
+/* kitchen: fridge box with side and top faces, counter, stove, pot */
+.fridge{transform:rotateY(6deg);transform-origin:50% 100%}
+.fridge::before{content:"";position:absolute;right:-12px;top:7px;width:12px;height:calc(100% - 14px);background:linear-gradient(to right,#e87d9d,#c95d80);transform:skewY(-36deg);transform-origin:left center;border-radius:3px;pointer-events:none}
+.fridge::after{content:"";position:absolute;left:7px;right:-5px;top:-10px;height:10px;background:linear-gradient(to top,#ffb9cd,#ffd9e4);transform:skewX(-54deg);transform-origin:50% 100%;border-radius:3px;pointer-events:none}
+.fridge-door{box-shadow:inset 3px 0 0 rgba(255,255,255,.55),inset -10px 0 16px rgba(190,70,105,.28),0 10px 16px rgba(90,50,20,.24)}
+.counter-wrap{transform:rotateY(4deg);transform-origin:50% 100%}
+.pot-wrap>svg{filter:drop-shadow(3px 3px 0 rgba(90,50,20,.12)) drop-shadow(6px 10px 8px rgba(90,50,20,.24))}
+.stove-top{box-shadow:inset 0 3px 0 rgba(255,255,255,.20),0 6px 0 #43352d,0 13px 15px rgba(90,50,20,.26)}
+.cabinet{box-shadow:inset 0 4px 0 rgba(255,255,255,.45),inset -12px 0 18px rgba(160,106,60,.24),0 12px 16px rgba(90,50,20,.24)}
+.kitchen-window{transform:rotateY(4deg);filter:drop-shadow(4px 6px 7px rgba(60,100,80,.20))}
+.kitchen-shelf{transform:rotateY(-4deg);filter:drop-shadow(3px 5px 6px rgba(90,50,20,.22))}
+.plate-btn svg{filter:drop-shadow(3px 3px 0 rgba(90,50,20,.12)) drop-shadow(7px 11px 9px rgba(90,50,20,.26))}
+/* bathroom: tub, wardrobe box, mirror, shelf, shower */
+.tub-btn{transform:rotateY(5deg);transform-origin:50% 100%}
+.tub-btn svg,.tub-front svg{filter:drop-shadow(3px 3px 0 rgba(70,110,140,.13)) drop-shadow(7px 12px 9px rgba(70,110,140,.24))}
+.tub-front{transform:rotateY(5deg);transform-origin:50% 100%}
+.wardrobe-btn{transform:rotateY(-6deg);transform-origin:50% 100%}
+.wardrobe-btn svg{filter:drop-shadow(3px 3px 0 rgba(90,50,20,.13)) drop-shadow(7px 12px 9px rgba(90,50,20,.22))}
+.wardrobe-btn::before{content:"";position:absolute;left:-11px;top:8px;width:11px;height:calc(100% - 26px);background:linear-gradient(to right,#b57a48,#d9a86a);transform:skewY(36deg);transform-origin:right center;border-radius:3px;pointer-events:none}
+.bath-mirror{transform:rotateY(5deg);filter:drop-shadow(4px 6px 7px rgba(90,80,110,.22))}
+.bath-shelf{transform:rotateY(-4deg);filter:drop-shadow(3px 5px 6px rgba(90,50,20,.22))}
+.shower-head{transform:rotateY(4deg);filter:drop-shadow(3px 5px 6px rgba(70,110,140,.24))}
+.bath-mat{box-shadow:inset 0 8px 14px rgba(70,140,180,.24),0 8px 13px rgba(70,110,140,.18)}
+/* labels and panels lift off the scene */
+.play-label,.fridge-label,.tub-label,.plate-name{background:linear-gradient(to bottom,#ffffff,#ffeef4);box-shadow:0 3px 0 rgba(160,106,60,.28),0 7px 11px rgba(90,50,20,.22)}
+.fridge-panel,.wardrobe-panel{box-shadow:inset 0 3px 0 rgba(255,255,255,.7),0 18px 34px rgba(90,50,20,.34)}
+/* the chrome around the room gets the same thickness */
+.meter{background:linear-gradient(to bottom,var(--surface),var(--bg));box-shadow:0 4px 0 var(--border),0 9px 14px rgba(90,50,20,.14)}
+.bubble{background:linear-gradient(to bottom,var(--surface),var(--bg));box-shadow:0 5px 0 var(--border),0 11px 17px rgba(90,50,20,.16)}
+.care-btn{box-shadow:0 5px 0 rgba(74,44,26,.20),0 11px 17px rgba(74,44,26,.16)}
+.care-btn:active{transform:translateY(5px);box-shadow:0 2px 6px rgba(74,44,26,.16)}
 @media (prefers-reduced-motion:reduce){
-  .body-idle,.body-pat,.body-pinch,.body-sad,.body-chew,.body-drink,.body-sleep,.pacifier-suck,.spoon-in,.spoon-out,.face-in,.cheek-puff{animation:none}
+  .body-idle,.body-pat,.body-pinch,.body-sad,.body-chew,.body-drink,.body-sleep,.body-cook,.body-dry,.body-play,.spatula-stir,.pacifier-suck,.spoon-in,.spoon-out,.face-in,.cheek-puff,.scene-nav .arrow,.water-line,.wind-line,.wheel-btn.running .wheel3d,.wheel-btn.running .wheel-tread,.wheel-btn.running .wheel-tread2,.wheel-btn.running .wheel-shadow,.bunting,.play-sun,.play-cloud{animation:none}
   .pacifier-pop{animation:none;transform:translate(-50%,-50%)}
 }
 </style>
@@ -177,6 +501,142 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
   <div class="room-wrap">
     <div class="room" id="room">
+     <div class="scene-track" id="scene-track">
+      <div class="scene scene-playground" id="scene-playground">
+        <div class="scene-depth" aria-hidden="true"><span class="depth-ceiling"></span><span class="depth-left"></span><span class="depth-right"></span><span class="depth-floor"></span></div>
+
+        <svg aria-hidden viewBox="0 0 360 46" class="bunting">
+          <path d="M0 2 Q90 40 180 6 Q270 40 360 2" fill="none" stroke="#a06a3c" stroke-width="3"/>
+          <path d="M28 14 l16 3 l-9 15 Z" fill="#ff8fab"/><path d="M66 22 l16 1 l-8 16 Z" fill="#ffd94d"/>
+          <path d="M104 24 l16 -1 l-7 16 Z" fill="#7fd4e8"/><path d="M142 20 l16 -3 l-6 16 Z" fill="#93d8ab"/>
+          <path d="M196 16 l16 3 l-9 15 Z" fill="#dec6f5"/><path d="M234 22 l16 1 l-8 16 Z" fill="#ff8fab"/>
+          <path d="M272 24 l16 -1 l-7 16 Z" fill="#ffd94d"/><path d="M310 20 l16 -3 l-6 16 Z" fill="#7fd4e8"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 100 100" class="play-sun">
+          <g stroke="#f5c13d" stroke-width="6" stroke-linecap="round">
+            <path d="M50 4 V16 M50 84 V96 M4 50 H16 M84 50 H96 M17 17 L26 26 M74 74 L83 83 M83 17 L74 26 M26 74 L17 83"/>
+          </g>
+          <circle cx="50" cy="50" r="26" fill="#ffd94d" stroke="#f5c13d" stroke-width="4"/>
+          <circle cx="41" cy="47" r="3.5" fill="#a06a3c"/><circle cx="59" cy="47" r="3.5" fill="#a06a3c"/>
+          <path d="M41 57 Q50 64 59 57" fill="none" stroke="#a06a3c" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 160 70" class="play-cloud" style="left:3%;top:9%">
+          <ellipse cx="52" cy="46" rx="42" ry="20" fill="#ffffff" opacity="0.95"/>
+          <ellipse cx="96" cy="36" rx="36" ry="24" fill="#ffffff" opacity="0.95"/>
+          <ellipse cx="122" cy="50" rx="30" ry="16" fill="#ffffff" opacity="0.9"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 160 70" class="play-cloud" style="right:16%;top:20%;width:20%">
+          <ellipse cx="52" cy="46" rx="42" ry="20" fill="#ffffff" opacity="0.85"/>
+          <ellipse cx="96" cy="36" rx="36" ry="24" fill="#ffffff" opacity="0.85"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 360 80" class="grass-flowers" preserveAspectRatio="none">
+          <g stroke="#5c9a4a" stroke-width="3" stroke-linecap="round">
+            <path d="M24 80 V58 M86 80 V64 M150 80 V56 M226 80 V62 M300 80 V58 M340 80 V66"/>
+          </g>
+          <g>
+            <circle cx="24" cy="52" r="7" fill="#ff8fab"/><circle cx="24" cy="52" r="3" fill="#fff3d6"/>
+            <circle cx="86" cy="58" r="6" fill="#ffd94d"/><circle cx="86" cy="58" r="2.6" fill="#ffffff"/>
+            <circle cx="150" cy="50" r="7" fill="#ffffff"/><circle cx="150" cy="50" r="3" fill="#ffd94d"/>
+            <circle cx="226" cy="56" r="6" fill="#dec6f5"/><circle cx="226" cy="56" r="2.6" fill="#ffffff"/>
+            <circle cx="300" cy="52" r="7" fill="#ff8fab"/><circle cx="300" cy="52" r="3" fill="#fff3d6"/>
+            <circle cx="340" cy="60" r="6" fill="#ffd94d"/><circle cx="340" cy="60" r="2.6" fill="#ffffff"/>
+          </g>
+        </svg>
+
+        <button type="button" class="play-item slide-btn" id="slide-btn" aria-label="滑梯，点一下它爬上去滑下来">
+          <svg viewBox="0 0 180 320" aria-hidden="true">
+            <ellipse cx="95" cy="306" rx="82" ry="10" fill="rgba(90,50,20,.14)"/>
+            <rect x="150" y="238" width="10" height="64" rx="5" fill="#d98a9b"/>
+            <rect x="78" y="122" width="10" height="180" rx="5" fill="#e8a8bc"/>
+            <path d="M88 112 C120 150 138 205 168 238 L172 262 C140 232 112 178 84 132 Z" fill="#ff8fab" stroke="#d95d84" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M97 127 C122 162 138 207 161 239" fill="none" stroke="#ffd9e4" stroke-width="10" stroke-linecap="round"/>
+            <rect x="20" y="118" width="9" height="184" rx="4" fill="#8fcbe8" stroke="#5a94b4" stroke-width="3"/>
+            <rect x="46" y="118" width="9" height="184" rx="4" fill="#8fcbe8" stroke="#5a94b4" stroke-width="3"/>
+            <g fill="#eaf7fc" stroke="#5a94b4" stroke-width="3">
+              <rect x="20" y="148" width="35" height="9" rx="4"/><rect x="20" y="182" width="35" height="9" rx="4"/>
+              <rect x="20" y="216" width="35" height="9" rx="4"/><rect x="20" y="250" width="35" height="9" rx="4"/>
+              <rect x="20" y="282" width="35" height="9" rx="4"/>
+            </g>
+            <path d="M16 104 V38" stroke="#a06a3c" stroke-width="6" stroke-linecap="round"/>
+            <path d="M16 38 L48 47 L16 58 Z" fill="#ff7d9c" stroke="#d95d84" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M16 104 V68 M92 104 V68 M16 72 H92" fill="none" stroke="#ff9eb5" stroke-width="8" stroke-linecap="round"/>
+            <rect x="12" y="104" width="84" height="18" rx="8" fill="#ffd94d" stroke="#e0aa3e" stroke-width="4"/>
+            <circle cx="34" cy="113" r="4" fill="#fff3d6"/><circle cx="56" cy="113" r="4" fill="#fff3d6"/><circle cx="78" cy="113" r="4" fill="#fff3d6"/>
+          </svg>
+          <span class="play-label">滑梯</span>
+        </button>
+
+        <button type="button" class="play-item swing-btn" id="swing-btn" aria-label="秋千，点一下它坐上去荡起来">
+          <svg viewBox="0 0 170 360" aria-hidden="true">
+            <ellipse cx="85" cy="346" rx="76" ry="10" fill="rgba(90,50,20,.14)"/>
+            <path d="M28 344 L62 34 M142 344 L108 34" fill="none" stroke="#8fcbe8" stroke-width="11" stroke-linecap="round"/>
+            <path d="M42 262 H128" stroke="#8fcbe8" stroke-width="7" stroke-linecap="round"/>
+            <ellipse cx="26" cy="348" rx="15" ry="6" fill="#5a94b4"/><ellipse cx="144" cy="348" rx="15" ry="6" fill="#5a94b4"/>
+            <rect x="34" y="22" width="102" height="14" rx="7" fill="#ff9eb5" stroke="#d95d84" stroke-width="4"/>
+            <circle cx="34" cy="29" r="10" fill="#ffd94d" stroke="#e0aa3e" stroke-width="3"/>
+            <circle cx="136" cy="29" r="10" fill="#ffd94d" stroke="#e0aa3e" stroke-width="3"/>
+          </svg>
+          <span class="swing-arm" id="swing-arm" aria-hidden="true">
+            <svg viewBox="0 0 170 360">
+              <path d="M45 34 V248 M125 34 V248" stroke="#a06a3c" stroke-width="5" stroke-linecap="round"/>
+              <rect x="28" y="248" width="114" height="14" rx="7" fill="#ffd94d" stroke="#e0aa3e" stroke-width="4"/>
+              <circle cx="45" cy="255" r="4" fill="#fff3d6"/><circle cx="125" cy="255" r="4" fill="#fff3d6"/>
+            </svg>
+          </span>
+          <span class="play-label">秋千</span>
+        </button>
+
+        <button type="button" class="play-item wheel-btn" id="wheel-btn" aria-label="跑轮，点一下它在里面跑起来">
+          <span class="wheel-shadow" aria-hidden="true"></span>
+          <span class="wheel3d" id="wheel3d" aria-hidden="true">
+            <span class="wheel-layer wheel-back">
+              <svg viewBox="0 0 200 220">
+                <ellipse cx="100" cy="110" rx="80" ry="92" fill="none" stroke="#77777c" stroke-width="24"/>
+                <ellipse class="wheel-tread" cx="100" cy="110" rx="80" ry="92" fill="none" stroke="#5c5c60" stroke-width="20" pathLength="100" stroke-dasharray="2.4 6" opacity="0.4"/>
+                <ellipse cx="100" cy="110" rx="92" ry="104" fill="none" stroke="#5d4a4a" stroke-width="3" opacity="0.75"/>
+                <ellipse cx="100" cy="110" rx="68" ry="80" fill="none" stroke="#5d4a4a" stroke-width="3" opacity="0.75"/>
+              </svg>
+            </span>
+            <span class="wheel-layer wheel-side">
+              <svg viewBox="0 0 200 220">
+                <defs>
+                  <linearGradient id="wheel-side-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#c9c9cd"/><stop offset="0.45" stop-color="#8d8d91"/>
+                    <stop offset="1" stop-color="#5f5f63"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="100" cy="110" rx="80" ry="92" fill="none" stroke="url(#wheel-side-grad)" stroke-width="30"/>
+                <ellipse class="wheel-tread" cx="100" cy="110" rx="80" ry="92" fill="none" stroke="#66666a" stroke-width="26" pathLength="100" stroke-dasharray="2.4 6" opacity="0.38"/>
+              </svg>
+            </span>
+            <span class="wheel-run-wrap" id="wheel-run-wrap">
+              <img id="wheel-run-img" src="assets/clip-wheel.webp" alt="" draggable="false">
+            </span>
+            <span class="wheel-inner-wall"></span>
+            <span class="wheel-layer wheel-front-ring">
+              <svg viewBox="0 0 200 220">
+                <defs>
+                  <linearGradient id="wheel-front-grad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#d6d6da"/><stop offset="0.4" stop-color="#9a9aa0"/>
+                    <stop offset="0.78" stop-color="#747478"/><stop offset="1" stop-color="#8d8d91"/>
+                  </linearGradient>
+                </defs>
+                <ellipse cx="100" cy="110" rx="80" ry="92" fill="none" stroke="url(#wheel-front-grad)" stroke-width="27"/>
+                <ellipse class="wheel-tread" cx="100" cy="110" rx="80" ry="92" fill="none" stroke="#6f6f73" stroke-width="23" pathLength="100" stroke-dasharray="2.4 6" opacity="0.42"/>
+                <ellipse class="wheel-tread2" cx="100" cy="110" rx="80" ry="92" fill="none" stroke="#bcbcc0" stroke-width="8" pathLength="100" stroke-dasharray="2.4 6" stroke-dashoffset="4.2" opacity="0.65"/>
+                <path d="M33 68 A80 92 0 0 1 72 25" fill="none" stroke="#ececf0" stroke-width="8" stroke-linecap="round" opacity="0.85"/>
+                <path d="M42 174 A80 92 0 0 0 158 174" fill="none" stroke="#55555a" stroke-width="7" stroke-linecap="round" opacity="0.45"/>
+                <ellipse cx="100" cy="110" rx="93.5" ry="105.5" fill="none" stroke="#5d4a4a" stroke-width="3.5"/>
+                <ellipse cx="100" cy="110" rx="66.5" ry="78.5" fill="none" stroke="#5d4a4a" stroke-width="3.5"/>
+              </svg>
+            </span>
+          </span>
+          <span class="play-label">跑轮</span>
+        </button>
+      </div>
+      <div class="scene scene-bedroom" id="scene-bedroom">
+        <div class="scene-depth" aria-hidden="true"><span class="depth-ceiling"></span><span class="depth-left"></span><span class="depth-right"></span><span class="depth-floor"></span></div>
+
       <svg aria-hidden viewBox="0 0 200 170" class="window-deco">
         <rect x="18" y="10" width="164" height="140" rx="14" fill="#bfe6f7" stroke="#c98d5a" stroke-width="9"/>
         <circle cx="62" cy="52" r="19" fill="#ffd94d"/>
@@ -234,17 +694,228 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
         <div class="shelf-row diapers" id="diaper-row"></div>
       </div>
 
+      </div>
+      <div class="scene scene-kitchen" id="scene-kitchen">
+        <div class="scene-depth" aria-hidden="true"><span class="depth-ceiling"></span><span class="depth-left"></span><span class="depth-right"></span><span class="depth-floor"></span></div>
+
+        <svg aria-hidden viewBox="0 0 200 150" class="kitchen-window">
+          <rect x="22" y="10" width="156" height="122" rx="14" fill="#dff3e4" stroke="#9fc9ae" stroke-width="9"/>
+          <circle cx="66" cy="48" r="17" fill="#ffd94d"/>
+          <ellipse cx="128" cy="56" rx="28" ry="13" fill="#ffffff" opacity="0.95"/>
+          <path d="M100 12 V130 M24 72 H176" stroke="#9fc9ae" stroke-width="7"/>
+          <path d="M8 4 Q32 52 16 132 L40 132 Q34 62 42 4 Z" fill="#a8d8ba"/>
+          <path d="M192 4 Q168 52 184 132 L160 132 Q166 62 158 4 Z" fill="#a8d8ba"/>
+          <rect x="2" y="0" width="196" height="12" rx="6" fill="#7a9a86"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 220 92" class="kitchen-shelf">
+          <rect x="4" y="74" width="212" height="12" rx="6" fill="#c98d5a"/>
+          <g><rect x="18" y="34" width="34" height="40" rx="8" fill="#fff3d6" stroke="#d9a86a" stroke-width="4"/><rect x="14" y="26" width="42" height="12" rx="6" fill="#ff9eb5"/><circle cx="35" cy="54" r="7" fill="#f5c13d"/></g>
+          <g><rect x="66" y="28" width="34" height="46" rx="8" fill="#eaf7fc" stroke="#9fc9d8" stroke-width="4"/><rect x="62" y="20" width="42" height="12" rx="6" fill="#57b8d4"/><circle cx="83" cy="52" r="7" fill="#7fd4e8"/></g>
+          <g><rect x="114" y="38" width="34" height="36" rx="8" fill="#ffeef4" stroke="#e8a8bc" stroke-width="4"/><rect x="110" y="30" width="42" height="12" rx="6" fill="#ff7d9c"/><path d="M131 62 c-8-6-9-12-4-15 c3-2 4 0 4 2 c0-2 1-4 4-2 c5 3 4 9-4 15z" fill="#ff8fab"/></g>
+          <g><path d="M172 74 v-30" stroke="#a06a3c" stroke-width="6" stroke-linecap="round"/><ellipse cx="172" cy="34" rx="13" ry="17" fill="#e3b3a2" stroke="#b97a63" stroke-width="4"/></g>
+          <g><path d="M198 74 v-26" stroke="#a06a3c" stroke-width="6" stroke-linecap="round"/><path d="M188 30 h20 l-3 18 h-14z" fill="#b5e8cd" stroke="#5cb98c" stroke-width="4" stroke-linejoin="round"/></g>
+        </svg>
+
+        <button type="button" class="fridge" id="fridge-btn" aria-label="冰箱，点开拿食材">
+          <span class="fridge-inner" aria-hidden="true">
+            <span class="shelf-line" style="top:32%"></span>
+            <span class="shelf-line" style="top:62%"></span>
+            <span class="tiny" data-tiny="egg" style="left:10%;top:8%"></span>
+            <span class="tiny" data-tiny="tomato" style="right:10%;top:9%"></span>
+            <span class="tiny" data-tiny="greens" style="left:12%;top:40%"></span>
+            <span class="tiny" data-tiny="carrot" style="right:12%;top:39%"></span>
+            <span class="tiny" data-tiny="potato" style="left:14%;top:70%"></span>
+            <span class="tiny" data-tiny="rice" style="right:10%;top:69%"></span>
+          </span>
+          <span class="fridge-door" aria-hidden="true">
+            <span class="handle" style="top:14%;height:13%"></span>
+            <span class="handle" style="top:40%;height:20%"></span>
+            <span class="magnet" style="left:16%;top:12%">♥</span>
+            <span class="magnet" style="left:38%;top:20%;color:#57b8d4">★</span>
+            <span class="magnet" style="left:20%;top:52%;color:#f5a13d">✿</span>
+          </span>
+          <span class="fridge-label">冰箱 · 点我拿食材</span>
+        </button>
+
+        <div class="counter-wrap" aria-hidden="false">
+          <div class="pot-wrap" id="pot-wrap">
+            <div class="pot-steam" id="pot-steam" aria-hidden="true">
+              <span style="left:26%">〰</span><span style="left:47%;animation-delay:.5s">〰</span><span style="left:66%;animation-delay:1s">〰</span>
+            </div>
+            <svg viewBox="0 0 200 130" aria-hidden="true">
+              <path d="M14 44 q-14 4 -10 16 q3 11 18 8" fill="none" stroke="#8a6a52" stroke-width="9" stroke-linecap="round"/>
+              <path d="M186 44 q14 4 10 16 q-3 11 -18 8" fill="none" stroke="#8a6a52" stroke-width="9" stroke-linecap="round"/>
+              <path d="M28 38 L172 38 L164 104 Q161 122 140 122 L60 122 Q39 122 36 104 Z" fill="#f6a8b8" stroke="#d98a9b" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="100" cy="38" rx="72" ry="13" fill="#fbd9e2" stroke="#d98a9b" stroke-width="4"/>
+              <ellipse cx="100" cy="38" rx="58" ry="9" fill="#fff3d6"/>
+              <path d="M52 84 q10 9 20 0 q10 9 20 0 q10 9 20 0 q10 9 20 0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+              <circle cx="100" cy="64" r="6" fill="#ffffff" opacity="0.8"/>
+            </svg>
+            <div class="pot-contents" id="pot-contents" aria-hidden="true"></div>
+          </div>
+          <div class="stove-top" aria-hidden="true">
+            <span class="burner" style="left:50%"></span>
+            <span class="flame" id="flame">
+              <svg viewBox="0 0 120 44"><path d="M14 42 Q8 22 22 12 Q26 26 34 30 Q36 14 48 4 Q54 18 60 24 Q66 10 76 3 Q82 16 88 28 Q96 18 102 12 Q114 26 106 42 Z" fill="#ff9a3d"/><path d="M32 42 Q30 28 42 20 Q48 30 56 32 Q60 20 68 14 Q76 24 80 32 Q88 24 92 20 Q98 32 90 42 Z" fill="#ffd94d"/></svg>
+            </span>
+          </div>
+          <div class="cabinet" aria-hidden="true"><span class="door"></span><span class="door"></span></div>
+        </div>
+
+        <div class="cook-actions" id="cook-actions">
+          <button type="button" class="cook-btn" id="cook-btn">🔥 开火做饭</button>
+          <button type="button" class="clear-btn" id="clear-pot-btn">倒掉重选</button>
+        </div>
+
+        <button type="button" class="plate-btn" id="plate-btn" aria-label="做好的菜，点盘子或者拖到它嘴边喂它吃"></button>
+
+      </div>
+      <div class="scene scene-bathroom" id="scene-bathroom">
+        <div class="scene-depth" aria-hidden="true"><span class="depth-ceiling"></span><span class="depth-left"></span><span class="depth-right"></span><span class="depth-floor"></span></div>
+
+        <svg aria-hidden viewBox="0 0 120 140" class="bath-mirror">
+          <rect x="8" y="8" width="104" height="124" rx="26" fill="#dff3fb" stroke="#f0b8cc" stroke-width="9"/>
+          <path d="M34 112 L76 30 M56 118 L92 48" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.8"/>
+          <circle cx="60" cy="8" r="7" fill="#ff8fab"/>
+        </svg>
+        <svg aria-hidden viewBox="0 0 120 92" class="bath-shelf">
+          <rect x="4" y="78" width="112" height="10" rx="5" fill="#c98d5a"/>
+          <g><rect x="14" y="40" width="24" height="38" rx="8" fill="#ffd9e4" stroke="#e87d9d" stroke-width="4"/><rect x="21" y="30" width="10" height="12" rx="4" fill="#ff9eb5"/></g>
+          <g><rect x="48" y="32" width="24" height="46" rx="8" fill="#bfe6f7" stroke="#7fb8d4" stroke-width="4"/><rect x="55" y="22" width="10" height="12" rx="4" fill="#57b8d4"/></g>
+          <g><rect x="82" y="46" width="26" height="32" rx="8" fill="#fff3d6" stroke="#e0aa3e" stroke-width="4"/><circle cx="95" cy="62" r="6" fill="#ffd94d"/></g>
+        </svg>
+        <svg aria-hidden viewBox="0 0 120 92" class="shower-head">
+          <path d="M60 2 V40" stroke="#8fcbe8" stroke-width="10" stroke-linecap="round"/>
+          <path d="M34 84 L86 84 L73 52 L47 52 Z" fill="#dff3fb" stroke="#7fb8d4" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M42 74 H78" stroke="#7fb8d4" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="60" cy="44" r="8" fill="#ff9eb5" stroke="#d95d84" stroke-width="3"/>
+        </svg>
+        <div aria-hidden class="bath-mat"></div>
+
+        <button type="button" class="tub-btn" id="tub-btn" aria-label="浴缸，点一下给它洗澡">
+          <svg viewBox="0 0 320 200" aria-hidden="true">
+            <ellipse cx="160" cy="58" rx="148" ry="30" fill="#ffffff" stroke="#7fb8d4" stroke-width="6"/>
+            <ellipse cx="160" cy="58" rx="128" ry="21" fill="#bfe6f7"/>
+            <path d="M18 58 L302 58 L288 156 Q284 184 252 184 L68 184 Q36 184 32 156 Z" fill="#ffffff" stroke="#7fb8d4" stroke-width="6" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="wardrobe-btn" id="wardrobe-btn" aria-label="小衣柜，点开给它换小肚兜">
+          <svg viewBox="0 0 120 210" aria-hidden="true">
+            <rect x="8" y="8" width="104" height="194" rx="12" fill="#fff8ec" stroke="#c98d5a" stroke-width="6"/>
+            <path d="M18 40 H102" stroke="#c98d5a" stroke-width="5" stroke-linecap="round"/>
+            <g>
+              <path d="M34 40 v10 M19 54 Q34 60 49 54 C50 76 44 94 34 94 C24 94 18 76 19 54 Z" fill="#f9c3d2" stroke="#c97a4a" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="34" cy="74" r="8" fill="#ffd94d"/>
+              <path d="M60 40 v10 M45 54 Q60 60 75 54 C76 76 70 94 60 94 C50 94 44 76 45 54 Z" fill="#ffe29a" stroke="#d99a2e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M60 64 l3.5 7 l7.5 1 l-5.5 5 l1.5 7.5 l-7 -4 l-7 4 l1.5 -7.5 l-5.5 -5 l7.5 -1 Z" fill="#fff8e6"/>
+              <path d="M86 40 v10 M71 54 Q86 60 101 54 C102 76 96 94 86 94 C76 94 70 76 71 54 Z" fill="#b3e2f5" stroke="#5fa8c4" stroke-width="4" stroke-linejoin="round"/>
+              <circle cx="86" cy="68" r="5" fill="#ffffff"/><circle cx="79" cy="76" r="5" fill="#ffffff"/><circle cx="93" cy="76" r="5" fill="#ffffff"/><circle cx="86" cy="74" r="3.5" fill="#ffd94d"/>
+            </g>
+            <rect x="18" y="122" width="84" height="30" rx="8" fill="#f6dec0" stroke="#d9a86a" stroke-width="4"/>
+            <circle cx="60" cy="137" r="5" fill="#a06a3c"/>
+            <rect x="18" y="160" width="84" height="30" rx="8" fill="#f6dec0" stroke="#d9a86a" stroke-width="4"/>
+            <circle cx="60" cy="175" r="5" fill="#a06a3c"/>
+            <path d="M8 20 L-6 44 M112 20 L126 44" stroke="#c98d5a" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <span class="play-label">小衣柜 · 换装</span>
+        </button>
+      </div>
+     </div>
+
       <div class="hamster" id="hamster" role="img" aria-label="鼠宝宝，可以拖动它，把它拖到床上睡觉">
         <div class="hamster-inner"><div class="hamster-body body-idle" id="hamster-body"></div></div>
       </div>
 
+      <div aria-hidden="true" class="play-front slide-front" id="slide-front">
+        <svg viewBox="0 0 180 320">
+          <path d="M84 132 C112 178 140 232 172 262 L160 246 C132 216 106 166 92 122 Z" fill="#ff8fab" stroke="#d95d84" stroke-width="4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div aria-hidden="true" class="play-front swing-seat-front" id="swing-seat-front">
+        <svg viewBox="0 0 170 360">
+          <rect x="26" y="246" width="118" height="24" rx="10" fill="#ffd94d" stroke="#e0aa3e" stroke-width="4"/>
+          <circle cx="45" cy="258" r="4" fill="#fff3d6"/><circle cx="125" cy="258" r="4" fill="#fff3d6"/>
+        </svg>
+      </div>
+      <div aria-hidden="true" class="play-front wheel-front" id="wheel-front">
+        <span class="wheel-front-shell" id="wheel-front-shell">
+          <svg viewBox="0 0 200 220">
+            <defs><clipPath id="wheel-front-clip"><rect x="0" y="156" width="200" height="64"/></clipPath></defs>
+            <g clip-path="url(#wheel-front-clip)">
+              <ellipse cx="100" cy="110" rx="78" ry="90" fill="none" stroke="#838387" stroke-width="32"/>
+              <ellipse class="wheel-tread" cx="100" cy="110" rx="78" ry="90" fill="none" stroke="#66666a" stroke-width="27" pathLength="100" stroke-dasharray="2.4 6" opacity="0.45"/>
+              <ellipse cx="100" cy="110" rx="94" ry="106" fill="none" stroke="#5d4a4a" stroke-width="4"/>
+              <ellipse cx="100" cy="110" rx="62" ry="74" fill="none" stroke="#5d4a4a" stroke-width="4"/>
+            </g>
+          </svg>
+        </span>
+      </div>
+
       <div aria-hidden class="bed-blanket" id="blanket"></div>
+      <div aria-hidden class="tub-front" id="tub-front">
+        <svg viewBox="0 0 320 200">
+          <path d="M18 58 L302 58 L288 156 Q284 184 252 184 L68 184 Q36 184 32 156 Z" fill="#ffffff" stroke="#7fb8d4" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M44 108 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0 q14 12 28 0" fill="none" stroke="#bfe6f7" stroke-width="6" stroke-linecap="round"/>
+          <ellipse cx="74" cy="192" rx="17" ry="7" fill="#7fb8d4"/><ellipse cx="246" cy="192" rx="17" ry="7" fill="#7fb8d4"/>
+          <g id="tub-foam" fill="#ffffff" stroke="#bfe6f7" stroke-width="4">
+            <circle cx="52" cy="56" r="17"/><circle cx="86" cy="48" r="21"/><circle cx="124" cy="54" r="16"/>
+            <circle cx="160" cy="46" r="22"/><circle cx="198" cy="54" r="16"/><circle cx="234" cy="48" r="20"/>
+            <circle cx="268" cy="56" r="15"/><circle cx="104" cy="66" r="13"/><circle cx="216" cy="66" r="13"/>
+          </g>
+          <g>
+            <ellipse cx="282" cy="50" rx="21" ry="14" fill="#ffd94d" stroke="#e0aa3e" stroke-width="3"/>
+            <circle cx="296" cy="36" r="12" fill="#ffd94d" stroke="#e0aa3e" stroke-width="3"/>
+            <path d="M306 36 l13 3 l-12 6 Z" fill="#f58a3c"/>
+            <circle cx="299" cy="33" r="2.6" fill="#4a2c1a"/>
+          </g>
+        </svg>
+      </div>
+      <div aria-hidden class="shower-water" id="shower-water">
+        <svg viewBox="0 0 160 200" preserveAspectRatio="none">
+          <path class="water-line" d="M18 4 V196"/><path class="water-line" d="M42 4 V196"/>
+          <path class="water-line" d="M66 4 V196"/><path class="water-line" d="M90 4 V196"/>
+          <path class="water-line" d="M114 4 V196"/><path class="water-line" d="M138 4 V196"/>
+        </svg>
+      </div>
       <div aria-hidden class="sleep-dim" id="sleep-dim" style="display:none"></div>
       <div aria-hidden class="particles" id="particles"></div>
+      <div class="fridge-panel" id="fridge-panel" role="dialog" aria-label="冰箱里的食材">
+        <h3>🧊 冰箱里有什么</h3>
+        <p class="panel-note">点食材放进锅里，最多放 3 样，搭配不同菜不同哦</p>
+        <div class="ingredient-grid" id="ingredient-grid"></div>
+        <div class="panel-btns">
+          <button type="button" class="clear-btn" id="fridge-close-btn">关上冰箱</button>
+          <button type="button" class="cook-btn" id="panel-cook-btn" disabled>🔥 开火做饭</button>
+      </div>
+      </div>
+
+      <div class="wardrobe-panel" id="wardrobe-panel" role="dialog" aria-label="小衣柜">
+        <h3>👗 小衣柜</h3>
+        <p class="panel-note">点一件肚兜给它换上，只换肚子那一块哦</p>
+        <div class="outfit-grid" id="outfit-grid"></div>
+        <div class="panel-btns">
+          <button type="button" class="clear-btn" id="wardrobe-close-btn">关上衣柜</button>
+          <button type="button" class="cook-btn" id="outfit-off-btn">换回粉色小鸡肚兜</button>
+        </div>
+      </div>
+
+      <button type="button" class="scene-nav to-left" id="nav-left" aria-label="去小游乐场">
+        <span class="arrow">‹</span><span class="nav-label" id="nav-left-label">小游乐场</span>
+      </button>
+      <button type="button" class="scene-nav to-right" id="nav-right" aria-label="去小厨房">
+        <span class="arrow">›</span><span class="nav-label" id="nav-right-label">小厨房</span>
+      </button>
+      <div aria-hidden class="scene-dots" id="scene-dots">
+        <span class="dot-label" id="dot-label-playground">小游乐场</span><span class="dot" id="dot-playground"></span>
+        <span class="dot-label on" id="dot-label-bedroom">卧室</span><span class="dot on" id="dot-bedroom"></span>
+        <span class="dot-label" id="dot-label-kitchen">小厨房</span><span class="dot" id="dot-kitchen"></span>
+        <span class="dot-label" id="dot-label-bathroom">浴室</span><span class="dot" id="dot-bathroom"></span>
+      </div>
     </div>
   </div>
 
-  <p class="hint">把勺子拖到它嘴边喂它（点饭碗也行）· 货架上的东西拖给它 · 把它拖到床上睡觉
+  <p class="hint">把勺子拖到它嘴边喂它 · 货架上的东西拖给它 · 把它拖到床上睡觉 · 左右划换房间
     <span class="counts" id="counts"></span>
   </p>
 
@@ -287,25 +958,40 @@ var DRINK_OPEN=poseSet("hamster-drink-open"),DRINK=poseSet("hamster-drink"),LAUG
     CRY=poseSet("hamster-cry"),EAT_WAIT=poseSet("hamster-eat-wait"),EAT_CHEW=poseSet("hamster-eat-chew"),
     EAT_SMILE=poseSet("hamster-eat-smile");
 var POSE_SETS=[DRINK_OPEN,DRINK,LAUGH,CRY,EAT_WAIT,EAT_CHEW,EAT_SMILE];
-var IDLE_LINES=["陪我玩嘛～","鼠宝宝今天也可爱吗？","摸摸我的头嘛…","肚肚圆圆的，嘿嘿","货架上有好吃的哦","想去床上打个滚～"];
+/* her own video clips, background removed, looping as transparent
+   animation: every action plays her real movement, arms and legs
+   exactly as filmed, never sliced or redrawn. The slide and swing
+   have no clip of their own, so she rides them laughing in her
+   laugh clip, whole and uncut. Each clip also comes in every
+   diaper colour (only the diaper recoloured), so whichever colour
+   she is wearing, the action still plays her video. */
+function clipSrc(name){
+  var c=state.diaperColor;
+  return "assets/clip-"+name+((c==="original"||c==="blue")?"":"-"+c)+".webp";
+}
+var IDLE_LINES=["陪我玩嘛～","鼠宝宝今天也可爱吗？","摸摸我的头嘛…","肚肚圆圆的，嘿嘿","货架上有好吃的哦","想去床上打个滚～","左右划一划，有小游乐场、小厨房和浴室哦～"];
 var PAT_LINES=["嘿嘿，好舒服～","再摸摸，再摸摸！","最喜欢你了♡","眯眯眼，幸福～"];
 var PINCH_LINES=["呜呜…脸脸痛痛","呜…好委屈","眼泪掉下来了呜"];
-var HOME={x:45.5,y:99},BED_POS={x:84,y:95};
+var HOME={x:45.5,y:99},BED_POS={x:84,y:95},KITCHEN_HOME={x:42,y:99},KITCHEN_COOK={x:50,y:99},PLAY_HOME={x:38,y:99},BATH_HOME={x:76,y:99};
+var SCENES=["playground","bedroom","kitchen","bathroom"];
+var SCENE_NAMES={playground:"小游乐场",bedroom:"卧室",kitchen:"小厨房",bathroom:"浴室"};
+var SCENE_HOMES={playground:PLAY_HOME,bedroom:HOME,kitchen:KITCHEN_HOME,bathroom:BATH_HOME};
 var pick=function(a){return a[Math.floor(Math.random()*a.length)]||a[0]||"";};
 var diaperOf=function(id){return DIAPERS.filter(function(d){return d.id===id;})[0];};
 var clamp=function(n){return Math.max(0,Math.min(100,Math.round(n)));};
 
 /* ---------- per-visitor state ---------- */
 var STORE_KEY="shu-bao-bao-share-v1";
-var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",
-  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,updatedAt:Date.now()};
+var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",outfit:null,
+  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,cookCount:0,updatedAt:Date.now()};
 try{
   var saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
   if(saved&&typeof saved==="object"){
-    ["fullness","cleanliness","happiness","feedCount","diaperCount","patCount","pinchCount"].forEach(function(k){
+    ["fullness","cleanliness","happiness","feedCount","diaperCount","patCount","pinchCount","cookCount"].forEach(function(k){
       if(typeof saved[k]==="number")state[k]=saved[k];});
     state.pacifier=!!saved.pacifier;
     if(["original","pink","yellow","mint","purple","blue"].indexOf(saved.diaperColor)>=0)state.diaperColor=saved.diaperColor;
+    if(["yellow-star","blue-flower","green-berry","cream-chick"].indexOf(saved.outfit)>=0)state.outfit=saved.outfit;
     /* needs drift down gently with real time away, floored so she
        never comes back miserable */
     var hoursAway=(Date.now()-(saved.updatedAt||Date.now()))/3600000;
@@ -328,6 +1014,12 @@ function care(action,color){
   else if(action==="pat"){state.happiness=clamp(state.happiness+10);state.patCount++;}
   else if(action==="pinch"){state.happiness=clamp(state.happiness-3);state.pinchCount++;}
   else if(action==="sleep"){state.happiness=clamp(state.happiness+5);state.fullness=clamp(state.fullness-4);}
+  else if(action==="cook"){state.fullness=clamp(state.fullness+32);state.happiness=clamp(state.happiness+12);
+    state.cleanliness=clamp(state.cleanliness-4);state.cookCount++;state.pacifier=false;}
+  else if(action==="play"){state.happiness=clamp(state.happiness+12);}
+  else if(action==="wheel"){state.happiness=clamp(state.happiness+8);state.fullness=clamp(state.fullness-3);}
+  else if(action==="bath"){state.cleanliness=100;state.happiness=clamp(state.happiness+12);}
+  else if(action==="dress"){state.happiness=clamp(state.happiness+5);}
   save();renderMeters();
 }
 
@@ -372,7 +1064,167 @@ function itemSvg(item){
   if(item.type==="diaper"){var d=diaperOf(item.color);return diaperSvg(d?d.fill:"#ffb9cd",d?d.stroke:"#e87d9d");}
   if(item.type==="pacifier")return pacifierSvg();
   if(item.type==="bottle")return bottleSvg(false);
+  if(item.type==="dish")return plateSvg(currentDish||{name:"",ids:["egg"]});
   return spoonSvg(true);
+}
+
+/* ---------- kitchen ingredients & dishes ---------- */
+var INGREDIENTS=[
+  {id:"egg",name:"鸡蛋"},
+  {id:"tomato",name:"西红柿"},
+  {id:"greens",name:"青菜"},
+  {id:"carrot",name:"胡萝卜"},
+  {id:"potato",name:"土豆"},
+  {id:"rice",name:"米饭"}
+];
+var ingredientOf=function(id){return INGREDIENTS.filter(function(i){return i.id===id;})[0];};
+function ingredientSvg(id){
+  var o=' stroke-linejoin="round" stroke-linecap="round"';
+  if(id==="egg")return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 52 Q12 30 30 26 Q38 14 50 20 Q66 26 66 44 Q66 62 46 64 Q24 66 14 52 Z" fill="#ffffff" stroke="#e0cdb2" stroke-width="4"'+o+'/><circle cx="42" cy="44" r="13" fill="#f5a13d" stroke="#d97f22" stroke-width="3.5"/><circle cx="37" cy="39" r="4" fill="#ffd9a0"/></svg>';
+  if(id==="tomato")return '<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="47" r="26" fill="#f2604c" stroke="#c94a38" stroke-width="4"/><ellipse cx="30" cy="38" rx="8" ry="6" fill="#ffb3a3" opacity="0.85"/><path d="M40 22 q-3-9 5-13 M40 22 q-11-6-17 1 q8 5 17-1 M40 22 q11-6 17 1 q-8 5-17-1" fill="#7fb069" stroke="#5c8a4a" stroke-width="3.5"'+o+'/></svg>';
+  if(id==="greens")return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M40 70 Q34 44 18 34 Q8 20 20 14 Q34 10 40 28 Q46 10 60 14 Q72 20 62 34 Q46 44 40 70 Z" fill="#8fce7a" stroke="#5c9a4a" stroke-width="4"'+o+'/><path d="M40 68 V30 M40 46 Q30 40 24 30 M40 46 Q50 40 56 30" fill="none" stroke="#5c9a4a" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  if(id==="carrot")return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M34 26 Q30 12 20 8 M40 24 Q40 10 34 4 M46 26 Q52 12 60 9" fill="none" stroke="#5c9a4a" stroke-width="5" stroke-linecap="round"/><path d="M24 30 Q40 22 56 30 Q52 52 41 72 Q39 75 37 72 Q27 52 24 30 Z" fill="#f58a3c" stroke="#d96f22" stroke-width="4"'+o+'/><path d="M32 42 h10 M36 54 h8" stroke="#d96f22" stroke-width="3.5" stroke-linecap="round"/></svg>';
+  if(id==="potato")return '<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="44" rx="27" ry="21" fill="#e8c07a" stroke="#c49a4e" stroke-width="4" transform="rotate(-12 40 44)"/><circle cx="30" cy="38" r="3.5" fill="#c49a4e"/><circle cx="48" cy="48" r="3" fill="#c49a4e"/><circle cx="42" cy="34" r="2.6" fill="#c49a4e"/><circle cx="54" cy="38" r="2.4" fill="#c49a4e"/></svg>';
+  return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M20 40 Q22 24 36 26 Q40 17 48 24 Q62 26 60 40 Z" fill="#ffffff" stroke="#e0cdb2" stroke-width="3.5"'+o+'/><path d="M10 42 A30 20 0 0 0 70 42 Z" fill="#7fb8d4" stroke="#5a94b4" stroke-width="4"'+o+'/><path d="M26 56 q6 5 12 0 q6 5 12 0" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9"/></svg>';
+}
+/* different combinations make different dishes */
+var RECIPES={
+  "egg":"煎鸡蛋","tomato":"糖拌西红柿","greens":"清炒青菜","carrot":"炒胡萝卜丝","potato":"炸薯条","rice":"白米饭",
+  "egg+tomato":"西红柿炒鸡蛋","egg+rice":"蛋炒饭","carrot+rice":"胡萝卜炒饭","greens+rice":"青菜炒饭",
+  "potato+rice":"土豆焖饭","rice+tomato":"番茄炒饭","egg+greens":"青菜炒鸡蛋","carrot+potato":"土豆炖胡萝卜",
+  "carrot+greens":"清炒时蔬","egg+potato":"土豆鸡蛋饼","greens+tomato":"西红柿青菜汤","potato+tomato":"西红柿炖土豆",
+  "greens+potato":"青菜土豆汤","carrot+egg":"胡萝卜炒鸡蛋","carrot+tomato":"胡萝卜西红柿汤",
+  "egg+rice+tomato":"西红柿鸡蛋炒饭","egg+greens+rice":"青菜鸡蛋炒饭","carrot+egg+rice":"胡萝卜鸡蛋炒饭",
+  "carrot+egg+greens":"时蔬炒鸡蛋","carrot+greens+potato":"什锦炖菜","egg+greens+tomato":"西红柿鸡蛋青菜汤"
+};
+var DISH_COLORS={egg:"#f7c948",tomato:"#f2604c",greens:"#8fce7a",carrot:"#f58a3c",potato:"#e8c07a",rice:"#ffffff"};
+function dishFor(ids){
+  var key=ids.slice().sort().join("+");
+  var name=RECIPES[key];
+  if(!name)name=ids.indexOf("rice")>=0?"什锦炒饭":"什锦小炒";
+  return {name:name,ids:ids.slice()};
+}
+function plateSvg(dish){
+  var bits="",i,id;
+  var spots=[[52,34],[78,28],[104,34],[66,44],[92,44]];
+  for(i=0;i<dish.ids.length;i++){
+    id=dish.ids[i];
+    var sp=spots[i%spots.length];
+    bits+='<g transform="translate('+(sp[0]-13)+' '+(sp[1]-13)+') scale(0.33)">'
+      +ingredientSvg(id).replace("<svg ",'<svg width="80" height="80" ')+"</g>";
+  }
+  var base=DISH_COLORS[dish.ids[0]]||"#f7c948";
+  return '<svg viewBox="0 0 156 96" aria-hidden="true">'
+  +'<path d="M48 30 q-5 -9 0 -16 M78 32 q-5 -9 0 -16 M108 30 q-5 -9 0 -16" fill="none" stroke="#cbb59b" stroke-width="4" stroke-linecap="round" opacity="0.85"/>'
+  +'<ellipse cx="78" cy="66" rx="72" ry="24" fill="#ffffff" stroke="#d9c3a5" stroke-width="4"/>'
+  +'<ellipse cx="78" cy="63" rx="56" ry="17" fill="#fdf3e2" stroke="#ecd9c4" stroke-width="3"/>'
+  +'<path d="M34 60 Q38 36 62 38 Q70 27 84 35 Q112 33 122 60 Q78 72 34 60 Z" fill="'+base+'" stroke="rgba(160,100,50,.45)" stroke-width="3" stroke-linejoin="round" opacity="0.92"/>'
+  +bits+'</svg>';
+}
+function spatulaSvg(){return '<svg viewBox="0 0 200 120" aria-hidden="true" style="filter:drop-shadow(0 3px 3px rgba(74,44,26,.25))">'
++'<path d="M18 108 Q70 66 128 34" fill="none" stroke="#c98d5a" stroke-width="13" stroke-linecap="round"/>'
++'<path d="M122 40 L158 12 Q172 4 180 14 Q188 24 178 34 L142 58 Q130 54 122 40 Z" fill="#a8d8ba" stroke="#5cb98c" stroke-width="5" stroke-linejoin="round"/>'
++'<path d="M140 40 l14 -12 M150 48 l14 -12" stroke="#5cb98c" stroke-width="4" stroke-linecap="round"/></svg>';}
+
+
+/* ---------- little bibs ----------
+   The pink chick bib is the one on her picture itself: it is never
+   redrawn or covered, outfit null just shows her as she is. The other
+   four bibs are that same bib traced exactly — same outline, size,
+   position and fit on her belly, same brown edge and pale-blue dashed
+   stitching — with only the cloth colour and the motif changed. */
+var OUTFITS=[
+  {id:"pink-chick",name:"粉色小鸡肚兜"},
+  {id:"yellow-star",name:"黄色星星肚兜"},
+  {id:"blue-flower",name:"浅蓝小花肚兜"},
+  {id:"green-berry",name:"浅绿草莓肚兜"},
+  {id:"cream-chick",name:"奶油小鸡肚兜"}
+];
+var outfitOf=function(id){return OUTFITS.filter(function(o){return o.id===id;})[0];};
+function outfitSvg(id,uid,viewBox){
+  /* outline traced from the pink bib on her picture (767x1200):
+     top edge sagging gently under her chin, sides curving round
+     into the semicircular hem above the diaper */
+  var bib="M188 674 Q381 702 575 674 C582 734 574 794 540 838 C507 879 450 900 381 900 C312 900 255 879 222 838 C188 794 180 734 188 674 Z";
+  var stitch="M216 700 C211 760 233 818 282 852 Q381 882 480 852 C529 818 551 760 546 700";
+  if(id==="pink-chick"){
+    /* the original itself, clipped to its own outline for the
+       wardrobe preview — not a redraw */
+    return '<svg aria-hidden="true" viewBox="'+(viewBox||"0 0 767 1200")+'">'
+      +'<defs><clipPath id="outfit-clip-'+uid+'"><path d="'+bib+'"/></clipPath></defs>'
+      +'<image href="assets/hamster.png" x="0" y="0" width="767" height="1200" clip-path="url(#outfit-clip-'+uid+')"/></svg>';
+  }
+  var fill,inner="";
+  function chick(cx,cy,sc){return '<g transform="translate('+cx+' '+cy+') scale('+sc+')">'
+    +'<ellipse cx="8" cy="26" rx="58" ry="52" fill="#ffd94d" stroke="#e0aa3e" stroke-width="5"/>'
+    +'<circle cx="-22" cy="-24" r="38" fill="#ffd94d" stroke="#e0aa3e" stroke-width="5"/>'
+    +'<path d="M-34 -58 q4 -14 16 -16 M-18 -60 q10 -10 20 -6" fill="none" stroke="#c98a5a" stroke-width="6" stroke-linecap="round"/>'
+    +'<path d="M-58 -30 l-26 8 l24 12 Z" fill="#f58a3c" stroke="#d96f22" stroke-width="4" stroke-linejoin="round"/>'
+    +'<circle cx="-30" cy="-28" r="6" fill="#4a2c1a"/>'
+    +'<path d="M-6 18 Q26 44 52 22" fill="none" stroke="#e08a3c" stroke-width="7" stroke-linecap="round"/>'
+    +'<circle cx="-44" cy="-8" r="9" fill="#ffb3a3" opacity="0.8"/></g>';}
+  function star(cx,cy,sc,fillC,edgeC){var pts="";
+    for(var i=0;i<10;i++){var a=-Math.PI/2+i*Math.PI/5,r=i%2?19:44;
+      pts+=(cx+Math.cos(a)*r*sc).toFixed(1)+","+(cy+Math.sin(a)*r*sc).toFixed(1)+" ";}
+    return '<polygon points="'+pts+'" fill="'+fillC+'" stroke="'+edgeC+'" stroke-width="'+(5*sc)+'" stroke-linejoin="round"/>';}
+  function flower(x,y,sc,petal){var g='<g transform="translate('+x+' '+y+') scale('+sc+')">';
+    for(var i=0;i<5;i++){var a=i*Math.PI*2/5-Math.PI/2;
+      g+='<circle cx="'+(Math.cos(a)*17).toFixed(1)+'" cy="'+(Math.sin(a)*17).toFixed(1)+'" r="14" fill="'+petal+'"/>';}
+    return g+'<circle r="9.5" fill="#ffd94d" stroke="#e0aa3e" stroke-width="3"/></g>';}
+  function berry(x,y,sc){return '<g transform="translate('+x+' '+y+') scale('+sc+')">'
+    +'<path d="M0 34 C-26 12 -28 -14 -13 -24 C-4 -29 4 -29 13 -24 C28 -14 26 12 0 34 Z" fill="#f2607c" stroke="#d94a68" stroke-width="4" stroke-linejoin="round"/>'
+    +'<path d="M-16 -23 Q0 -38 16 -23 Q7 -15 0 -19 Q-7 -15 -16 -23 Z" fill="#6fae6a"/>'
+    +'<circle cx="-8" cy="-6" r="3" fill="#ffe3ea"/><circle cx="8" cy="2" r="3" fill="#ffe3ea"/><circle cx="0" cy="16" r="3" fill="#ffe3ea"/></g>';}
+  /* motif sits where the chick sits on the pink bib, same size */
+  if(id==="yellow-star"){
+    fill="#ffe29a";
+    inner=star(383,790,1.25,"#fff8e6","#e8a83c")
+      +star(272,736,0.45,"#ffffff","#e8a83c")+star(494,736,0.45,"#ffffff","#e8a83c")
+      +star(312,842,0.38,"#ffffff","#e8a83c")+star(454,842,0.38,"#ffffff","#e8a83c");
+  }else if(id==="blue-flower"){
+    fill="#b3e2f5";
+    inner=flower(383,790,1.7,"#ffffff")
+      +flower(272,734,0.8,"#ffd9e4")+flower(494,734,0.8,"#ffd9e4")
+      +flower(310,846,0.65,"#ffeef4")+flower(456,846,0.65,"#ffeef4");
+  }else if(id==="green-berry"){
+    fill="#c4ecc4";
+    inner=berry(383,792,1.45)
+      +berry(272,738,0.85)+berry(494,738,0.85)
+      +berry(312,846,0.65)+berry(454,846,0.65);
+  }else{
+    fill="#fff3d6";
+    inner=chick(383,788,0.76);
+  }
+  return '<svg aria-hidden="true" viewBox="'+(viewBox||"0 0 767 1200")+'">'
+    +'<defs><clipPath id="outfit-clip-'+uid+'"><path d="'+bib+'"/></clipPath></defs>'
+    +'<path d="'+bib+'" fill="'+fill+'"/>'
+    +'<g clip-path="url(#outfit-clip-'+uid+')">'
+    /* soft shadow under her chin, same as on the pink bib */
+    +'<path d="M182 668 Q381 696 581 668 L581 708 Q381 736 182 708 Z" fill="#8a4a1a" opacity="0.10"/>'
+    +inner
+    +'<path d="'+stitch+'" fill="none" stroke="#a9d6da" stroke-width="13" stroke-linecap="round" stroke-dasharray="48 24" opacity="0.9"/>'
+    +'</g>'
+    +'<path d="'+bib+'" fill="none" stroke="#b86424" stroke-width="12" stroke-linejoin="round"/></svg>';
+}
+function foamCapSvg(){
+  return '<svg aria-hidden="true" viewBox="0 0 767 1200"><g fill="#ffffff" stroke="#bfe6f7" stroke-width="6">'
+    +'<circle cx="268" cy="108" r="52"/><circle cx="352" cy="72" r="62"/><circle cx="442" cy="70" r="58"/>'
+    +'<circle cx="516" cy="110" r="48"/><circle cx="310" cy="128" r="44"/><circle cx="472" cy="128" r="42"/>'
+    +'<circle cx="392" cy="112" r="50"/></g>'
+    +'<circle cx="352" cy="58" r="13" fill="#eaf7fc"/><circle cx="452" cy="92" r="10" fill="#eaf7fc"/>'
+    +'<circle cx="292" cy="96" r="9" fill="#eaf7fc"/></svg>';
+}
+function dryerSvg(){
+  return '<svg aria-hidden="true" viewBox="0 0 220 170" style="filter:drop-shadow(0 4px 4px rgba(74,44,26,.25))">'
+    +'<g stroke="#7fd4f2" stroke-width="7" stroke-linecap="round" fill="none">'
+    +'<path class="wind-line" d="M8 52 Q34 44 58 52"/><path class="wind-line" style="animation-delay:.15s" d="M2 84 Q30 76 56 84"/>'
+    +'<path class="wind-line" style="animation-delay:.3s" d="M10 116 Q34 108 58 116"/></g>'
+    +'<path d="M66 40 L150 28 Q186 24 188 58 Q189 88 156 94 L78 102 Q62 102 60 84 L60 58 Q60 42 66 40 Z" fill="#ffb9cd" stroke="#e87d9d" stroke-width="6" stroke-linejoin="round"/>'
+    +'<rect x="52" y="48" width="18" height="46" rx="8" fill="#e87d9d"/>'
+    +'<circle cx="158" cy="60" r="21" fill="#fff0f4" stroke="#e87d9d" stroke-width="5"/>'
+    +'<circle cx="158" cy="60" r="7" fill="#e87d9d"/>'
+    +'<path d="M132 94 L142 148 Q144 162 130 163 L112 163 Q100 162 102 148 L108 98 Z" fill="#ff9eb5" stroke="#e87d9d" stroke-width="6" stroke-linejoin="round"/>'
+    +'<circle cx="122" cy="122" r="7" fill="#ffffff"/></svg>';
 }
 
 /* ---------- face overlay (pinch / sleep / blink on her usual picture) ---------- */
@@ -417,6 +1269,8 @@ function faceSvg(expression,showPacifier,blink){
 /* ---------- play state ---------- */
 var phase="idle",busy=false,pos={x:HOME.x,y:HOME.y},inBed=false,draggingHer=false;
 var blink=false,drinkStage=0,bowlLeft=3,foodNear=false,ghostItem=null,flyItem=null;
+var scene="bedroom",potIds=[],fridgeOpen=false,cooking=false,currentDish=null,eatingDish=false;
+var playMode=null,playAction=null,renderedPlayAction=null,playScale=1,playTilt=0,posTransition=null,fluffy=false,wardrobeOpen=false,bathing=false;
 var timers=[],audioCtx=null,particleSeq=0;
 var $=function(id){return document.getElementById(id);};
 var roomEl=$("room"),hamsterEl=$("hamster"),bodyEl=$("hamster-body"),bedEl=$("bed"),bubbleEl=$("bubble");
@@ -445,12 +1299,13 @@ function squeak(from,to,dur){
   }catch(e){}
 }
 function spawn(kind,count){
-  var colors=kind==="heart"?["#ff7d9c","#ff9eb5","#f45d84","#ffb3c6"]:["#ffc94d","#7fd4e8","#ff9eb5"];
+  var colors=kind==="heart"?["#ff7d9c","#ff9eb5","#f45d84","#ffb3c6"]
+    :kind==="bubble"?["#a8dcf2","#7fd4f2","#cdeffd"]:["#ffc94d","#7fd4e8","#ff9eb5"];
   var layer=$("particles");
   for(var i=0;i<count;i++){
     var s=document.createElement("span");
-    s.className="particle "+(kind==="heart"?"heart-particle":"sparkle-particle");
-    s.textContent=kind==="heart"?"♥":"✦";
+    s.className="particle "+(kind==="heart"?"heart-particle":kind==="bubble"?"bubble-particle":"sparkle-particle");
+    s.textContent=kind==="heart"?"♥":kind==="bubble"?"○":"✦";
     s.style.left=(24+Math.random()*50)+"%";
     s.style.top=(kind==="heart"?18+Math.random()*30:34+Math.random()*42)+"%";
     s.style.fontSize=(15+Math.random()*17)+"px";
@@ -485,26 +1340,53 @@ function hamsterSrc(){
 }
 function renderHamster(){
   var anticipate=foodNear&&phase==="idle"&&!state.pacifier;
-  var inVideoPose=phase==="drink"||phase==="pat"||phase==="happy"||phase==="diaper"||phase==="pinchSad"
-    ||phase==="openMouth"||phase==="chewing"||phase==="eatSmile"||anticipate;
-  var showPacifier=state.pacifier&&!inVideoPose;
-  var bodyClass=draggingHer?"body-drag":phase==="pat"?"body-pat":phase==="pinch"?"body-pinch"
-    :phase==="pinchSad"?"body-sad":phase==="drink"?"body-drink":phase==="chewing"?"body-chew"
+  var inVideoPose=phase==="drink"||phase==="pat"||phase==="belly"||phase==="happy"||phase==="diaper"||phase==="pinchSad"
+    ||phase==="openMouth"||phase==="chewing"||phase==="eatSmile"||phase==="play"||phase==="bath"||phase==="dry"||anticipate;
+  var clip=null;
+  if(phase==="drink")clip=clipSrc("drink");
+  else if(phase==="openMouth"||phase==="chewing"||phase==="eatSmile"||anticipate)clip=clipSrc("eat");
+  else if(phase==="pinch")clip=clipSrc("pinch");
+  else if(phase==="pinchSad")clip=clipSrc("cry");
+  /* touch clips (pat / pinch / cry) are cut from her full-body videos
+     and framed at her usual standing size and brightness, ears to feet */
+  else if(phase==="pat"||phase==="belly")clip=clipSrc("pat");
+  else if(phase==="play"||phase==="happy"||phase==="diaper"||phase==="bath"||phase==="dry")clip=clipSrc("laugh");
+  var showPacifier=state.pacifier&&!inVideoPose&&!clip&&phase!=="cookStir";
+  var bodyClass=draggingHer?"body-drag"
+    :(phase==="pat"||phase==="belly"||phase==="pinch"||phase==="pinchSad")?"body-touch"
+    :phase==="drink"?"body-drink":phase==="chewing"?"body-chew"
     :phase==="eatSmile"?"body-idle":(phase==="openMouth"||anticipate)?"body-lean"
-    :phase==="happy"?"body-happy":phase==="diaper"?"body-diaper":phase==="sleep"?"body-sleep":"body-idle";
+    :phase==="happy"?"body-happy":phase==="diaper"?"body-diaper":phase==="sleep"?"body-sleep"
+    :phase==="cookStir"?"body-cook":phase==="dry"?"body-dry"
+    :phase==="play"?"body-play play-"+(playAction||"enter")
+    :phase==="bath"?"body-pat":"body-idle";
   var videoSrc=phase==="drink"?(drinkStage===0?DRINK_OPEN:DRINK)[state.diaperColor]
     :phase==="pinchSad"?CRY[state.diaperColor]
     :(phase==="openMouth"||anticipate)?EAT_WAIT[state.diaperColor]
     :phase==="chewing"?EAT_CHEW[state.diaperColor]
     :phase==="eatSmile"?EAT_SMILE[state.diaperColor]
     :LAUGH[state.diaperColor];
-  var expression=phase==="pinch"?"pinch":phase==="sleep"?"sleep":"normal";
-  var html='<img src="'+(inVideoPose?videoSrc:hamsterSrc())+'" alt="鼠宝宝" draggable="false">';
+  var expression=phase==="pinch"&&!clip?"pinch":phase==="sleep"?"sleep":"normal";
+  var html='<img'+((phase==="pat"||phase==="belly")?' class="touch-clip"':'')
+    +' src="'+(clip||(inVideoPose?videoSrc:hamsterSrc()))+'" alt="鼠宝宝" draggable="false">';
+  /* no outfit chosen means her own pink chick bib, exactly as drawn
+     on her picture — nothing is laid over it. A chosen bib covers
+     that same spot in the same shape; off in the bath, and while
+     drinking so the bottle in front of her belly is never covered */
+  if(state.outfit&&phase!=="bath"&&phase!=="drink")
+    html+='<div aria-hidden="true" class="outfit-wrap">'+outfitSvg(state.outfit,"ham")+'</div>';
   html+=faceSvg(expression,showPacifier,blink&&phase==="idle"&&!draggingHer&&!foodNear);
+  if(phase==="bath")html+='<div aria-hidden="true" class="foam-cap">'+foamCapSvg()+'</div>';
+  if(phase==="dry")html+='<div aria-hidden="true" class="dryer-wrap">'+dryerSvg()+'</div>';
   if(showPacifier)html+='<div aria-hidden="true" class="pacifier-wrap pacifier-pop"><div class="pacifier-suck">'+pacifierSvg()+'</div></div>';
-  if(phase==="openMouth")html+='<div aria-hidden="true" class="spoon-wrap spoon-in">'+spoonSvg(true)+'</div>';
-  if(phase==="chewing")html+='<div aria-hidden="true" class="spoon-wrap spoon-out">'+spoonSvg(false)+'</div>';
-  if(phase==="pinchSad"){
+  if(phase==="cookStir")html+='<div aria-hidden="true" class="spatula-wrap spatula-stir">'+spatulaSvg()+'</div>';
+  if(!clip&&phase==="openMouth"&&eatingDish&&currentDish)
+    html+='<div aria-hidden="true" class="dish-wrap">'+plateSvg(currentDish)+'</div>';
+  else if(!clip&&phase==="openMouth")html+='<div aria-hidden="true" class="spoon-wrap spoon-in">'+spoonSvg(true)+'</div>';
+  if(!clip&&phase==="chewing"&&eatingDish&&currentDish)
+    html+='<div aria-hidden="true" class="dish-wrap">'+plateSvg(currentDish)+'</div>';
+  else if(!clip&&phase==="chewing")html+='<div aria-hidden="true" class="spoon-wrap spoon-out">'+spoonSvg(false)+'</div>';
+  if(phase==="pinchSad"&&!clip){
     html+='<div aria-hidden="true" class="overlay">';
     for(var i=0;i<3;i++)html+='<span class="tear-drop" style="left:22%;top:41%;animation-delay:'+(0.25+i*0.55)+'s"></span>';
     for(var j=0;j<2;j++)html+='<span class="tear-drop" style="left:72%;top:41%;animation-delay:'+(0.6+j*0.7)+'s"></span>';
@@ -523,12 +1405,15 @@ function renderHamster(){
       +'<span class="zzz-span" style="left:89%;top:4%;font-size:1.125rem;animation-delay:1.7s">Z</span></div>';
   bodyEl.className="hamster-body "+bodyClass;
   bodyEl.innerHTML=html;
+  renderedPlayAction=phase==="play"?playAction:null;
   hamsterEl.style.left=pos.x+"%";hamsterEl.style.top=pos.y+"%";
-  hamsterEl.style.transform="translate(-50%,-100%) scale("+(draggingHer?1.04:inBed?0.74:1)+")";
+  hamsterEl.style.transform="translate(-50%,-100%) scale("
+    +(draggingHer?1.04:inBed?0.74:playScale*(fluffy?1.03:1))+") rotate("+playTilt+"deg)";
   hamsterEl.style.zIndex=draggingHer?40:inBed?15:30;
-  hamsterEl.style.transition=draggingHer?"none"
-    :"left 0.55s cubic-bezier(.34,1.4,.64,1), top 0.55s cubic-bezier(.34,1.4,.64,1), transform 0.4s ease";
-  hamsterEl.style.filter=draggingHer?"drop-shadow(0 18px 14px rgba(90,50,20,0.35))":"";
+  hamsterEl.style.transition=draggingHer?"none":posTransition
+    ||"left 0.55s cubic-bezier(.34,1.4,.64,1), top 0.55s cubic-bezier(.34,1.4,.64,1), transform 0.4s ease";
+  hamsterEl.style.filter=draggingHer?"drop-shadow(0 18px 14px rgba(90,50,20,0.35))"
+    :fluffy?"drop-shadow(0 0 14px rgba(255,255,255,0.95)) drop-shadow(0 0 5px rgba(191,230,247,0.9))":"";
   $("blanket").classList.toggle("tucked",inBed);
   $("sleep-dim").style.display=isSleeping()?"block":"none";
   $("btn-bed-emoji").textContent=isSleeping()?"☀️":"🛏️";
@@ -537,7 +1422,7 @@ function renderHamster(){
   $("btn-bed").classList.toggle("active",isSleeping());
   renderMeters();renderBowl();
 }
-function preloadPoses(){POSE_SETS.forEach(function(set){var img=new Image();img.src=set[state.diaperColor];});}
+function preloadPoses(){POSE_SETS.forEach(function(set){var img=new Image();img.src=set[state.diaperColor];});["laugh","eat","drink","pat","pinch","cry"].forEach(function(k){var img=new Image();img.src=clipSrc(k);});}
 
 /* ---------- care flows ---------- */
 function finishHappy(line,ms){
@@ -621,7 +1506,7 @@ function doPinch(){
 }
 function doBelly(){
   if(busy||isSleeping())return;
-  clearTimers();care("pat");phase="happy";say("咯咯咯，好痒呀！");
+  clearTimers();care("pat");phase="belly";say("咯咯咯，好痒呀！");
   squeak(900,1300,0.2);spawn("heart",6);renderHamster();
   later(function(){phase="idle";renderHamster();},1150);
 }
@@ -637,7 +1522,8 @@ function wakeUp(){
 function applyItem(item){
   if(isSleeping()){say("呼呼…它睡着啦，先点点它叫醒吧");return;}
   if(busy)return;
-  if(item.type==="diaper")doDiaper(item.color);
+  if(item.type==="dish")doEatDish();
+  else if(item.type==="diaper")doDiaper(item.color);
   else if(item.type==="pacifier")doPacifier();
   else if(item.type==="bottle")doBottle();
   else doFood();
@@ -648,11 +1534,11 @@ function hamsterRect(){return hamsterEl.getBoundingClientRect();}
 function flyToHer(item,fromX,fromY){
   var r=hamsterRect();
   var target=item.type==="diaper"?{x:r.left+r.width/2,y:r.top+r.height*0.8}
-    :item.type==="food"?{x:r.left+r.width*0.62,y:r.top+r.height*0.47}
+    :(item.type==="food"||item.type==="dish")?{x:r.left+r.width*0.62,y:r.top+r.height*0.47}
     :{x:r.left+r.width/2,y:r.top+r.height*0.42};
   flyItem=item;renderBowl();
   var el=document.createElement("div");
-  el.className="fly fly-item"+(item.type==="food"?" food":"");
+  el.className="fly fly-item"+((item.type==="food"||item.type==="dish")?" food":"");
   el.setAttribute("aria-hidden","true");
   el.style.setProperty("--fx",fromX+"px");el.style.setProperty("--fy",fromY+"px");
   el.style.setProperty("--tx",target.x+"px");el.style.setProperty("--ty",target.y+"px");
@@ -673,12 +1559,12 @@ function bindItem(el,item){
       ghostItem=d.item;
       var layer=$("ghost-layer"),g=layer.querySelector(".ghost");
       if(!g){g=document.createElement("div");g.setAttribute("aria-hidden","true");layer.appendChild(g);}
-      g.className="ghost"+(d.item.type==="food"?" food":"");
+      g.className="ghost"+((d.item.type==="food"||d.item.type==="dish")?" food":"");
       g.style.left=e.clientX+"px";g.style.top=e.clientY+"px";
       if(g.dataset.kind!==d.item.type+(d.item.color||"")){g.innerHTML=itemSvg(d.item);g.dataset.kind=d.item.type+(d.item.color||"");}
       renderBowl();
     }
-    if(d.item.type==="food"&&d.moved&&phase==="idle"&&!isSleeping()){
+    if((d.item.type==="food"||d.item.type==="dish")&&d.moved&&phase==="idle"&&!isSleeping()){
       var r=hamsterRect();
       var near=Math.hypot(e.clientX-(r.left+r.width*0.5),e.clientY-(r.top+r.height*0.47))<r.width*0.62;
       if(near&&!foodNear)say("啊——");
@@ -697,14 +1583,14 @@ function bindItem(el,item){
       return;
     }
     var hr=hamsterRect(),pad=36;
-    if(d.item.type==="food"&&Math.hypot(e.clientX-(hr.left+hr.width*0.5),e.clientY-(hr.top+hr.height*0.47))<hr.width*0.72){
+    if((d.item.type==="food"||d.item.type==="dish")&&Math.hypot(e.clientX-(hr.left+hr.width*0.5),e.clientY-(hr.top+hr.height*0.47))<hr.width*0.72){
       renderHamster();applyItem(d.item);
     }else if(d.item.type!=="food"&&e.clientX>hr.left-pad&&e.clientX<hr.right+pad
       &&e.clientY>hr.top-pad&&e.clientY<hr.bottom+pad){
       applyItem(d.item);
     }else{
       renderHamster();
-      say(d.item.type==="food"?"把勺子送到它嘴边嘛～":"拖到鼠宝宝身上给我嘛～");
+      say(d.item.type==="dish"?"把盘子送到它嘴边嘛～":d.item.type==="food"?"把勺子送到它嘴边嘛～":"拖到鼠宝宝身上给我嘛～");
     }
   }
   el.addEventListener("pointerup",function(e){end(e,false);});
@@ -715,6 +1601,7 @@ function bindItem(el,item){
 /* ---------- dragging the hamster herself ---------- */
 var herDrag=null;
 hamsterEl.addEventListener("pointerdown",function(e){
+  if(busy)return;
   herDrag={startX:e.clientX,startY:e.clientY,moved:false};
   try{hamsterEl.setPointerCapture(e.pointerId);}catch(err){}
 });
@@ -736,6 +1623,7 @@ function herEnd(e,cancelled){
   var d=herDrag;herDrag=null;draggingHer=false;
   if(!d||cancelled){renderHamster();return;}
   if(!d.moved){
+    if(busy){renderHamster();return;}
     if(isSleeping()){wakeUp();return;}
     var r=hamsterRect();
     var rx=(e.clientX-r.left)/r.width,ry=(e.clientY-r.top)/r.height;
@@ -747,7 +1635,7 @@ function herEnd(e,cancelled){
     renderHamster();return;
   }
   var bed=bedEl.getBoundingClientRect(),pad=24;
-  if(e.clientX>bed.left-pad&&e.clientX<bed.right+pad&&e.clientY>bed.top-pad&&e.clientY<bed.bottom+pad){
+  if(scene==="bedroom"&&e.clientX>bed.left-pad&&e.clientX<bed.right+pad&&e.clientY>bed.top-pad&&e.clientY<bed.bottom+pad){
     goToBed();return;
   }
   if(isSleeping()||inBed){
@@ -762,6 +1650,451 @@ function herEnd(e,cancelled){
 }
 hamsterEl.addEventListener("pointerup",function(e){herEnd(e,false);});
 hamsterEl.addEventListener("pointercancel",function(e){herEnd(e,true);});
+
+
+/* ---------- kitchen: swipe scenes, fridge, cooking ---------- */
+var trackEl=$("scene-track"),pendingIds=[],renderedDishKey="";
+function renderKitchen(){
+  var contents=$("pot-contents");
+  contents.innerHTML=potIds.map(function(id,i){
+    return '<span class="in-pot" style="animation-delay:'+(i*0.18)+'s">'+ingredientSvg(id)+"</span>";
+  }).join("");
+  contents.classList.toggle("cooked",cooking);
+  $("flame").classList.toggle("on",cooking);
+  $("pot-steam").classList.toggle("on",cooking);
+  $("fridge-btn").classList.toggle("open",fridgeOpen);
+  $("fridge-panel").classList.toggle("open",fridgeOpen);
+  document.querySelectorAll(".ingredient-btn").forEach(function(b){
+    var id=b.getAttribute("data-id");
+    b.classList.toggle("selected",potIds.indexOf(id)>=0||pendingIds.indexOf(id)>=0);
+  });
+  var note=document.querySelector("#fridge-panel .panel-note");
+  if(potIds.length){
+    note.textContent="锅里："+potIds.map(function(id){return ingredientOf(id).name;}).join("、")
+      +" → 能做「"+dishFor(potIds).name+"」";
+  }else{
+    note.textContent="点食材放进锅里，最多放 3 样，搭配不同菜不同哦";
+  }
+  $("panel-cook-btn").disabled=!potIds.length||cooking||!!currentDish;
+  $("cook-actions").classList.toggle("show",
+    scene==="kitchen"&&potIds.length>0&&!fridgeOpen&&!cooking&&!currentDish);
+  var plate=$("plate-btn");
+  var showPlate=!!currentDish&&!eatingDish;
+  plate.classList.toggle("show",showPlate);
+  if(showPlate){
+    var key=currentDish.name+currentDish.ids.join("+");
+    if(renderedDishKey!==key){
+      renderedDishKey=key;
+      plate.innerHTML=plateSvg(currentDish)
+        +'<span class="plate-name">'+currentDish.name+" · 点我喂它</span>";
+      plate.setAttribute("aria-label","做好的"+currentDish.name+"，点盘子或者拖到它嘴边喂它吃");
+    }
+  }else if(!currentDish)renderedDishKey="";
+  var idx=SCENES.indexOf(scene);
+  var leftScene=idx>0?SCENES[idx-1]:null,rightScene=idx<SCENES.length-1?SCENES[idx+1]:null;
+  $("nav-left").style.display=leftScene?"flex":"none";
+  $("nav-right").style.display=rightScene?"flex":"none";
+  if(leftScene){$("nav-left-label").textContent=SCENE_NAMES[leftScene];
+    $("nav-left").setAttribute("aria-label","去"+SCENE_NAMES[leftScene]);}
+  if(rightScene){$("nav-right-label").textContent=SCENE_NAMES[rightScene];
+    $("nav-right").setAttribute("aria-label","去"+SCENE_NAMES[rightScene]);}
+  SCENES.forEach(function(name){
+    $("dot-"+name).classList.toggle("on",scene===name);
+    $("dot-label-"+name).classList.toggle("on",scene===name);
+  });
+  $("blanket").style.opacity=scene==="bedroom"?"1":"0";
+  $("tub-front").style.opacity=scene==="bathroom"?"1":"0";
+  $("wardrobe-panel").classList.toggle("open",wardrobeOpen&&scene==="bathroom");
+  document.querySelectorAll(".outfit-btn").forEach(function(b){
+    var oid=b.getAttribute("data-id");b.classList.toggle("selected",state.outfit===oid||(oid==="pink-chick"&&!state.outfit));
+  });
+}
+function snapTrack(){
+  trackEl.classList.remove("no-anim");
+  trackEl.style.transform="translateX("+(-SCENES.indexOf(scene)*25)+"%)";
+  renderKitchen();
+}
+function setScene(next){
+  if(next===scene){snapTrack();return true;}
+  if(isSleeping()){say("呼呼…它睡着啦，先点点它叫醒再过去吧");snapTrack();return false;}
+  if(busy||cooking){say("等一下下嘛，忙完再过去～");snapTrack();return false;}
+  scene=next;
+  fridgeOpen=false;wardrobeOpen=false;fluffy=false;
+  pos={x:SCENE_HOMES[next].x,y:SCENE_HOMES[next].y};
+  if(next==="kitchen"){
+    say(currentDish?"我的"+currentDish.name+"还在等我吃呢～"
+      :potIds.length?"锅里还有食材哦，继续做吧～"
+      :"小厨房到啦！点冰箱拿食材吧～");
+  }else if(next==="playground"){
+    say("小游乐场到啦！滑梯、秋千、跑轮，点一点就能玩～");
+  }else if(next==="bathroom"){
+    say("浴室到啦！点浴缸给它洗澡，洗完去小衣柜换肚兜～");
+  }else{
+    say("回卧室啦～");
+  }
+  squeak(560,820,0.16);
+  snapTrack();renderHamster();
+  return true;
+}
+function stepScene(dir){
+  var idx=SCENES.indexOf(scene)+dir;
+  if(idx<0||idx>=SCENES.length)return;
+  setScene(SCENES[idx]);
+}
+/* swipe left/right on the room background to slide between scenes */
+var swipe=null;
+roomEl.addEventListener("pointerdown",function(e){
+  if(busy||cooking)return;
+  if(e.target.closest("button,.hamster,.fridge-panel,.wardrobe-panel"))return;
+  swipe={id:e.pointerId,startX:e.clientX,startY:e.clientY,dx:0,active:false};
+  try{roomEl.setPointerCapture(e.pointerId);}catch(err){}
+});
+roomEl.addEventListener("pointermove",function(e){
+  var d=swipe;if(!d||e.pointerId!==d.id)return;
+  var dx=e.clientX-d.startX,dy=e.clientY-d.startY;
+  if(!d.active){
+    if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.2){d.active=true;trackEl.classList.add("no-anim");
+      if(fridgeOpen||wardrobeOpen){fridgeOpen=false;wardrobeOpen=false;renderKitchen();}}
+    else return;
+  }
+  d.dx=dx;
+  var roomW=roomEl.getBoundingClientRect().width;
+  var idx=SCENES.indexOf(scene);
+  var base=-idx*roomW;
+  var clamped=dx;
+  if(idx===0&&dx>0)clamped=dx*0.32;
+  if(idx===SCENES.length-1&&dx<0)clamped=dx*0.32;
+  clamped=Math.max(-roomW,Math.min(roomW,clamped));
+  trackEl.style.transform="translateX("+(base+clamped)+"px)";
+  var frac=idx-clamped/roomW;
+  $("blanket").style.opacity=String(Math.max(0,Math.min(1,1-Math.abs(frac-1))));
+  $("tub-front").style.opacity=String(Math.max(0,Math.min(1,1-Math.abs(frac-3))));
+});
+function swipeEnd(e,cancelled){
+  var d=swipe;swipe=null;
+  if(!d||!d.active)return;
+  if(cancelled){snapTrack();return;}
+  var roomW=roomEl.getBoundingClientRect().width;
+  var threshold=Math.min(72,roomW*0.18);
+  if(d.dx<-threshold)stepScene(1);
+  else if(d.dx>threshold)stepScene(-1);
+  else snapTrack();
+  if(trackEl.classList.contains("no-anim"))snapTrack();
+}
+roomEl.addEventListener("pointerup",function(e){swipeEnd(e,false);});
+roomEl.addEventListener("pointercancel",function(e){swipeEnd(e,true);});
+
+function toggleFridge(){
+  if(cooking){say("锅里正咕嘟咕嘟呢，等一下下～");return;}
+  if(currentDish){say("先把这盘"+currentDish.name+"吃完嘛～");return;}
+  if(busy||isSleeping())return;
+  fridgeOpen=!fridgeOpen;
+  squeak(fridgeOpen?620:820,fridgeOpen?920:560,0.15);
+  if(fridgeOpen)say("冰箱里有鸡蛋、西红柿、青菜…想吃什么？");
+  renderKitchen();
+}
+function pickIngredient(id,btnEl){
+  if(cooking){say("锅里正咕嘟咕嘟呢，等一下下～");return;}
+  if(currentDish){say("先把这盘"+currentDish.name+"吃完嘛～");return;}
+  if(busy||isSleeping())return;
+  var at=potIds.indexOf(id);
+  if(at>=0){
+    potIds.splice(at,1);
+    say("把"+ingredientOf(id).name+"拿出来啦");
+    squeak(700,480,0.13);renderKitchen();return;
+  }
+  if(pendingIds.indexOf(id)>=0)return;
+  if(potIds.length+pendingIds.length>=3){say("锅里最多放 3 样哦～");squeak(520,380,0.14);return;}
+  pendingIds.push(id);renderKitchen();
+  var from=btnEl.getBoundingClientRect(),pot=$("pot-wrap").getBoundingClientRect();
+  var el=document.createElement("div");
+  el.className="fly fly-item";el.setAttribute("aria-hidden","true");
+  el.style.width="3.4rem";
+  el.style.setProperty("--fx",(from.left+from.width/2)+"px");
+  el.style.setProperty("--fy",(from.top+from.height/2)+"px");
+  el.style.setProperty("--tx",(pot.left+pot.width/2)+"px");
+  el.style.setProperty("--ty",(pot.top+pot.height*0.22)+"px");
+  el.innerHTML=ingredientSvg(id);
+  $("ghost-layer").appendChild(el);
+  el.addEventListener("animationend",function(){
+    el.remove();
+    pendingIds=pendingIds.filter(function(x){return x!==id;});
+    potIds.push(id);
+    squeak(880,1240,0.13);
+    say(potIds.length===1
+      ?ingredientOf(id).name+"放进锅里啦，再放一样或者开火吧"
+      :"锅里有"+potIds.map(function(x){return ingredientOf(x).name;}).join("、")
+        +"，能做"+dishFor(potIds).name+"哦");
+    renderKitchen();
+  });
+}
+function clearPot(){
+  if(cooking||currentDish||!potIds.length)return;
+  potIds=[];say("锅空啦，重新选吧～");squeak(640,440,0.13);renderKitchen();
+}
+function startCook(){
+  if(cooking||busy||isSleeping()||!potIds.length||currentDish)return;
+  clearTimers();
+  var dish=dishFor(potIds);
+  fridgeOpen=false;cooking=true;busy=true;
+  pos={x:KITCHEN_COOK.x,y:KITCHEN_COOK.y};
+  phase="cookStir";
+  say("开火啦！搅一搅，搅一搅～");
+  squeak(440,660,0.18);
+  renderHamster();renderKitchen();
+  later(function(){squeak(380,300,0.12);},420);
+  later(function(){squeak(400,320,0.12);},840);
+  later(function(){
+    say("咕嘟咕嘟…好香呀，是"+dish.name+"的味道");
+    squeak(460,700,0.16);
+  },1350);
+  later(function(){squeak(380,300,0.12);},1800);
+  later(function(){
+    phase="eatSmile";say("尝一口…嗯，刚刚好！");
+    squeak(660,990,0.18);renderHamster();
+  },2650);
+  later(function(){
+    cooking=false;busy=false;currentDish=dish;potIds=[];
+    phase="happy";
+    say("做好啦！"+dish.name+"～点盘子喂我吃嘛");
+    spawn("heart",8);squeak(700,1180,0.24);
+    renderHamster();renderKitchen();
+    later(function(){if(phase==="happy"){phase="idle";renderHamster();}},1250);
+  },3500);
+}
+function doEatDish(){
+  if(!currentDish||busy||isSleeping())return;
+  clearTimers();busy=true;eatingDish=true;
+  var dish=currentDish,wasPacifier=state.pacifier;
+  care("cook");
+  renderKitchen();
+  var start=function(){
+    phase="openMouth";say("啊——"+dish.name+"来啦");
+    squeak(700,1150,0.18);renderHamster();
+    later(function(){
+      phase="chewing";say("嚼嚼嚼…");squeak(420,300,0.12);renderHamster();
+      later(function(){squeak(420,300,0.12);},380);
+      later(function(){squeak(420,300,0.12);},760);
+      later(function(){
+        phase="eatSmile";say("嗯～自己做的就是好吃！");
+        spawn("heart",6);squeak(660,990,0.2);renderHamster();
+        later(function(){
+          currentDish=null;eatingDish=false;phase="happy";
+          say("吃饱饱啦，开心♡");spawn("heart",8);squeak(700,1180,0.22);
+          renderHamster();renderKitchen();
+          later(function(){phase="idle";busy=false;renderHamster();renderKitchen();},1150);
+        },1050);
+      },1250);
+    },850);
+  };
+  if(wasPacifier){say("先把奶嘴拿下来哦～");renderHamster();later(start,650);}
+  else start();
+}
+
+
+/* ---------- playground: slide, swing, wheel ---------- */
+function playStep(x,y,scale,tilt,ms){
+  pos={x:x,y:y};playScale=scale;playTilt=tilt;
+  posTransition="left "+ms+"ms ease-in-out, top "+ms+"ms ease-in-out, transform "+ms+"ms ease-in-out";
+  if(phase==="play"&&renderedPlayAction===playAction){
+    hamsterEl.style.left=pos.x+"%";hamsterEl.style.top=pos.y+"%";
+    hamsterEl.style.transform="translate(-50%,-100%) scale("+playScale+") rotate("+playTilt+"deg)";
+    hamsterEl.style.transition=posTransition;
+  }else renderHamster();
+}
+function setPlayFront(kind){
+  $("slide-front").style.opacity=kind==="slide"?"1":"0";
+  $("swing-seat-front").style.opacity=kind==="swing"?"1":"0";
+  $("wheel-front").style.opacity=kind==="wheel"?"1":"0";
+}
+function stopWheelRun(){
+  var btn=$("wheel-btn");
+  if(btn)btn.classList.remove("running");
+  hamsterEl.style.opacity="";
+}
+function endPlay(line,action){
+  stopWheelRun();
+  care(action);say(line);spawn("heart",8);squeak(700,1180,0.24);
+  phase="happy";playAction=null;setPlayFront(null);
+  playStep(PLAY_HOME.x,PLAY_HOME.y,1,0,550);
+  later(function(){phase="idle";busy=false;playMode=null;posTransition=null;renderHamster();},700);
+}
+function startPlay(kind){
+  if(scene!=="playground"||busy||isSleeping())return false;
+  clearTimers();busy=true;playMode=kind;phase="play";fluffy=false;
+  playAction=kind==="slide"?"climb":"enter";
+  setPlayFront(null);
+  return true;
+}
+function doSlide(){
+  if(!startPlay("slide"))return;
+  say("爬呀爬呀，去滑滑梯咯");squeak(620,880,0.16);
+  playStep(16,88,0.68,0,550);
+  /* rung by rung up the ladder, whole body swaying with each rung */
+  var rungs=[[72,-4],[64,4],[58.5,-4],[53,4],[47.5,-4],[41.5,3]];
+  rungs.forEach(function(r,i){
+    later(function(){
+      squeak(640+i*45,900+i*45,0.12);
+      playStep(i===rungs.length-1?16:15.5,r[0],(0.63-i*0.01)*(i%2?1.025:0.985),r[1],400);
+    },650+i*430);
+  });
+  later(function(){playStep(17.5,35.5,0.6,0,450);},650+rungs.length*430);
+  later(function(){playAction="ready";say("到顶啦！准备——");spawn("sparkle",6);squeak(880,1240,0.18);renderHamster();},
+    1150+rungs.length*430);
+  var slideAt=1650+rungs.length*430;
+  later(function(){playAction="slide";setPlayFront("slide");say("哇——滑下来啦！");squeak(1250,620,0.55);playStep(26,40,0.62,14,280);},slideAt);
+  later(function(){playStep(32,46,0.66,17,260);},slideAt+280);
+  later(function(){playStep(38,52,0.7,15,280);},slideAt+540);
+  later(function(){playStep(43.5,59,0.75,8,320);},slideAt+820);
+  later(function(){spawn("sparkle",7);squeak(560,860,0.16);playStep(48,74,0.84,-3,340);},slideAt+1140);
+  later(function(){playStep(48,76,0.8,2,220);},slideAt+1480);
+  later(function(){endPlay("好好玩呀！开心♡","play");},slideAt+1850);
+}
+function doSwing(){
+  if(!startPlay("swing"))return;
+  say("坐秋千咯，扶稳啦～");squeak(620,880,0.16);
+  playStep(58,92,0.82,0,450);
+  later(function(){playStep(69,55,0.62,0,600);},520);
+  later(function(){if(phase==="play"&&playMode==="swing"){say("飞起来啦～");spawn("heart",6);squeak(760,1120,0.2);}},1900);
+  later(function(){
+    var arm=$("swing-arm"),seatFront=$("swing-seat-front"),start=performance.now(),dur=4300;
+    posTransition="none";playAction="swing";setPlayFront("swing");renderHamster();
+    function frame(now){
+      var t=now-start;
+      if(t>=dur){
+        arm.style.transform="rotate(0deg)";
+        seatFront.style.transform="rotate(0deg)";
+        pos={x:69,y:55};playTilt=0;renderHamster();
+        endPlay("荡得好高，开心♡","play");
+        return;
+      }
+      var env=t<800?t/800:t>3350?Math.max(0,(dur-t)/950):1;
+      env=env*env*(3-2*env);
+      var a=19*env*Math.sin(t/1400*Math.PI*2);
+      var rad=a*Math.PI/180;
+      /* her seat point follows the same arc as the swing seat */
+      pos={x:69+53.8*Math.sin(rad),y:55-41*(1-Math.cos(rad))};
+      playTilt=-a*0.85;
+      arm.style.transform="rotate("+(-a)+"deg)";
+      seatFront.style.transform="rotate("+(-a)+"deg)";
+      hamsterEl.style.left=pos.x+"%";hamsterEl.style.top=pos.y+"%";
+      hamsterEl.style.transform="translate(-50%,-100%) scale(0.62) rotate("+playTilt+"deg)";
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  },1200);
+}
+/* the wheel run is her own running motion, cut out of her video with
+   the background removed and looped as a transparent clip inside the
+   ring: she hops in, the cut-out of her fades in between the back
+   ring and the front ring and keeps running — legs alternating, body
+   bobbing — while the tread turns, then she hops back out happy */
+function doWheel(){
+  if(!startPlay("wheel"))return;
+  say("上跑轮咯，跑跑跑！");squeak(620,880,0.16);
+  var btn=$("wheel-btn"),img=$("wheel-run-img");
+  playStep(60,96,0.78,0,450);
+  later(function(){playStep(77,93,0.52,0,550);},520);
+  later(function(){
+    if(phase!=="play"||playMode!=="wheel")return;
+    posTransition="none";playAction="wheel";renderHamster();
+    if(!img||!img.complete||!img.naturalWidth){
+      /* clip could not load: she still bounces along whole and uncut */
+      btn.classList.remove("running");
+      hamsterEl.style.opacity="";
+      setPlayFront(null);
+      renderHamster();
+      return;
+    }
+    btn.classList.add("running");
+    setPlayFront(null);
+    hamsterEl.style.transition="opacity .3s ease";
+    hamsterEl.style.opacity="0";
+  },1150);
+  later(function(){if(phase==="play"&&playMode==="wheel"){say("我是最快的鼠鼠！");spawn("sparkle",6);}},2100);
+  later(function(){if(phase==="play"&&playMode==="wheel"){say("跑跑跑，停不下来啦！");spawn("sparkle",7);}},4700);
+  for(var i=0;i<12;i++)(function(n){later(function(){squeak(900+(n%5)*60,1250,0.1);},1400+n*520);})(i);
+  later(function(){
+    if(phase==="play"&&playMode==="wheel")
+      endPlay("跑完啦，好开心！肚肚饿了一点点","wheel");
+  },1150+6700);
+}
+
+/* ---------- bathroom: bath, blow-dry, wardrobe ---------- */
+function startBath(){
+  if(scene!=="bathroom"||busy||isSleeping())return;
+  clearTimers();busy=true;bathing=true;wardrobeOpen=false;fluffy=false;
+  var hadOutfit=!!state.outfit;
+  if(hadOutfit)state.outfit=null;
+  if(state.pacifier)state.pacifier=false;
+  if(hadOutfit||state.pacifier)save();
+  say(hadOutfit?"先把小肚兜脱下来哦～":"洗澡澡啦，扑通！");
+  renderKitchen();renderHamster();
+  var base=hadOutfit?750:200;
+  later(function(){
+    phase="bath";say("扑通！水温刚刚好～");squeak(480,920,0.22);
+    $("tub-foam").classList.add("on");spawn("bubble",9);
+    playStep(35,84,0.82,0,600);
+  },base);
+  later(function(){
+    $("shower-water").classList.add("on");
+    say("哗啦啦，冲冲冲～");squeak(700,1050,0.18);spawn("bubble",7);
+  },base+1100);
+  later(function(){spawn("bubble",7);squeak(760,1100,0.16);},base+2000);
+  later(function(){
+    $("shower-water").classList.remove("on");
+    say("泡泡浴，搓搓搓～");spawn("bubble",11);spawn("heart",5);squeak(660,990,0.2);
+    renderHamster();
+  },base+2900);
+  later(function(){
+    $("shower-water").classList.add("on");
+    say("冲掉泡泡啦～");squeak(700,1050,0.18);spawn("bubble",6);
+  },base+4600);
+  later(function(){
+    $("shower-water").classList.remove("on");
+    $("tub-foam").classList.remove("on");
+    phase="dry";say("洗香香啦，吹毛毛咯～");squeak(520,780,0.3);spawn("sparkle",7);
+    playStep(BATH_HOME.x,BATH_HOME.y,1,0,600);
+  },base+6100);
+  later(function(){squeak(560,840,0.25);spawn("sparkle",6);},base+7000);
+  later(function(){
+    phase="happy";fluffy=true;care("bath");
+    say("毛毛蓬蓬的，干干净净♡");spawn("heart",9);spawn("sparkle",8);
+    squeak(700,1180,0.24);renderHamster();
+  },base+8200);
+  later(function(){
+    phase="idle";busy=false;bathing=false;posTransition=null;
+    say("去小衣柜换件小肚兜吧～");renderHamster();
+  },base+9500);
+}
+function toggleWardrobe(){
+  if(scene!=="bathroom"||busy||isSleeping())return;
+  wardrobeOpen=!wardrobeOpen;
+  squeak(wardrobeOpen?620:820,wardrobeOpen?920:560,0.15);
+  if(wardrobeOpen)say("小衣柜里有五件小肚兜，挑一件吧～");
+  renderKitchen();
+}
+function takeOffOutfit(line){
+  state.outfit=null;save();wardrobeOpen=false;
+  phase="happy";say(line||"换回粉色小鸡肚兜啦～");
+  squeak(760,1080,0.18);spawn("heart",5);
+  renderKitchen();renderHamster();
+  later(function(){if(phase==="happy"){phase="idle";renderHamster();}},1000);
+}
+function wearOutfit(id){
+  if(busy||isSleeping())return;
+  if(id==="pink-chick"){
+    if(!state.outfit){say("现在穿的就是粉色小鸡肚兜哦～");return;}
+    takeOffOutfit();return;
+  }
+  if(state.outfit===id){takeOffOutfit();return;}
+  clearTimers();
+  state.outfit=id;care("dress");wardrobeOpen=false;
+  phase="happy";say("穿上"+outfitOf(id).name+"啦，好看吗？");
+  squeak(760,1150,0.2);spawn("heart",8);
+  renderKitchen();renderHamster();
+  later(function(){if(phase==="happy"){phase="idle";renderHamster();}},1200);
+}
 
 /* ---------- wire up ---------- */
 $("pacifier-btn").innerHTML=pacifierSvg();
@@ -780,7 +2113,58 @@ bindItem($("pacifier-btn"),{type:"pacifier"});
 bindItem($("bottle-btn"),{type:"bottle"});
 $("btn-pat").addEventListener("click",doPat);
 $("btn-pinch").addEventListener("click",doPinch);
-$("btn-bed").addEventListener("click",function(){if(isSleeping())wakeUp();else goToBed();});
+$("btn-bed").addEventListener("click",function(){
+  if(isSleeping()){wakeUp();return;}
+  if(busy||cooking){say("等一下下嘛，忙完再睡～");return;}
+  if(scene!=="bedroom"){if(setScene("bedroom"))later(goToBed,680);return;}
+  goToBed();
+});
+document.querySelectorAll("[data-tiny]").forEach(function(el){
+  el.innerHTML=ingredientSvg(el.getAttribute("data-tiny"));
+});
+INGREDIENTS.forEach(function(ing){
+  var b=document.createElement("button");
+  b.type="button";b.className="ingredient-btn";b.setAttribute("data-id",ing.id);
+  b.setAttribute("aria-label","把"+ing.name+"放进锅里");
+  b.innerHTML=ingredientSvg(ing.id)+'<span class="ing-name">'+ing.name+"</span>";
+  b.addEventListener("click",function(){pickIngredient(ing.id,b);});
+  $("ingredient-grid").appendChild(b);
+});
+$("fridge-btn").addEventListener("click",toggleFridge);
+$("fridge-close-btn").addEventListener("click",function(){
+  fridgeOpen=false;squeak(820,560,0.13);
+  say(potIds.length?"锅里有食材啦，点开火做饭吧～":"冰箱关好啦～");
+  renderKitchen();
+});
+$("cook-btn").addEventListener("click",startCook);
+$("panel-cook-btn").addEventListener("click",startCook);
+$("clear-pot-btn").addEventListener("click",clearPot);
+bindItem($("plate-btn"),{type:"dish"});
+$("nav-left").addEventListener("click",function(){stepScene(-1);});
+$("nav-right").addEventListener("click",function(){stepScene(1);});
+$("slide-btn").addEventListener("click",doSlide);
+$("swing-btn").addEventListener("click",doSwing);
+$("wheel-btn").addEventListener("click",doWheel);
+$("tub-btn").addEventListener("click",startBath);
+$("wardrobe-btn").addEventListener("click",toggleWardrobe);
+$("wardrobe-close-btn").addEventListener("click",function(){
+  wardrobeOpen=false;squeak(820,560,0.13);renderKitchen();
+});
+$("outfit-off-btn").addEventListener("click",function(){
+  if(busy)return;
+  if(state.outfit)takeOffOutfit();
+  else say("现在穿的就是粉色小鸡肚兜哦～");
+});
+OUTFITS.forEach(function(o){
+  var b=document.createElement("button");
+  b.type="button";b.className="outfit-btn";b.setAttribute("data-id",o.id);
+  b.setAttribute("aria-label","给它换"+o.name);
+  b.innerHTML=outfitSvg(o.id,"panel-"+o.id,"128 636 510 294")
+    +'<span class="outfit-name">'+o.name+"</span>";
+  b.addEventListener("click",function(){wearOutfit(o.id);});
+  $("outfit-grid").appendChild(b);
+});
+snapTrack();
 
 /* ---------- owner-only visitor counts ----------
    Nothing is shown on the public page. The owner opens the panel with
