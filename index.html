@@ -41,7 +41,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .meter-bar{margin-top:.375rem;height:.625rem;overflow:hidden;border-radius:999px;background:var(--border)}
 .meter-fill{height:100%;border-radius:999px;transition:width .7s ease-out}
 /* little-cake wallet: cakes picked up in 跳一跳 are banked here at
-   settlement and spent in the kitchen, 1 cake for 1 ingredient */
+   settlement and spent in the kitchen on ingredients priced in
+   three tiers: 2, 4 or 6 little cakes each */
 .cake-wallet{display:flex;align-items:center;gap:.45rem;margin:.55rem auto 0;border-radius:999px;
   padding:.32rem .55rem .32rem .8rem;font-size:.875rem;font-weight:800;color:#a04a68;
   background:linear-gradient(to bottom,#fff8fb,#ffeef4);border:3px solid #f0b8cc;
@@ -293,8 +294,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .plate-btn svg{width:100%;display:block;filter:drop-shadow(0 6px 8px rgba(90,50,20,.25))}
 .plate-name{display:block;margin-top:-.2rem;text-align:center;font-size:.8125rem;font-weight:800;color:#7a4a2a;background:rgba(255,255,255,.88);border-radius:999px;padding:.15rem .5rem;box-shadow:0 2px 5px rgba(90,50,20,.18)}
 @keyframes plate-in{0%{transform:translateY(18px) scale(.8);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
-/* fridge ingredient panel: 14 ingredients, each exchanged for
-   1 little cake from the wallet before it goes in the pot */
+/* fridge ingredient panel: 14 ingredients in three price tiers
+   (2, 4 or 6 little cakes), paid from the wallet before each one
+   goes in the pot, refunded at its listed price if taken back */
 .fridge-panel{position:absolute;left:4%;right:4%;top:2%;z-index:46;border-radius:1.4rem;background:linear-gradient(to bottom,#fdfdf4,#eef6e9);border:4px solid #9fc9ae;box-shadow:0 12px 26px rgba(90,50,20,.28);padding:.55rem .65rem .65rem;display:none;max-height:96%;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch}
 .fridge-panel.open{display:block;animation:plate-in .35s ease-out}
 .fridge-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
@@ -318,6 +320,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ingredient-btn .ing-price{display:flex;align-items:center;gap:2px;border-radius:999px;padding:0 .36rem 0 .16rem;
   font-size:.625rem;font-weight:900;color:#a04a68;background:#fff0f4;line-height:1.35}
 .ingredient-btn .ing-price svg{width:.8rem;height:.8rem;display:block}
+.ingredient-btn .ing-price.tier-4{background:#ffe8d6;color:#b45f22}
+.ingredient-btn .ing-price.tier-6{background:#ffedb3;color:#8a5a00}
 .ingredient-btn.selected{border-color:#ff7d9c;background:#fff0f4;box-shadow:0 3px 0 #ffb9cd}
 .ingredient-btn.selected .ing-price{background:#ff7d9c;color:#ffffff}
 .ingredient-btn.selected::after{content:"✓";position:absolute;top:-.45rem;right:-.35rem;width:1.25rem;height:1.25rem;border-radius:50%;background:#ff7d9c;color:#fff;font-size:.8rem;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 4px rgba(90,50,20,.25);z-index:1}
@@ -1051,7 +1055,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
             <span class="wallet-count" id="fridge-cake-count">0 个</span>
           </span>
         </div>
-        <p class="panel-note">1 个小蛋糕换 1 份食材，点食材放进锅里，最多放 3 样</p>
+        <p class="panel-note">食材分三档：2、4、6 个小蛋糕，价格标在每种旁边，点食材放进锅里，最多放 3 样</p>
         <div class="fridge-need" id="fridge-need">
           <p id="fridge-need-text">还没有小蛋糕，食材要用小蛋糕换哦</p>
           <button type="button" id="fridge-jump-btn">去跳一跳赚小蛋糕</button>
@@ -1147,7 +1151,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           <div class="jump-stat"><span class="num" id="jump-res-best">0 米</span><span class="lbl">最好成绩</span></div>
         </div>
         <p class="jump-wallet-line" id="jump-res-wallet">小蛋糕钱包里有 0 个</p>
-        <p class="jump-line">42，肥仓还想吃小蛋糕呀！</p>
+        <p class="jump-line">肥仓还想吃小蛋糕呀！</p>
         <div class="jump-card-btns">
           <button type="button" class="jump-again" id="jump-again">再跳一次</button>
           <button type="button" class="jump-exit" id="jump-exit">回游乐场</button>
@@ -1214,7 +1218,8 @@ var clamp=function(n){return Math.max(0,Math.min(100,Math.round(n)));};
 /* ---------- per-visitor state ---------- */
 var STORE_KEY="shu-bao-bao-share-v1";
 /* cakeWallet: little cakes banked from 跳一跳 settlements, spent
-   1-for-1 on kitchen ingredients. potIds: ingredients already paid
+   on kitchen ingredients at their listed 2/4/6-cake prices.
+   potIds: ingredients already paid
    for and sitting in the pot, kept across visits so a paid-for
    ingredient is never lost by closing the page. */
 var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",outfit:null,
@@ -1310,23 +1315,26 @@ function itemSvg(item){
 }
 
 /* ---------- kitchen ingredients & dishes ---------- */
+/* priced by how rare / tasty each one is, cheapest first so the
+   fridge grid reads in tiers: 2 cakes, then 4, then 6 */
 var INGREDIENTS=[
-  {id:"egg",name:"鸡蛋"},
-  {id:"tomato",name:"西红柿"},
-  {id:"greens",name:"青菜"},
-  {id:"carrot",name:"胡萝卜"},
-  {id:"potato",name:"土豆"},
-  {id:"rice",name:"米饭"},
-  {id:"milk",name:"牛奶"},
-  {id:"cheese",name:"奶酪"},
-  {id:"strawberry",name:"草莓"},
-  {id:"corn",name:"玉米"},
-  {id:"mushroom",name:"蘑菇"},
-  {id:"pumpkin",name:"南瓜"},
-  {id:"bread",name:"面包"},
-  {id:"chicken",name:"鸡肉"}
+  {id:"egg",name:"鸡蛋",price:2},
+  {id:"greens",name:"青菜",price:2},
+  {id:"rice",name:"米饭",price:2},
+  {id:"carrot",name:"胡萝卜",price:2},
+  {id:"potato",name:"土豆",price:2},
+  {id:"tomato",name:"西红柿",price:4},
+  {id:"corn",name:"玉米",price:4},
+  {id:"mushroom",name:"蘑菇",price:4},
+  {id:"pumpkin",name:"南瓜",price:4},
+  {id:"bread",name:"面包",price:4},
+  {id:"milk",name:"牛奶",price:4},
+  {id:"cheese",name:"奶酪",price:6},
+  {id:"strawberry",name:"草莓",price:6},
+  {id:"chicken",name:"鸡肉",price:6}
 ];
 var ingredientOf=function(id){return INGREDIENTS.filter(function(i){return i.id===id;})[0];};
+var ingredientPrice=function(id){var ing=ingredientOf(id);return ing?ing.price:2;};
 function ingredientSvg(id){
   var o=' stroke-linejoin="round" stroke-linecap="round"';
   if(id==="egg")return '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 52 Q12 30 30 26 Q38 14 50 20 Q66 26 66 44 Q66 62 46 64 Q24 66 14 52 Z" fill="#ffffff" stroke="#e0cdb2" stroke-width="4"'+o+'/><circle cx="42" cy="44" r="13" fill="#f5a13d" stroke="#d97f22" stroke-width="3.5"/><circle cx="37" cy="39" r="4" fill="#ffd9a0"/></svg>';
@@ -1972,28 +1980,32 @@ function renderKitchen(){
     var id=b.getAttribute("data-id"),ing=ingredientOf(id);
     var inPot=potIds.indexOf(id)>=0||pendingIds.indexOf(id)>=0;
     b.classList.toggle("selected",inPot);
-    b.classList.toggle("cant-afford",!inPot&&state.cakeWallet<1);
+    b.classList.toggle("cant-afford",!inPot&&ing&&state.cakeWallet<ing.price);
     if(ing)b.setAttribute("aria-label",inPot
-      ?"把"+ing.name+"从锅里拿出来，退回 1 个小蛋糕"
-      :state.cakeWallet>=1
-        ?"用 1 个小蛋糕换"+ing.name+"，放进锅里"
-        :ing.name+"要用 1 个小蛋糕换，小蛋糕不够啦，去跳一跳赚小蛋糕");
+      ?"把"+ing.name+"从锅里拿出来，退回 "+ing.price+" 个小蛋糕"
+      :state.cakeWallet>=ing.price
+        ?"用 "+ing.price+" 个小蛋糕换"+ing.name+"，放进锅里"
+        :ing.name+"要 "+ing.price+" 个小蛋糕，还差 "+(ing.price-state.cakeWallet)
+          +" 个，小蛋糕不够啦，去跳一跳赚小蛋糕");
   });
   var note=document.querySelector("#fridge-panel .panel-note");
   if(potIds.length){
     note.textContent="锅里："+potIds.map(function(id){return ingredientOf(id).name;}).join("、")
       +" → 能做「"+dishFor(potIds).name+"」";
   }else{
-    note.textContent="1 个小蛋糕换 1 份食材，点食材放进锅里，最多放 3 样";
+    note.textContent="食材分三档：2、4、6 个小蛋糕，价格标在每种旁边，点食材放进锅里，最多放 3 样";
   }
-  /* out of cakes: say so in the fridge and offer the jump game
-     right there, instead of letting taps on ingredients do nothing */
-  var needCake=fridgeOpen&&state.cakeWallet<1
+  /* can't afford even the cheapest (2-cake) tier: say so in the
+     fridge and offer the jump game right there, instead of letting
+     taps on ingredients do nothing. Pricier tiers explain
+     themselves on tap: how many they need and how many are short. */
+  var needCake=fridgeOpen&&state.cakeWallet<2
     &&potIds.length+pendingIds.length<3&&!cooking&&!currentDish;
   $("fridge-need").classList.toggle("show",needCake);
-  if(needCake)$("fridge-need-text").textContent=potIds.length
-    ?"小蛋糕用完啦，再加食材要先赚几个"
-    :"还没有小蛋糕，食材要用小蛋糕换哦";
+  if(needCake)$("fridge-need-text").textContent=(potIds.length
+    ?(state.cakeWallet?"小蛋糕不够啦":"小蛋糕用完啦")+"，再加食材最少要 2 个"
+    :(state.cakeWallet?"小蛋糕不够啦":"还没有小蛋糕")+"，食材最少要 2 个")
+    +"，还差 "+(2-state.cakeWallet)+" 个，先赚几个吧";
   $("panel-cook-btn").disabled=!potIds.length||cooking||!!currentDish;
   $("cook-actions").classList.toggle("show",
     scene==="kitchen"&&potIds.length>0&&!fridgeOpen&&!cooking&&!currentDish);
@@ -2043,7 +2055,7 @@ function setScene(next){
   if(next==="kitchen"){
     say(currentDish?"我的"+currentDish.name+"还在等我吃呢～"
       :potIds.length?"锅里还有换好的食材哦，继续做吧～"
-      :state.cakeWallet>=1?"小厨房到啦！点冰箱，用小蛋糕换食材吧～"
+      :state.cakeWallet>=2?"小厨房到啦！点冰箱，用小蛋糕换食材吧～"
       :"小厨房到啦！食材要用小蛋糕换，去游乐场跳一跳捡小蛋糕吧～");
   }else if(next==="playground"){
     say("小游乐场到啦！跳一跳能捡小蛋糕换食材，滑梯、秋千、跑轮也能玩～");
@@ -2110,9 +2122,9 @@ function toggleFridge(){
   if(busy||isSleeping())return;
   fridgeOpen=!fridgeOpen;
   squeak(fridgeOpen?620:820,fridgeOpen?920:560,0.15);
-  if(fridgeOpen)say(state.cakeWallet>=1
-    ?"冰箱里好多食材，1 个小蛋糕换 1 份，想吃什么？"
-    :"小蛋糕不够啦，去跳一跳捡几个，再来换食材吧～");
+  if(fridgeOpen)say(state.cakeWallet>=2
+    ?"冰箱里好多食材，分 2、4、6 个小蛋糕三档，想吃什么？"
+    :"小蛋糕不够啦，食材最少要 2 个、还差 "+(2-state.cakeWallet)+" 个，去跳一跳捡几个吧～");
   renderKitchen();
 }
 function pickIngredient(id,btnEl){
@@ -2121,20 +2133,21 @@ function pickIngredient(id,btnEl){
   if(busy||isSleeping())return;
   var at=potIds.indexOf(id);
   if(at>=0){
-    /* taking it back out refunds the cake it was exchanged for */
+    /* taking it back out refunds its listed price */
     potIds.splice(at,1);
-    state.cakeWallet+=1;syncPotToState();renderCakeWallet(true);
-    say("把"+ingredientOf(id).name+"拿出来啦，1 个小蛋糕退回钱包");
+    state.cakeWallet+=ingredientPrice(id);syncPotToState();renderCakeWallet(true);
+    say("把"+ingredientOf(id).name+"拿出来啦，"+ingredientPrice(id)+" 个小蛋糕退回钱包");
     squeak(700,480,0.13);renderKitchen();return;
   }
   if(pendingIds.indexOf(id)>=0)return;
   if(potIds.length+pendingIds.length>=3){say("锅里最多放 3 样哦～");squeak(520,380,0.14);return;}
-  if(state.cakeWallet<1){
-    say("小蛋糕不够啦，去跳一跳捡小蛋糕换食材吧～");
+  if(state.cakeWallet<ingredientPrice(id)){
+    say(ingredientOf(id).name+"要 "+ingredientPrice(id)+" 个小蛋糕，还差 "
+      +(ingredientPrice(id)-state.cakeWallet)+" 个，去跳一跳捡小蛋糕吧～");
     squeak(520,340,0.18);renderKitchen();return;
   }
-  /* 1 little cake for 1 portion, paid as it leaves the fridge */
-  state.cakeWallet-=1;
+  /* paid at its listed price as it leaves the fridge */
+  state.cakeWallet-=ingredientPrice(id);
   pendingIds.push(id);syncPotToState();renderCakeWallet(true);renderKitchen();
   var from=btnEl.getBoundingClientRect(),pot=$("pot-wrap").getBoundingClientRect();
   var el=document.createElement("div");
@@ -2162,10 +2175,11 @@ function pickIngredient(id,btnEl){
 function clearPot(){
   if(cooking||currentDish||!potIds.length)return;
   if(pendingIds.length){say("等食材飞进锅里再倒嘛～");return;}
-  /* everything in the pot goes back, cakes and all */
-  state.cakeWallet+=potIds.length;
+  /* everything in the pot goes back at its listed price */
+  var refund=potIds.reduce(function(sum,id){return sum+ingredientPrice(id);},0);
+  state.cakeWallet+=refund;
   potIds=[];syncPotToState();renderCakeWallet(true);
-  say("锅空啦，小蛋糕都退回钱包，重新选吧～");squeak(640,440,0.13);renderKitchen();
+  say("锅空啦，"+refund+" 个小蛋糕都退回钱包，重新选吧～");squeak(640,440,0.13);renderKitchen();
 }
 function startCook(){
   if(cooking||busy||isSleeping()||!potIds.length||currentDish)return;
@@ -2488,7 +2502,7 @@ function startJumpRun(){
     g:2050*k,jumpVel:-1080*k,maxSpeed:350*k,pw:pw,ph:ph,
     startFeetY:H*0.84,highestFeetY:H*0.84,camY:0,time:0,heightM:0,
     ballsGot:0,ballsAlive:0,platforms:[],balls:[],clouds:[],lastPlat:null,
-    lastMilestone:0,bounceTimer:0,drag:null,finished:false,hintHidden:false,lastTs:0};
+    lastMilestone:0,bounceTimer:0,drag:null,finished:false,banked:false,hintHidden:false,lastTs:0};
   var ground={x:W*0.06,baseX:W*0.06,y:jump.startFeetY,w:W*0.88,moving:false,amp:0,
     speed:0,phase:0,el:document.createElement("div")};
   ground.el.className="jump-platform ground";ground.el.style.width=ground.w+"px";
@@ -2590,17 +2604,25 @@ function goJumpToEarn(returnToKitchen){
   }
   if(!openJump()){jumpReturnToKitchen=false;renderKitchen();}
 }
+/* bank a run's cakes in the wallet, where they stay across visits
+   until exchanged for a kitchen ingredient. The banked flag is the
+   single guard for both ways a run can end — falling (settlement)
+   and leaving mid-run via 回游乐场 — so the same run's cakes can
+   never be banked twice. */
+function bankJumpCakes(j){
+  if(!j||j.banked)return;
+  j.banked=true;
+  state.cakeWallet+=j.ballsGot;
+  jumpLastRun={height:j.heightM,balls:j.ballsGot,wallet:state.cakeWallet};
+  save();
+}
 function endJumpRun(){
   var j=jump;if(!j||j.finished)return;
   j.finished=true;cancelAnimationFrame(jumpRaf);
   var isRecord=j.heightM>jumpBest;
   if(isRecord){jumpBest=j.heightM;
     try{localStorage.setItem(JUMP_BEST_KEY,String(jumpBest));}catch(e){}}
-  /* settlement: every cake picked up this run is banked in the
-     wallet, where it stays across visits until it is exchanged
-     for a kitchen ingredient. Leaving mid-run banks nothing. */
-  state.cakeWallet+=j.ballsGot;
-  jumpLastRun={height:j.heightM,balls:j.ballsGot,wallet:state.cakeWallet};
+  bankJumpCakes(j);
   /* a finished run cheers her up, like the slide and the swing */
   care("play");
   save();renderCakeWallet(true);
@@ -2616,6 +2638,19 @@ function endJumpRun(){
   $("jump-result").classList.add("open");
 }
 function closeJump(){
+  /* leaving mid-run （回游乐场， or Escape) banks the cakes picked
+     up so far, exactly like a normal settlement, instead of losing
+     them. A finished run was already banked in endJumpRun, and
+     bankJumpCakes' flag means exiting can never bank it again. */
+  var bankedOnClose=false;
+  if(jump&&!jump.finished){
+    jump.finished=true;
+    bankedOnClose=jump.ballsGot>0;
+    bankJumpCakes(jump);
+    /* nothing picked up: keep the plain 回游乐场 greeting below
+       instead of a settlement-style recap */
+    if(!bankedOnClose)jumpLastRun=null;
+  }
   cancelAnimationFrame(jumpRaf);
   jump=null;jumpHeld.left=jumpHeld.right=false;
   jumpBtnPointers.left={};jumpBtnPointers.right={};
@@ -2640,7 +2675,7 @@ function closeJump(){
   }else say(backToKitchen
     ?"回厨房啦，钱包里有 "+state.cakeWallet+" 个小蛋糕，看看想换什么～"
     :"回游乐场啦～");
-  renderCakeWallet();
+  renderCakeWallet(bankedOnClose);
   renderHamster();renderKitchen();
 }
 $("jump-btn").addEventListener("click",openJump);
@@ -2812,9 +2847,9 @@ document.querySelectorAll("[data-tiny]").forEach(function(el){
 INGREDIENTS.forEach(function(ing){
   var b=document.createElement("button");
   b.type="button";b.className="ingredient-btn";b.setAttribute("data-id",ing.id);
-  b.setAttribute("aria-label","用 1 个小蛋糕换"+ing.name+"，放进锅里");
+  b.setAttribute("aria-label","用 "+ing.price+" 个小蛋糕换"+ing.name+"，放进锅里");
   b.innerHTML=ingredientSvg(ing.id)+'<span class="ing-name">'+ing.name+"</span>"
-    +'<span class="ing-price" aria-hidden="true">'+cakeSvg()+"×1</span>";
+    +'<span class="ing-price tier-'+ing.price+'" aria-hidden="true">'+cakeSvg()+"×"+ing.price+"</span>";
   b.addEventListener("click",function(){pickIngredient(ing.id,b);});
   $("ingredient-grid").appendChild(b);
 });
