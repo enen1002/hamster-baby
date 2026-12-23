@@ -562,8 +562,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* ---------- bedroom wall: 小游戏 ---------- */
 /* one hanging 小游戏 sign on the bedroom wall, in the empty space
    under the heart picture and left of the window; tapping it pops
-   up a chooser with the four cake games — 跳一跳, 接小蛋糕,
-   翻牌配对 and 抓住捣蛋的肥仓 — and picking one opens it
+   up a chooser with the five cake games — 跳一跳, 接小蛋糕,
+   翻牌配对, 抓住捣蛋的肥仓 and 做布丁 — and picking one opens it
    full-screen to earn little cakes for the wallet. The playground
    top no longer carries the sign, so the swing stays clear. */
 .game-sign{top:5%;width:23.2%;aspect-ratio:100/124;z-index:14;display:flex;flex-direction:column;align-items:center;padding:.5rem .1rem .3rem;border-radius:1.05rem;background:linear-gradient(to bottom,#fffaf0,#fff1f5);border:3.5px solid #ff9eb5;box-shadow:0 4px 0 rgba(194,80,110,.28),0 10px 16px rgba(90,50,20,.20)}
@@ -577,8 +577,86 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .sign-catch{border-color:#7fd4e8;box-shadow:0 4px 0 rgba(87,150,180,.30),0 10px 16px rgba(90,50,20,.20)}
 .sign-memory{border-color:#c9a8e8;box-shadow:0 4px 0 rgba(150,110,190,.30),0 10px 16px rgba(90,50,20,.20)}
 .sign-mole{border-color:#93d8ab;box-shadow:0 4px 0 rgba(80,160,110,.30),0 10px 16px rgba(90,50,20,.20)}
-/* the chooser that pops up from the 小游戏 sign: the four games as
-   a two-by-two set of tiles, same signs as before without strings */
+.sign-pudding{border-color:#e8c07a;box-shadow:0 4px 0 rgba(180,140,60,.30),0 10px 16px rgba(90,50,20,.20)}
+/* the fifth tile spans the whole chooser row as one wide row */
+.chooser-grid .sign-pudding{grid-column:1/-1;flex-direction:row;align-items:center;gap:.6rem;padding:.6rem .9rem}
+.chooser-grid .sign-pudding .sign-icon{width:3rem;height:3rem;flex:none}
+.chooser-grid .sign-pudding .sign-name{font-size:1.05rem;min-height:0}
+.chooser-grid .sign-pudding .sign-desc{margin-left:auto;font-size:.8rem}
+/* ---------- title row: name + edit button ---------- */
+.title-row{display:flex;align-items:center;justify-content:center;gap:.35rem;padding:.7rem 1rem 0}
+.title-row .page-title{padding:0}
+.name-edit-btn{flex:none;width:1.7rem;height:1.7rem;border-radius:50%;font-size:.95rem;line-height:1;color:#a04a68;background:#ffffff;border:2px solid #f0b8cc;box-shadow:0 2px 0 rgba(194,80,110,.25);min-height:0;padding:0}
+.name-edit-btn:active{transform:translateY(2px);box-shadow:none}
+/* ---------- leaderboard button under the wallet ---------- */
+.lb-btn{display:flex;align-items:center;justify-content:center;gap:.3rem;margin:.45rem auto 0;border-radius:999px;padding:.42rem 1.1rem;font-weight:900;font-size:.875rem;color:#a04a68;background:#ffffff;border:2px solid #f0b8cc;box-shadow:0 3px 0 rgba(194,80,110,.25);min-height:0}
+.lb-btn:active{transform:translateY(3px);box-shadow:none}
+/* ---------- name + role: first visit ---------- */
+.name-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(74,44,26,.45);padding:1.25rem}
+.name-overlay.open{display:flex}
+.name-card{width:100%;max-width:20rem;border-radius:1.6rem;background:linear-gradient(to bottom,#fff8fb,#ffeef4);border:4px solid #f0b8cc;padding:1.25rem 1.1rem 1.1rem;text-align:center;box-shadow:0 18px 36px rgba(74,44,26,.35);animation:plate-in .4s cubic-bezier(.34,1.4,.64,1)}
+.name-card h2{margin:0 0 .3rem;font-size:1.25rem;color:#a04a68}
+.name-note{margin:0 0 .9rem;font-size:.8125rem;font-weight:700;color:#a07a5f}
+.name-label{display:block;margin:.6rem 0 .35rem;font-size:.875rem;font-weight:900;color:#4a2c1a;text-align:left}
+#name-input{width:100%;box-sizing:border-box;border-radius:.9rem;border:3px solid #f0b8cc;padding:.6rem .8rem;font-size:1.05rem;font-weight:800;color:#4a2c1a;background:#ffffff;outline:none}
+#name-input:focus{border-color:#ff7d9c}
+.role-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.55rem}
+.role-btn{border-radius:999px;padding:.55rem 0;font-weight:900;font-size:1rem;color:#7a4a2a;background:#ffe9d6;box-shadow:0 3px 0 rgba(160,106,60,.35);min-height:0}
+.role-btn.sel{color:#ffffff;background:#ff7d9c;box-shadow:0 3px 0 #d95d84}
+.role-btn:active{transform:translateY(3px);box-shadow:none}
+.name-hint{min-height:1.1em;margin:.5rem 0 0;font-size:.8125rem;font-weight:800;color:#d95d84}
+.name-save{width:100%;margin-top:.55rem;border-radius:999px;padding:.7rem 0;font-weight:900;font-size:1.05rem;color:#ffffff;background:#ff7d9c;box-shadow:0 4px 0 #d95d84;min-height:0}
+.name-save:active{transform:translateY(4px);box-shadow:none}
+.name-skip{display:block;width:100%;margin-top:.45rem;background:none;border:none;box-shadow:none;font-size:.875rem;font-weight:800;color:#b98a9a;min-height:0;padding:.3rem 0}
+/* ---------- leaderboard panel ---------- */
+.lb-overlay{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(74,44,26,.45);padding:1.25rem}
+.lb-overlay.open{display:flex}
+.lb-card{width:100%;max-width:21rem;max-height:86dvh;overflow-y:auto;border-radius:1.6rem;background:linear-gradient(to bottom,#fff8fb,#ffeef4);border:4px solid #f0b8cc;padding:1rem 1rem 1.1rem;box-shadow:0 18px 36px rgba(74,44,26,.35);animation:plate-in .4s cubic-bezier(.34,1.4,.64,1)}
+.lb-list{list-style:none;margin:.6rem 0 .4rem;padding:0}
+.lb-row{display:flex;align-items:center;gap:.5rem;border-radius:.9rem;background:#ffffff;padding:.55rem .7rem;margin-bottom:.45rem;box-shadow:0 2px 0 #f3dbe4}
+.lb-row .lb-rank{flex:none;width:1.9rem;text-align:center;font-size:1rem;font-weight:900;color:#a04a68}
+.lb-row .lb-name{flex:1;font-weight:900;color:#4a2c1a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-row .lb-role{flex:none;font-size:.75rem;font-weight:800;color:#b98a9a}
+.lb-row .lb-cakes{flex:none;font-weight:900;color:#c2506e;white-space:nowrap}
+.lb-row.lb-me-row{background:#ffe9f1;outline:2px solid #ff9eb5}
+.lb-me{margin:.2rem 0;font-size:.875rem;font-weight:900;color:#a04a68;text-align:center}
+.lb-status{margin:.2rem 0 .6rem;font-size:.8125rem;font-weight:700;color:#a07a5f;text-align:center}
+/* ---------- 做布丁 ---------- */
+.pudding-area{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;padding:7.2rem 1rem 1rem;pointer-events:none}
+.pudding-area>*{pointer-events:auto}
+.pudding-recipe{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center}
+.pud-step{border-radius:999px;padding:.28rem .6rem;font-size:.78rem;font-weight:900;color:#a07a5f;background:rgba(255,255,255,.85);box-shadow:0 2px 0 rgba(160,106,60,.25)}
+.pud-step.done{color:#ffffff;background:#ff7d9c}
+.pud-step.now{color:#4a2c1a;background:#ffe9a8;outline:2px solid #e8c07a}
+.pudding-cup-wrap{position:relative;display:flex;align-items:flex-end;gap:1rem}
+.pudding-cup{position:relative;width:9.5rem;height:8.5rem;border-radius:.6rem .6rem 1.6rem 1.6rem;background:rgba(255,255,255,.92);border:4px solid #d9a94a;box-shadow:0 8px 0 rgba(160,106,60,.25)}
+.pud-fill{position:absolute;left:0;right:0;bottom:0;height:0%;background:#fff8e6;border-radius:0 0 1.2rem 1.2rem;transition:height .45s ease,background .45s ease}
+.pudding-cup[data-stage="1"] .pud-fill{height:35%;background:#fff8e6}
+.pudding-cup[data-stage="2"] .pud-fill{height:55%;background:#ffefbe}
+.pudding-cup[data-stage="3"] .pud-fill{height:65%;background:#ffe9a8}
+.pudding-cup[data-stage="4"] .pud-fill{height:75%;background:#ffe08a}
+.pudding-cup[data-stage="5"] .pud-fill{height:85%;background:#ffdf8e}
+.pudding-cup[data-stage="6"] .pud-fill{height:85%;background:#ffdf8e}
+.pud-caramel{position:absolute;left:0;right:0;top:0;height:0;background:#b5762e;border-radius:0 0 46% 46%/0 0 100% 100%;transition:height .4s ease}
+.pudding-cup[data-stage="6"] .pud-caramel{height:26%}
+.pud-cherry{position:absolute;left:50%;top:.35rem;transform:translateX(-50%) scale(0);font-size:2rem;transition:transform .35s cubic-bezier(.34,1.6,.64,1)}
+.pudding-cup[data-stage="6"] .pud-cherry{transform:translateX(-50%) scale(1)}
+.pud-steam{position:absolute;left:0;right:0;top:-.4rem;display:none;justify-content:center;gap:.5rem}
+.pudding-cup[data-stage="5"] .pud-steam,.pudding-cup[data-stage="6"] .pud-steam{display:flex}
+.pud-steam span{width:.45rem;height:1.1rem;border-radius:999px;background:rgba(255,255,255,.85);animation:pud-steam 1.4s ease-in-out infinite}
+.pud-steam span:nth-child(2){animation-delay:.45s}
+.pud-steam span:nth-child(3){animation-delay:.9s}
+@keyframes pud-steam{0%{transform:translateY(.35rem);opacity:0}40%{opacity:1}100%{transform:translateY(-.45rem);opacity:0}}
+.pudding-hamster{position:relative;width:5.2rem;flex:none;filter:drop-shadow(0 6px 6px rgba(90,80,60,.25))}
+.pudding-hamster img{width:100%;display:block}
+.pudding-step-name{margin:0;font-size:1.05rem;font-weight:900;color:#4a2c1a;text-shadow:0 2px 0 rgba(255,255,255,.85)}
+.pudding-options{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;width:100%;max-width:22rem}
+.pudding-opt{border-radius:1rem;padding:.75rem .3rem;font-weight:900;font-size:1rem;color:#4a2c1a;background:rgba(255,255,255,.94);border:3px solid #f0b8cc;box-shadow:0 4px 0 rgba(194,80,110,.3);min-height:0}
+.pudding-opt:active{transform:translateY(4px);box-shadow:none}
+.pudding-opt.wrong{animation:pud-shake .35s ease}
+@keyframes pud-shake{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+/* the chooser that pops up from the 小游戏 sign: the five games as
+   tiles, same signs as before without strings */
 .game-chooser{position:fixed;inset:0;z-index:65;display:none;align-items:center;justify-content:center;background:rgba(74,44,26,.38);padding:1rem 1rem calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .game-chooser.open{display:flex}
 .game-chooser-card{width:100%;max-width:23rem;max-height:100%;overflow-y:auto;border-radius:1.6rem;background:linear-gradient(to bottom,#fff8fb,#ffeef4);border:4px solid #f0b8cc;padding:1rem 1rem 1.1rem;box-shadow:0 18px 36px rgba(74,44,26,.35);animation:plate-in .4s cubic-bezier(.34,1.4,.64,1)}
@@ -671,8 +749,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .jump-again{color:#ffffff;background:#ff7d9c;box-shadow:0 4px 0 #d95d84}
 .jump-exit{color:#7a4a2a;background:#ffe9d6;box-shadow:0 4px 0 rgba(160,106,60,.35)}
 .jump-card-btns button:active{transform:translateY(4px);box-shadow:none}
-/* ---------- 小游戏: 接小蛋糕 / 翻牌配对 / 抓住捣蛋的肥仓 ----------
-   three more full-screen cake games beside 跳一跳. They share its
+/* ---------- 小游戏: 接小蛋糕 / 翻牌配对 / 抓住捣蛋的肥仓 / 做布丁 ----------
+   four more full-screen cake games beside 跳一跳. They share its
    overlay, HUD, pill, toast, floater and result-card styles; only
    each game's own stage pieces live here. Her picture is the same
    confirmed one she wears in the room, whole and uncut, with no
@@ -756,7 +834,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 </head>
 <body>
 <div class="app">
-  <h1 class="page-title" id="page-title">饲养肥仓</h1>
+  <div class="title-row">
+    <h1 class="page-title" id="page-title">饲养肥仓</h1>
+    <button type="button" class="name-edit-btn" id="name-edit-btn" aria-label="改名字和称呼">✎</button>
+  </div>
 <script>
 /* Day count, set right here under the title instead of at the end of
    the big script below: that way the visible title and the browser
@@ -765,16 +846,26 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
    day the permanent site went live, is day 1; it adds one by itself
    every day by the visitor's local date. */
 (function(){
+  /* The title carries the visitor's own 肥仓 name when one is saved:
+     "恩恩的肥仓 · 第 N 天". The name lives in the same per-visitor
+     save as the care state, read straight from localStorage here
+     because this runs before the big script below loads state. */
+  function playerName(){
+    try{var s=JSON.parse(localStorage.getItem("shu-bao-bao-share-v1")||"null");
+      return (s&&typeof s.playerName==="string")?s.playerName:"";}catch(e){return "";}
+  }
   function updateTitleDay(){
     var now=new Date();
     var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
     var n=Math.floor((today-Date.UTC(2026,11,17))/86400000)+1;
     if(n<1)n=1;
-    var t="饲养肥仓 · 第 "+n+" 天";
+    var name=playerName();
+    var t=(name?name+"的肥仓":"饲养肥仓")+" · 第 "+n+" 天";
     document.title=t;
     var el=document.getElementById("page-title");
     if(el)el.textContent=t;
   }
+  window.refreshHamsterTitle=updateTitleDay;
   updateTitleDay();
   setInterval(updateTitleDay,60000);
 })();
@@ -791,6 +882,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     <span class="wallet-count" id="cake-wallet-count">0 个</span>
     <span class="wallet-go">去跳一跳赚 ›</span>
   </button>
+
+  <button type="button" class="lb-btn" id="lb-btn" aria-label="蛋糕排行榜，看看谁的肥仓小蛋糕最多">🏆 蛋糕排行榜</button>
 
   <div class="bubble-wrap"><div class="bubble bubble-pop" id="bubble" role="status">你来啦！</div></div>
 
@@ -1239,6 +1332,39 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   </div>
 </div>
 <div id="ghost-layer"></div>
+<div class="name-overlay" id="name-overlay" role="dialog" aria-modal="true" aria-label="给肥仓起名字">
+  <div class="name-card">
+    <h2>这是你的肥仓啦！</h2>
+    <p class="name-note">给它起个名字，再选一个称呼，以后它就是「谁谁的肥仓」了</p>
+    <label class="name-label" for="name-input">你的名字</label>
+    <input id="name-input" type="text" maxlength="8" placeholder="比如：恩恩" autocomplete="off">
+    <p class="name-label">它叫你什么？</p>
+    <div class="role-row" id="role-row">
+      <button type="button" class="role-btn" data-role="妈妈">妈妈</button>
+      <button type="button" class="role-btn sel" data-role="姐姐">姐姐</button>
+      <button type="button" class="role-btn" data-role="姨姨">姨姨</button>
+    </div>
+    <p class="name-hint" id="name-hint"></p>
+    <button type="button" class="name-save" id="name-save">开始养肥仓</button>
+    <button type="button" class="name-skip" id="name-skip">先逛逛</button>
+  </div>
+</div>
+<div class="lb-overlay" id="lb-overlay" role="dialog" aria-modal="true" aria-label="蛋糕排行榜">
+  <div class="lb-card">
+    <div class="chooser-head">
+      <h2>🏆 蛋糕排行榜</h2>
+      <button type="button" class="chooser-close" id="lb-close" aria-label="关闭排行榜">×</button>
+    </div>
+    <p class="chooser-note">按钱包里的小蛋糕数量排</p>
+    <ol class="lb-list" id="lb-list"></ol>
+    <p class="lb-me" id="lb-me"></p>
+    <p class="lb-status" id="lb-status"></p>
+    <div class="jump-card-btns">
+      <button type="button" class="jump-again" id="lb-refresh">刷新</button>
+      <button type="button" class="jump-exit" id="lb-exit">回卧室</button>
+    </div>
+  </div>
+</div>
 <div class="owner-overlay" id="owner-overlay" role="dialog" aria-modal="true" aria-label="饲养肥仓统计">
   <div class="owner-card">
     <h2>饲养肥仓 · 统计</h2>
@@ -1411,6 +1537,56 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
     </div>
   </div>
 </div>
+<div class="game-overlay pudding-overlay" id="pudding-overlay" role="dialog" aria-modal="true" aria-label="做布丁小游戏">
+  <div class="jump-stage pudding-stage" id="pudding-stage">
+    <div class="jump-hud">
+      <div class="jump-hud-row">
+        <button type="button" class="jump-back" id="pudding-back">‹ 回卧室</button>
+        <div class="jump-height-wrap" id="pudding-time-wrap"><span class="jump-height" id="pudding-time">60</span><span class="jump-height-unit"> 秒</span></div>
+        <div class="jump-balls-pill" id="pudding-pill">
+          <span data-cake-icon aria-hidden="true"></span>
+          <span id="pudding-score">小蛋糕 0</span>
+        </div>
+      </div>
+      <div class="jump-progress" aria-hidden="true"><div class="jump-progress-fill" id="pudding-progress-fill"></div></div>
+      <span class="jump-best" id="pudding-best">做布丁 · 最好成绩 0 个</span><br>
+      <span class="game-hint-pill">按食谱点对食材，做一个布丁得 6 个小蛋糕</span>
+    </div>
+    <div class="pudding-area">
+      <div class="pudding-recipe" id="pudding-recipe" aria-label="布丁食谱"></div>
+      <div class="pudding-cup-wrap">
+        <div class="pudding-cup" id="pudding-cup" data-stage="0">
+          <div class="pud-fill" id="pud-fill"></div>
+          <div class="pud-caramel" id="pud-caramel"></div>
+          <div class="pud-cherry" id="pud-cherry">🍒</div>
+          <div class="pud-steam" id="pud-steam"><span></span><span></span><span></span></div>
+        </div>
+        <div class="pudding-hamster" id="pudding-hamster"></div>
+      </div>
+      <p class="pudding-step-name" id="pudding-step-name"></p>
+      <div class="pudding-options" id="pudding-options"></div>
+    </div>
+    <div class="jump-toast" id="pudding-toast" aria-hidden="true"></div>
+    <div class="jump-layer" id="pudding-floaters" aria-hidden="true"></div>
+    <div class="jump-result" id="pudding-result">
+      <div class="jump-card">
+        <h2>布丁做好啦！</h2>
+        <span class="jump-record" id="pudding-res-record" style="display:none">新纪录！</span>
+        <div class="jump-stats">
+          <div class="jump-stat"><span class="num" id="pudding-res-made">0 个</span><span class="lbl">做好的布丁</span></div>
+          <div class="jump-stat"><span class="num" id="pudding-res-cakes">0 个</span><span class="lbl">得小蛋糕</span></div>
+          <div class="jump-stat"><span class="num" id="pudding-res-best">0 个</span><span class="lbl">最好成绩</span></div>
+        </div>
+        <p class="jump-wallet-line" id="pudding-res-wallet">小蛋糕钱包里有 0 个</p>
+        <p class="jump-line">香香甜甜的布丁，肥仓最爱吃啦！</p>
+        <div class="jump-card-btns">
+          <button type="button" class="jump-again" id="pudding-again">再做一次</button>
+          <button type="button" class="jump-exit" id="pudding-exit">回卧室</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 <div class="game-chooser" id="games-chooser" role="dialog" aria-modal="true" aria-label="小游戏，选一个玩">
   <div class="game-chooser-card">
     <div class="chooser-head">
@@ -1447,6 +1623,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
           </span>
           <span class="sign-name">抓住捣蛋的肥仓</span>
           <span class="sign-desc">点中它得 1 个</span>
+        </button>
+
+        <button type="button" class="game-sign sign-pudding" id="pudding-btn" aria-label="做布丁，点一下按食谱给肥仓做布丁">
+          <span class="sign-icon" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="36" ry="6" fill="#ffffff" stroke="#d9b878" stroke-width="4"/><path d="M28 84 V52 Q28 44 36 44 H64 Q72 44 72 52 V84 Q72 88 64 88 H36 Q28 88 28 84 Z" fill="#ffe9a8" stroke="#d9a94a" stroke-width="4"/><path d="M28 56 Q28 44 40 44 H60 Q72 44 72 56 Q66 63 60 54 Q54 64 48 55 Q42 64 36 55 Q30 63 28 56 Z" fill="#b5762e" stroke="#8a5a1d" stroke-width="3.5"/><circle cx="50" cy="30" r="10" fill="#f43f5e" stroke="#c22547" stroke-width="4"/><path d="M50 21 Q54 12 62 11" fill="none" stroke="#5da86e" stroke-width="4" stroke-linecap="round"/></svg>
+          </span>
+          <span class="sign-name">做布丁</span>
+          <span class="sign-desc">一个布丁得 6 个</span>
         </button>
     </div>
     <button type="button" class="chooser-back" id="games-back">回卧室</button>
@@ -1522,7 +1706,7 @@ var STORE_KEY="shu-bao-bao-share-v1";
    for and sitting in the pot, kept across visits so a paid-for
    ingredient is never lost by closing the page. */
 var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",outfit:null,
-  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,cookCount:0,cakeWallet:0,potIds:[],updatedAt:Date.now()};
+  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,cookCount:0,cakeWallet:0,potIds:[],playerName:"",playerRole:"",updatedAt:Date.now()};
 try{
   var saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
   if(saved&&typeof saved==="object"){
@@ -1530,6 +1714,10 @@ try{
       if(typeof saved[k]==="number")state[k]=saved[k];});
     if(Array.isArray(saved.potIds))
       state.potIds=saved.potIds.filter(function(id){return typeof id==="string";}).slice(0,3);
+    /* identity: the visitor's own name and how 肥仓 addresses them */
+    if(typeof saved.playerName==="string")
+      state.playerName=saved.playerName.replace(/[<>&"']/g,"").trim().slice(0,8);
+    if(["妈妈","姐姐","姨姨"].indexOf(saved.playerRole)>=0)state.playerRole=saved.playerRole;
     state.pacifier=!!saved.pacifier;
     if(["original","pink","yellow","mint","cream","blue"].indexOf(saved.diaperColor)>=0)state.diaperColor=saved.diaperColor;
     if(saved.diaperColor==="purple")state.diaperColor="cream";
@@ -1547,7 +1735,47 @@ try{
 state.cakeWallet=Math.max(0,Math.floor(state.cakeWallet||0));
 /* a saved bib and a saved diaper colour are kept exactly as saved,
    each on its own — loading never matches them into a set */
-function save(){state.updatedAt=Date.now();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}}
+function save(){state.updatedAt=Date.now();try{localStorage.setItem(STORE_KEY,JSON.stringify(state));}catch(e){}submitLeaderboardSoon();}
+
+/* ---------- 名字和称呼：每位访客的肥仓 ----------
+   First visit asks for a name and a title (妈妈 / 姐姐 / 姨姨).
+   The hamster is then "谁谁的肥仓" — the title shows it, the
+   leaderboard lists it, and she calls the visitor by the title.
+   Both live in the same per-visitor save as the care state. */
+var ROLES=["妈妈","姐姐","姨姨"];
+function greetLine(){
+  if(state.playerRole)return state.playerRole+"，你来啦！这是我的小房间～";
+  return "你来啦！这是我的小房间～";
+}
+var nameEditFirst=false;
+function openNameEditor(first){
+  nameEditFirst=!!first;
+  $("name-input").value=state.playerName||"";
+  $("name-hint").textContent="";
+  selectRole(state.playerRole||"姐姐");
+  $("name-overlay").classList.add("open");
+  setTimeout(function(){$("name-input").focus();},350);
+}
+function closeNameEditor(){$("name-overlay").classList.remove("open");}
+function selectRole(role){
+  document.querySelectorAll(".role-btn").forEach(function(b){
+    b.classList.toggle("sel",b.getAttribute("data-role")===role);
+  });
+}
+function saveName(){
+  var name=$("name-input").value.replace(/[<>&"']/g,"").trim().slice(0,8);
+  if(!name){$("name-hint").textContent="先给它起个名字吧～";$("name-input").focus();return;}
+  var role="姐姐";
+  document.querySelectorAll(".role-btn").forEach(function(b){
+    if(b.classList.contains("sel"))role=b.getAttribute("data-role");
+  });
+  state.playerName=name;state.playerRole=role;
+  save();
+  if(window.refreshHamsterTitle)window.refreshHamsterTitle();
+  closeNameEditor();
+  submitLeaderboardSoon();
+  say(greetLine());
+}
 function care(action,color){
   countPlayOnce();
   if(action==="feed"){state.fullness=clamp(state.fullness+28);state.happiness=clamp(state.happiness+8);
@@ -3108,11 +3336,11 @@ window.addEventListener("resize",function(){
    the same run can never be banked twice. She is always her own
    confirmed picture, whole and uncut, in the diaper colour and
    bib she is wearing in the room; nothing is redrawn for a game. */
-var gameBest={catch:0,mole:0};
-["catch","mole"].forEach(function(kind){
+var gameBest={catch:0,mole:0,pudding:0};
+["catch","mole","pudding"].forEach(function(kind){
   try{gameBest[kind]=Math.max(0,parseInt(localStorage.getItem("shu-bao-bao-"+kind+"-best-v1")||"0",10)||0);}catch(e){}
 });
-var games={catch:{run:null,raf:0},memory:{run:null,raf:0},mole:{run:null,raf:0}};
+var games={catch:{run:null,raf:0},memory:{run:null,raf:0},mole:{run:null,raf:0},pudding:{run:null,raf:0}};
 var gameCfg={
   catch:{bestKey:"shu-bao-bao-catch-best-v1",
     recap:function(run){return "接到 "+run.score+" 个小蛋糕，钱包里有 "+state.cakeWallet+" 个，好开心♡";},
@@ -3134,10 +3362,17 @@ var gameCfg={
       $("mole-res-hits").textContent=run.score+" 次";
       $("mole-res-emerged").textContent=run.emerged+" 次";
       $("mole-res-best").textContent=gameBest.mole+" 次";
+    }},
+  pudding:{bestKey:"shu-bao-bao-pudding-best-v1",
+    recap:function(run){return "做了 "+run.made+" 个布丁，得了 "+run.score+" 个小蛋糕，钱包里有 "+state.cakeWallet+" 个♡";},
+    fillResult:function(run){
+      $("pudding-res-made").textContent=run.made+" 个";
+      $("pudding-res-cakes").textContent=run.score+" 个";
+      $("pudding-res-best").textContent=gameBest.pudding+" 个";
     }}
 };
 function gameOpen(kind){return $(kind+"-overlay").classList.contains("open");}
-function anyGameOpen(){return jumpOpen()||gameOpen("catch")||gameOpen("memory")||gameOpen("mole");}
+function anyGameOpen(){return jumpOpen()||gameOpen("catch")||gameOpen("memory")||gameOpen("mole")||gameOpen("pudding");}
 function hamsterPicHtml(alt){
   return '<img src="'+diaperStaticSrc(state.diaperColor)+'" alt="'+(alt||"")+'" draggable="false">'
     +(state.outfit?bibLayer(state.outfit):"");
@@ -3572,6 +3807,101 @@ function hitMole(idx){
   if(run.score%10===0)gameToast("mole","抓住 "+run.score+" 次啦！");
 }
 
+/* ---------- 做布丁: 按食谱点对食材，60 秒 ----------
+   Six steps in recipe order; each step offers three choices and
+   only the right one moves on. One right tap is one little cake,
+   so a finished pudding is 6 cakes. Wrong taps just shake — no
+   penalty, the recipe is the fun. She watches from beside the cup,
+   whole and uncut in whatever she is wearing. */
+var PUDDING_STEPS=[
+  {name:"倒牛奶",right:"牛奶",wrong:["酱油","可乐"]},
+  {name:"打鸡蛋",right:"鸡蛋",wrong:["土豆","苹果"]},
+  {name:"加白糖",right:"白糖",wrong:["盐","辣椒粉"]},
+  {name:"搅拌均匀",right:"搅拌",wrong:["静置","倒掉"]},
+  {name:"蒸一蒸",right:"蒸锅",wrong:["微波炉","冰箱"]},
+  {name:"淋焦糖",right:"焦糖",wrong:["番茄酱","芥末"]}
+];
+var PUDDING_STEP_SHORT=["牛奶","鸡蛋","白糖","搅拌","蒸","焦糖"];
+function shufflePudding(a){
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function startPudding(){
+  var run=newGameRun("pudding",{made:0,step:0,busy:false,elapsed:0,total:60,lastTick:60,lastTs:0});
+  $("pudding-best").textContent="做布丁 · 最好成绩 "+gameBest.pudding+" 个";
+  $("pudding-hamster").innerHTML=hamsterPicHtml("肥仓在旁边等布丁");
+  renderPuddingStep();
+  updateGameTimer("pudding",run.total,run.total);
+  cancelAnimationFrame(games.pudding.raf);
+  run.lastTs=performance.now();
+  games.pudding.raf=requestAnimationFrame(puddingLoop);
+}
+function renderPuddingStep(){
+  var run=games.pudding.run;if(!run)return;
+  var html="";
+  PUDDING_STEP_SHORT.forEach(function(s,i){
+    var cls=i<run.step?"done":(i===run.step?"now":"");
+    html+='<span class="pud-step '+cls+'">'+(i+1)+" "+s+"</span>";
+  });
+  $("pudding-recipe").innerHTML=html;
+  $("pudding-cup").setAttribute("data-stage",String(Math.min(6,run.step)));
+  var step=PUDDING_STEPS[run.step];
+  $("pudding-step-name").textContent=step?("第 "+(run.step+1)+" 步："+step.name):"";
+  var opts=$("pudding-options");opts.innerHTML="";
+  if(!step)return;
+  shufflePudding([step.right].concat(step.wrong)).forEach(function(choice){
+    var b=document.createElement("button");
+    b.type="button";b.className="pudding-opt";b.textContent=choice;
+    b.addEventListener("click",function(){pickPuddingOption(choice,b);});
+    opts.appendChild(b);
+  });
+}
+function pickPuddingOption(choice,btnEl){
+  var run=games.pudding.run;
+  if(!run||run.finished||run.busy)return;
+  var step=PUDDING_STEPS[run.step];
+  if(!step)return;
+  if(choice!==step.right){
+    btnEl.classList.remove("wrong");void btnEl.offsetWidth;btnEl.classList.add("wrong");
+    gameToast("pudding","不对哦，再想想～");
+    squeak(300,240,0.12);
+    return;
+  }
+  run.step++;run.score++;
+  setGameScore("pudding");pulseGamePill("pudding");
+  var stage=$("pudding-stage").getBoundingClientRect();
+  var cup=$("pudding-cup").getBoundingClientRect();
+  gameFloater("pudding",cup.left-stage.left+cup.width/2,cup.top-stage.top+10,"+1");
+  squeak(760+Math.random()*240,1240,0.14);
+  if(run.step>=PUDDING_STEPS.length){
+    run.made++;
+    run.busy=true;
+    $("pudding-cup").setAttribute("data-stage","6");
+    $("pudding-step-name").textContent="布丁做好啦！";
+    gameToast("pudding","一个布丁做好啦！");
+    spawn("heart",6);
+    gameLater("pudding",function(){
+      if(!games.pudding.run||games.pudding.run.finished)return;
+      games.pudding.run.step=0;games.pudding.run.busy=false;
+      renderPuddingStep();
+    },750);
+    return;
+  }
+  renderPuddingStep();
+}
+function puddingLoop(ts){
+  var run=games.pudding.run;
+  if(!run||run.finished)return;
+  var dt=Math.min(0.033,Math.max(0,(ts-run.lastTs)/1000));run.lastTs=ts;
+  run.elapsed+=dt;
+  var remain=run.total-run.elapsed;
+  updateGameTimer("pudding",remain,run.total);
+  var tick=Math.ceil(remain);
+  if(remain>0&&tick<=5&&tick!==run.lastTick){run.lastTick=tick;squeak(920,920,0.06);}
+  if(remain<=0){finishGame("pudding");return;}
+  games.pudding.raf=requestAnimationFrame(puddingLoop);
+}
+
 /* cake icons on the signs and in the game HUD pills */
 document.querySelectorAll("[data-cake-icon]").forEach(function(el){el.innerHTML=cakeSvg();});
 /* the 小游戏 sign on the bedroom wall opens this chooser; picking a
@@ -3607,7 +3937,8 @@ document.addEventListener("keydown",function(e){
 $("catch-btn").addEventListener("click",function(){closeGameChooser(false);openGame("catch",startCatch);});
 $("memory-btn").addEventListener("click",function(){closeGameChooser(false);openGame("memory",startMemory);});
 $("mole-btn").addEventListener("click",function(){closeGameChooser(false);openGame("mole",startMole);});
-["games-btn","catch-btn","memory-btn","mole-btn"].forEach(function(id){
+$("pudding-btn").addEventListener("click",function(){closeGameChooser(false);openGame("pudding",startPudding);});
+["games-btn","catch-btn","memory-btn","mole-btn","pudding-btn"].forEach(function(id){
   $(id).addEventListener("pointerenter",function(){
     preloadImage(diaperStaticSrc(state.diaperColor));
     if(state.outfit)preloadImage("assets/bib-"+state.outfit+".png");
@@ -3622,6 +3953,9 @@ $("memory-again").addEventListener("click",function(){squeak(660,990,0.15);start
 $("mole-back").addEventListener("click",function(){closeGame("mole");});
 $("mole-exit").addEventListener("click",function(){closeGame("mole");});
 $("mole-again").addEventListener("click",function(){squeak(660,990,0.15);startMole();});
+$("pudding-back").addEventListener("click",function(){closeGame("pudding");});
+$("pudding-exit").addEventListener("click",function(){closeGame("pudding");});
+$("pudding-again").addEventListener("click",function(){squeak(660,990,0.15);startPudding();});
 ["left","right"].forEach(function(side){
   var btn=$("catch-"+side);
   function on(e){
@@ -3846,6 +4180,113 @@ snapTrack();
 /* the title day count lives in the small script right under the
    title at the top of the page, not down here */
 
+/* ---------- 蛋糕排行榜：按钱包里的小蛋糕排 ----------
+   A shared board for every visitor, so "谁谁的肥仓" can rank
+   first, second and so on. It uses the same free no-signup
+   key-value store pattern as the owner counts below (Abacus),
+   but one that can hold a list — an npoint.io bin holding one
+   JSON document: {players:[{n, r, c, t}]}. (Pantry's create
+   endpoint is dead and kvdb.io needs its email verified, so
+   npoint is the store; the bin was created 2026-12-23 and its
+   read/write was verified with a test player, then reset to
+   empty.) The board is only ever read when the panel opens and
+   written when a wallet changes, and nothing breaks if the
+   store is unreachable: the panel just says so, and the rest
+   of the page keeps working. */
+var LB_BIN="https://api.npoint.io/a4bf1e4347b2acff23b6"; /* npoint.io bin, created 2026-12-23 */
+var lbLastSent=-1,lbLastSentAt=0,lbSubmitTimer=null;
+function lbUrl(){
+  return LB_BIN;
+}
+function escapeHtml(s){
+  return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});
+}
+function lbFetch(){
+  var url=lbUrl();
+  if(!url)return Promise.resolve(null);
+  return fetch(url).then(function(r){
+    if(r.status===404)return {players:[]};
+    if(!r.ok)throw new Error("bad");
+    return r.json();
+  }).catch(function(){return null;});
+}
+function lbPut(board){
+  var url=lbUrl();
+  if(!url)return Promise.reject(new Error("no store"));
+  return fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(board)});
+}
+/* called on every save; debounced and only when the wallet
+   actually changed, so a whole play session submits at most a
+   couple of times. Names are the key — one entry per name. */
+function submitLeaderboardSoon(){
+  if(!state.playerName||state.cakeWallet<=0)return;
+  if(state.cakeWallet===lbLastSent)return;
+  if(lbSubmitTimer)return;
+  lbSubmitTimer=setTimeout(function(){
+    lbSubmitTimer=null;
+    if(!state.playerName||state.cakeWallet<=0||state.cakeWallet===lbLastSent)return;
+    lbFetch().then(function(board){
+      board=(board&&Array.isArray(board.players))?board:{players:[]};
+      var me=null;
+      board.players.forEach(function(p){if(p&&p.n===state.playerName)me=p;});
+      if(!me){me={n:state.playerName,r:state.playerRole||"姐姐",c:0,t:0};board.players.push(me);}
+      me.c=Math.min(99999,state.cakeWallet);
+      me.r=state.playerRole||me.r||"姐姐";
+      me.t=Date.now();
+      board.players.sort(function(a,b){return (b.c||0)-(a.c||0);});
+      board.players=board.players.slice(0,30);
+      return lbPut(board);
+    }).then(function(){lbLastSent=state.cakeWallet;lbLastSentAt=Date.now();})
+    .catch(function(){});
+  },2000);
+}
+function openLb(){
+  $("lb-overlay").classList.add("open");
+  renderLb();
+}
+function closeLb(){$("lb-overlay").classList.remove("open");}
+function renderLb(){
+  var list=$("lb-list");list.innerHTML="";
+  $("lb-me").textContent="";
+  $("lb-status").textContent="正在加载排行榜…";
+  lbFetch().then(function(board){
+    if(!board||!Array.isArray(board.players))throw new Error("bad");
+    var ps=board.players.filter(function(p){return p&&typeof p.n==="string"&&typeof p.c==="number";})
+      .sort(function(a,b){return b.c-a.c;});
+    if(!ps.length){$("lb-status").textContent="还没有人上榜，快去赚小蛋糕吧！";return;}
+    $("lb-status").textContent="";
+    ps.slice(0,10).forEach(function(p,i){
+      var li=document.createElement("li");
+      li.className="lb-row"+(p.n===state.playerName?" lb-me-row":"");
+      var medal=i===0?"🥇":i===1?"🥈":i===2?"🥉":String(i+1);
+      li.innerHTML='<span class="lb-rank">'+medal+'</span>'
+        +'<span class="lb-name">'+escapeHtml(p.n)+'的肥仓</span>'
+        +'<span class="lb-role">'+escapeHtml(p.r||"")+'</span>'
+        +'<span class="lb-cakes">'+p.c+' 个</span>';
+      list.appendChild(li);
+    });
+    var idx=-1;
+    ps.forEach(function(p,i){if(p.n===state.playerName)idx=i;});
+    if(idx>=0)$("lb-me").textContent="你排在第 "+(idx+1)+" 名，有 "+state.cakeWallet+" 个小蛋糕";
+  }).catch(function(){
+    $("lb-status").textContent="排行榜暂时打不开，晚点再来试试";
+  });
+}
+$("lb-btn").addEventListener("click",openLb);
+$("lb-close").addEventListener("click",closeLb);
+$("lb-exit").addEventListener("click",closeLb);
+$("lb-refresh").addEventListener("click",renderLb);
+$("lb-overlay").addEventListener("click",function(e){if(e.target===$("lb-overlay"))closeLb();});
+$("name-edit-btn").addEventListener("click",function(){openNameEditor(false);});
+$("name-save").addEventListener("click",saveName);
+$("name-skip").addEventListener("click",closeNameEditor);
+$("name-overlay").addEventListener("click",function(e){if(e.target===$("name-overlay"))closeNameEditor();});
+$("name-input").addEventListener("keydown",function(e){if(e.key==="Enter")saveName();});
+document.querySelectorAll(".role-btn").forEach(function(b){
+  b.addEventListener("click",function(){selectRole(b.getAttribute("data-role"));});
+});
+
 /* ---------- owner-only visitor counts ----------
    Nothing is shown on the public page. The owner opens the panel with
    #owner in the link or by tapping the title 5 times. Totals live in an
@@ -3917,7 +4358,10 @@ renderHamster();preloadPoses();save();preloadAllDiapers();
 if(state.cleanliness<45)say("屁屁湿湿的…货架上有新尿不湿");
 else if(state.fullness<32)say("肚肚饿饿，桌上有饭饭…");
 else if(state.pacifier)say("啾啾啾…奶嘴好香");
-else say("你来啦！这是我的小房间～");
+else say(greetLine());
+
+/* first visit: ask for a name and a title before anything else */
+if(!state.playerName)setTimeout(function(){openNameEditor(true);},600);
 
 setInterval(function(){
   if(phase!=="idle")return;
