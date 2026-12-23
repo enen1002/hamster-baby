@@ -842,22 +842,46 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Day count, set right here under the title instead of at the end of
    the big script below: that way the visible title and the browser
    tab title both show it even if anything later in the page fails,
-   and it can never be silently left behind again. 2026-12-17, the
-   day the permanent site went live, is day 1; it adds one by itself
-   every day by the visitor's local date. */
+   and it can never be silently left behind again. The count is each
+   visitor's own: their first visit is day 1, and it adds one by
+   itself every day by their local date. Visitors who played before
+   this change keep 2026-12-17, the day the permanent site went
+   live, as their first day, so their count does not restart. */
 (function(){
   /* The title carries the visitor's own 肥仓 name when one is saved:
-     "XXX的肥仓 · 第 N 天". The name lives in the same per-visitor
-     save as the care state, read straight from localStorage here
-     because this runs before the big script below loads state. */
+     "XXX的肥仓 · 第 N 天". The name and first day live in the same
+     per-visitor save as the care state, read straight from
+     localStorage here because this runs before the big script
+     below loads state. */
+  function loadSave(){
+    try{return JSON.parse(localStorage.getItem("shu-bao-bao-share-v1")||"null");}catch(e){return null;}
+  }
+  function todayStr(){
+    var d=new Date();
+    return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
   function playerName(){
-    try{var s=JSON.parse(localStorage.getItem("shu-bao-bao-share-v1")||"null");
-      return (s&&typeof s.playerName==="string")?s.playerName:"";}catch(e){return "";}
+    var s=loadSave();
+    return (s&&typeof s.playerName==="string")?s.playerName:"";
+  }
+  function firstDay(){
+    var s=loadSave();
+    if(s&&typeof s.firstDay==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s.firstDay))return s.firstDay;
+    /* no first day recorded: a brand-new visitor starts today, an
+       existing visitor keeps the launch day so their count stays */
+    var fd=s?"2026-12-17":todayStr();
+    try{
+      var ns=s&&typeof s==="object"?s:{};
+      ns.firstDay=fd;
+      localStorage.setItem("shu-bao-bao-share-v1",JSON.stringify(ns));
+    }catch(e){}
+    return fd;
   }
   function updateTitleDay(){
     var now=new Date();
     var today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
-    var n=Math.floor((today-Date.UTC(2026,11,17))/86400000)+1;
+    var p=firstDay().split("-");
+    var n=Math.floor((today-Date.UTC(+p[0],+p[1]-1,+p[2]))/86400000)+1;
     if(n<1)n=1;
     var name=playerName();
     var t=(name?name+"的肥仓":"饲养肥仓")+" · 第 "+n+" 天";
@@ -1706,7 +1730,7 @@ var STORE_KEY="shu-bao-bao-share-v1";
    for and sitting in the pot, kept across visits so a paid-for
    ingredient is never lost by closing the page. */
 var state={fullness:65,cleanliness:80,happiness:70,pacifier:false,diaperColor:"original",outfit:null,
-  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,cookCount:0,cakeWallet:0,potIds:[],playerName:"",playerRole:"",updatedAt:Date.now()};
+  feedCount:0,diaperCount:0,patCount:0,pinchCount:0,cookCount:0,cakeWallet:0,potIds:[],playerName:"",playerRole:"",firstDay:"",updatedAt:Date.now()};
 try{
   var saved=JSON.parse(localStorage.getItem(STORE_KEY)||"null");
   if(saved&&typeof saved==="object"){
@@ -1718,6 +1742,10 @@ try{
     if(typeof saved.playerName==="string")
       state.playerName=saved.playerName.replace(/[<>&"']/g,"").trim().slice(0,8);
     if(["妈妈","姐姐","姨姨"].indexOf(saved.playerRole)>=0)state.playerRole=saved.playerRole;
+    /* day count: each visitor's own first day; visitors who played
+       before this change keep the launch day so their count stays */
+    if(typeof saved.firstDay==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(saved.firstDay))state.firstDay=saved.firstDay;
+    else state.firstDay="2026-12-17";
     state.pacifier=!!saved.pacifier;
     if(["original","pink","yellow","mint","cream","blue"].indexOf(saved.diaperColor)>=0)state.diaperColor=saved.diaperColor;
     if(saved.diaperColor==="purple")state.diaperColor="cream";
@@ -1732,6 +1760,7 @@ try{
     }
   }
 }catch(e){}
+if(!state.firstDay){var _fd=new Date();state.firstDay=_fd.getFullYear()+"-"+String(_fd.getMonth()+1).padStart(2,"0")+"-"+String(_fd.getDate()).padStart(2,"0");}
 state.cakeWallet=Math.max(0,Math.floor(state.cakeWallet||0));
 /* a saved bib and a saved diaper colour are kept exactly as saved,
    each on its own — loading never matches them into a set */
